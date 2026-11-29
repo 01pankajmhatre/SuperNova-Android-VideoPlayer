@@ -41,6 +41,23 @@ public class PhoneHomeSettingsFragment extends PreferenceFragmentCompat {
             screen.addPreference(prefs);
         }
 
+        if (activity != null) {
+            androidx.preference.Preference backend = new androidx.preference.Preference(requireContext());
+            backend.setTitle(R.string.backend_title);
+            backend.setSummary(R.string.backend_title_sum);
+            backend.setOnPreferenceClickListener(p -> { activity.showBackendSettings(); return true; });
+            screen.addPreference(backend);
+        }
+
+        ListPreference playerUi = new ListPreference(requireContext());
+        playerUi.setKey(PlayerController.PREF_PLAYER_UI);
+        playerUi.setTitle(R.string.player_ui_title);
+        playerUi.setEntries(R.array.player_ui_labels);
+        playerUi.setEntryValues(R.array.player_ui_values);
+        playerUi.setDefaultValue("standard");
+        playerUi.setSummaryProvider(ListPreference.SimpleSummaryProvider.getInstance());
+        screen.addPreference(playerUi);
+
         PreferenceCategory decoder = addCategory(screen, R.string.decoder_category);
         ListPreference engine = new ListPreference(requireContext());
         engine.setKey(com.archos.mediacenter.video.player.Player.PREF_PLAYBACK_ENGINE);
@@ -78,13 +95,11 @@ public class PhoneHomeSettingsFragment extends PreferenceFragmentCompat {
         });
         appearance.addPreference(pin);
 
-        SwitchPreferenceCompat posterPage = new SwitchPreferenceCompat(requireContext());
-        posterPage.setKey(BrowserCategory.HOME_POSTER_PAGE);
-        posterPage.setTitle(R.string.home_poster_page);
-        posterPage.setSummaryOn(R.string.home_poster_page_on);
-        posterPage.setSummaryOff(R.string.home_poster_page_off);
-        posterPage.setDefaultValue(true);
-        appearance.addPreference(posterPage);
+        final Preference[] sourcesView = new Preference[1];
+        sourcesView[0] = addAction(appearance, R.string.phone_sources_view, activity == null ? null
+                : () -> activity.showSourcesViewPicker(() -> sourcesView[0].setSummary(sourcesViewLabel())));
+        if (sourcesView[0] != null) sourcesView[0].setSummary(sourcesViewLabel());
+
         addAction(appearance, R.string.phone_home_rows, activity == null ? null : activity::showHomeRowsPicker);
 
         PreferenceCategory playback = addCategory(screen, R.string.phone_settings_playback);
@@ -254,6 +269,13 @@ public class PhoneHomeSettingsFragment extends PreferenceFragmentCompat {
         category.setTitle(title);
         screen.addPreference(category);
         return category;
+    }
+
+    private String sourcesViewLabel() {
+        android.content.SharedPreferences prefs = androidx.preference.PreferenceManager.getDefaultSharedPreferences(requireContext());
+        return getString(prefs.getBoolean(BrowserCategory.SOURCES_LIST, false) ? R.string.phone_sources_view_list
+                : prefs.getBoolean(BrowserCategory.SOURCES_GRID, false) ? R.string.phone_sources_view_grid
+                : R.string.phone_sources_view_cards);
     }
 
     private Preference addAction(PreferenceCategory category, int title, Runnable action) {

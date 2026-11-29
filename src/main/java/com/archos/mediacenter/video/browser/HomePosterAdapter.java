@@ -146,9 +146,9 @@ public class HomePosterAdapter extends RecyclerView.Adapter<HomePosterAdapter.VH
         }
         h.meta.setVisibility(titleInside ? View.GONE : View.VISIBLE);
         h.fallback.setText(p.title);
-        if (p.poster != null) {
+        if (p.poster != null && com.archos.mediacenter.video.utils.BackendSettings.loadPosters(h.image.getContext())) {
             h.fallback.setVisibility(View.GONE);
-            Picasso.get().load(p.poster).resize(264, square ? 264 : 396).centerCrop().into(h.image, new Callback() {
+            Picasso.get().load(p.poster).resize(Math.round(264 * com.archos.mediacenter.video.utils.BackendSettings.posterScale(h.image.getContext())), Math.round((square ? 264 : 396) * com.archos.mediacenter.video.utils.BackendSettings.posterScale(h.image.getContext()))).centerCrop().into(h.image, new Callback() {
                 @Override public void onSuccess() { h.fallback.setVisibility(View.GONE); }
                 @Override public void onError(Exception e) { h.fallback.setVisibility(titleInside ? View.GONE : View.VISIBLE); }
             });

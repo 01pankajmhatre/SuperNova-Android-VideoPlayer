@@ -190,11 +190,9 @@ public class PosterGridFragment extends Fragment {
             }
             @Override public void onBindViewHolder(@NonNull CardHolder h, int position) {
                 final HomePosterAdapter.Poster p = mShown.get(position);
-                h.name.setText(p.title);
-                h.meta.setText(TextUtils.isEmpty(p.meta) ? " " : p.meta);
-                h.meta.setVisibility(View.VISIBLE);
+                bindTitle(h, p);
                 Uri src = p.poster;
-                if (src != null) Picasso.get().load(src).resize(300, 450).centerCrop().into(h.poster);
+                if (src != null && com.archos.mediacenter.video.utils.BackendSettings.loadPosters(requireContext())) Picasso.get().load(src).resize(Math.round(300 * com.archos.mediacenter.video.utils.BackendSettings.posterScale(requireContext())), Math.round(450 * com.archos.mediacenter.video.utils.BackendSettings.posterScale(requireContext()))).centerCrop().into(h.poster);
                 else { Picasso.get().cancelRequest(h.poster); h.poster.setImageDrawable(null); }
                 h.itemView.setOnClickListener(v -> {
                     BrowserCategory owner = owner();
@@ -215,6 +213,28 @@ public class PosterGridFragment extends Fragment {
             root.addView(grid, new LinearLayout.LayoutParams(-1, 0, 1f));
         }
         return root;
+    }
+
+    /** A one-line title leaves the 2nd row free: year and rating go there; a two-line title keeps them in their own row below. */
+    private void bindTitle(CardHolder h, HomePosterAdapter.Poster p) {
+        final String title = p.title == null ? "" : p.title;
+        final boolean hasMeta = !TextUtils.isEmpty(p.meta);
+        final float cardWidth = (getResources().getDisplayMetrics().widthPixels - dp(16)) / 3f - dp(8) - dp(4);
+        final boolean oneLine = h.name.getPaint().measureText(title) <= cardWidth;   // title not in the 2nd row
+        if (oneLine && hasMeta) {
+            android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(title);
+            int start = sb.length() + 1;
+            sb.append('\n').append(p.meta);
+            sb.setSpan(new android.text.style.RelativeSizeSpan(10f / 12f), start, sb.length(), 0);
+            sb.setSpan(new android.text.style.ForegroundColorSpan(0xFF9FB3D1), start, sb.length(), 0);
+            sb.setSpan(new android.text.style.StyleSpan(Typeface.NORMAL), start, sb.length(), 0);
+            h.name.setText(sb);
+            h.meta.setVisibility(View.GONE);
+        } else {
+            h.name.setText(title);
+            h.meta.setText(hasMeta ? p.meta : " ");
+            h.meta.setVisibility(View.VISIBLE);
+        }
     }
 
     private BrowserCategory owner() {

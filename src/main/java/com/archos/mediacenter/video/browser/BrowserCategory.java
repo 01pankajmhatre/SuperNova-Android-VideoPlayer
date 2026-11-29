@@ -128,6 +128,68 @@ abstract public class BrowserCategory extends ListFragment {
     private final ArrayList<ItemData> mHomeTiles = new ArrayList<>();
     private final ArrayList<ItemData> mAvailableHomeTiles = new ArrayList<>();
     public static final String KEEP_HOME_SOURCES_VISIBLE = "classic_home_pin_sources";
+    /** Appearance: all sources in a 4-column grid instead of one scrolling row. */
+    public static final String SOURCES_GRID = "classic_home_sources_grid";
+    /** Appearance > Sources View = List: every source is one full-width row, one below the other. */
+    public static final String SOURCES_LIST = "classic_home_sources_list";
+    private static final int SOURCES_GRID_PORTRAIT_COLUMNS = 4;
+
+    /** Card cell width: 4 cards fill the portrait width; landscape keeps that size and shows more per row. */
+    private int sourcesGridCell() {
+        android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
+        return (Math.min(dm.widthPixels, dm.heightPixels) - dpi(24)) / SOURCES_GRID_PORTRAIT_COLUMNS;
+    }
+
+    private int sourcesGridColumns() {
+        return Math.max(SOURCES_GRID_PORTRAIT_COLUMNS, (getResources().getDisplayMetrics().widthPixels - dpi(24)) / sourcesGridCell());
+    }
+
+    private boolean sourcesGridWanted(int section) {
+        return section != SECTION_FILES && !mPreferences.getBoolean(SOURCES_LIST, false)
+                && mPreferences.getBoolean(SOURCES_GRID, false);
+    }
+
+    private boolean sourcesListWanted(int section) {
+        return section != SECTION_FILES && mPreferences.getBoolean(SOURCES_LIST, false);
+    }
+
+    /** Sources View: List = vertical list, Grid = 4 across, Cards = one scrolling row. */
+    private RecyclerView.LayoutManager sourcesLayoutManager(int section) {
+        if (sourcesListWanted(section)) return new androidx.recyclerview.widget.LinearLayoutManager(requireContext());
+        return sourcesGridWanted(section) ? sourcesGridManager(sourcesGridColumns())
+                : new SensitiveLinearLayoutManager(requireContext());
+    }
+
+    private androidx.recyclerview.widget.GridLayoutManager sourcesGridManager(final int span) {
+        androidx.recyclerview.widget.GridLayoutManager glm = new androidx.recyclerview.widget.GridLayoutManager(requireContext(), span);
+        glm.setSpanSizeLookup(new androidx.recyclerview.widget.GridLayoutManager.SpanSizeLookup() {
+            @Override public int getSpanSize(int position) {
+                ArrayList<ItemData> tiles = currentHomeTiles();
+                return position < tiles.size() && tiles.get(position).id == ITEM_ID_FILES_HEADER ? span : 1;
+            }
+        });
+        return glm;
+    }
+
+    /** Settings > Appearance > Sources grid view: switches the Select Source row between the scrolling row and the grid. */
+    public void applySourcesLayout() {
+        View root = getView();
+        if (root == null) return;
+        View netRow = root.findViewById(R.id.home_network_row);
+        if (netRow != null && mNetworkRowAdapter != null) {   // the "Sources" row of Home
+            RecyclerView nl = netRow.findViewById(R.id.home_row_list);
+            nl.setLayoutManager(sourcesLayoutManager(SECTION_HOME));
+            nl.setAdapter(null);
+            nl.setAdapter(mNetworkRowAdapter);
+        }
+        if (mHomeSection == SECTION_FILES || mHomeSourcesAdapter == null) return;
+        View row = root.findViewById(R.id.home_sources_row);
+        if (row == null) return;
+        RecyclerView list = row.findViewById(R.id.home_row_list);
+        list.setLayoutManager(sourcesLayoutManager(mHomeSection));
+        list.setAdapter(null);
+        list.setAdapter(mHomeSourcesAdapter);   // tiles are created again at the new width
+    }
     public static final String HOME_CARD_COLOR = "classic_home_source_card_color";
     public static final String HOME_SOURCES_BOTTOM = "classic_home_sources_bottom";
     public static final String HOME_COMBINED_GRID = "classic_home_combined_grid";
@@ -167,7 +229,7 @@ abstract public class BrowserCategory extends ListFragment {
     private static final int LOADER_HOME_MOVIES = 9102;
     private static final int LOADER_HOME_SERIES = 9103;
     private static final int LOADER_HOME_ADDED = 9104;
-    private static final int HOME_ROW_MAX = 40;
+    private int homeRowMax() { return com.archos.mediacenter.video.utils.BackendSettings.homeRowLimit(requireContext()); }
     private final android.util.LongSparseArray<HomePosterAdapter.Poster> mHomeShows = new android.util.LongSparseArray<>();
     private Cursor mHomeAddedCursor;
     private HomePosterAdapter mRecentAdapter, mAddedAdapter, mMoviesAdapter, mSeriesAdapter;
@@ -336,17 +398,25 @@ abstract public class BrowserCategory extends ListFragment {
             sourceHeader.setFocusable(true);
             sourceHeader.setBackgroundResource(R.drawable.phone_header_focus); // visible focus for the remote
             RecyclerView sources = sourcesRow.findViewById(R.id.home_row_list);
-            sources.setLayoutManager(new SensitiveLinearLayoutManager(requireContext()));
+            sources.setLayoutManager(sourcesLayoutManager(mHomeSection));
             sources.setNestedScrollingEnabled(false);
             mHomeSourcesAdapter = new RecyclerView.Adapter<RecyclerView.ViewHolder>() {
                 @Override public int getItemCount() { return currentHomeTiles().size(); }
                 @Override public int getItemViewType(int position) {
-                    return currentHomeTiles().get(position).id == ITEM_ID_FILES_HEADER ? 1 : 0;
+                    return currentHomeTiles().get(position).id == ITEM_ID_FILES_HEADER ? 1 : sourcesListWanted(mHomeSection) ? 2 : 0;
                 }
                 @Override public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
                     if (viewType == 1) return new RecyclerView.ViewHolder(createFilesHeader(parent.getContext())) {};
                     View tile = LayoutInflater.from(parent.getContext())
-                            .inflate(R.layout.browser_source_card_phone, parent, false);
+                            .inflate(viewType == 2 ? R.layout.browser_source_row_phone : R.layout.browser_source_card_phone, parent, false);
+                    if (sourcesGridWanted(mHomeSection)) {   // 4 across the phone width
+                        int cell = sourcesGridCell();
+                        ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) tile.getLayoutParams();
+                        lp.width = cell - dpi(10);
+                        tile.setLayoutParams(lp);
+                        View art = tile.findViewById(R.id.tile_artwork);
+                        art.getLayoutParams().height = lp.width;
+                    }
                     return new RecyclerView.ViewHolder(tile) {};
                 }
                 @Override public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
@@ -361,7 +431,8 @@ abstract public class BrowserCategory extends ListFragment {
                     ((TextView) tile.findViewById(R.id.tile_title)).setText(itemTitle(item));
                     TextView details = tile.findViewById(R.id.tile_subtitle);
                     CharSequence detailText = homeTileDetails(item);
-                    details.setText(detailText);
+                    details.setText(sourcesListWanted(mHomeSection) ? listDetails(detailText) : detailText);
+                    details.setSelected(sourcesListWanted(mHomeSection));   // list row: long details scroll instead of "..."
                     details.setVisibility(detailText.length() > 0 ? View.VISIBLE : View.GONE);
                     tile.findViewById(R.id.tile_pin).setVisibility(isLastOpenedSource(item) ? View.VISIBLE : View.GONE);
                     ImageView icon = tile.findViewById(R.id.tile_icon);
@@ -691,6 +762,11 @@ abstract public class BrowserCategory extends ListFragment {
     }
 
     /** The grey details line under the source name (empty: none). */
+    /** List row: the grid card's detail lines (it shows two) joined on the one subtitle row. */
+    private CharSequence listDetails(CharSequence details) {
+        return details == null ? "" : details.toString().trim().replaceAll("\\s*\\n+\\s*", "  \u00B7  ");
+    }
+
     private CharSequence homeTileDetails(ItemData item) {
         if (item.details != null) return item.details;
         if (item.id == ITEM_ID_VIDEO_FOLDER) {
@@ -1159,7 +1235,7 @@ abstract public class BrowserCategory extends ListFragment {
         }
         int n = item.id - ITEM_ID_OFFSET;
         if (n >= 1 && n <= 6) mPreferences.edit().putInt(LIBRARY_LAST, n).apply();   // Library opens on this next time
-        if ((n == 1 || n == 2) && mPreferences.getBoolean(HOME_POSTER_PAGE, true)) {
+        if ((n == 1 || n == 2)) {
             showLibraryGrid(n == 2);   // Movies / TV shows: filters + poster grid above the cards
             return;
         }
@@ -1250,8 +1326,8 @@ abstract public class BrowserCategory extends ListFragment {
         if (sourcesRow != null) {
             ((TextView) sourcesRow.findViewById(R.id.home_row_title)).setText("");   // no header above the sources
             RecyclerView list = sourcesRow.findViewById(R.id.home_row_list);
-            if (section != SECTION_FILES) {   // Home / Library: horizontal scrolling row; Files keeps its wrapping grid
-                list.setLayoutManager(new SensitiveLinearLayoutManager(requireContext()));
+            if (section != SECTION_FILES) {   // Home / Library: horizontal scrolling row (or the 4-column grid); Files keeps its wrapping grid
+                list.setLayoutManager(sourcesLayoutManager(section));
             } else {
                 int cell = getResources().getDimensionPixelSize(R.dimen.phone_home_card_width) + dpi(10);
                 int span = Math.max(2, (getResources().getDisplayMetrics().widthPixels - dpi(24)) / cell);
@@ -1388,13 +1464,22 @@ abstract public class BrowserCategory extends ListFragment {
         ((TextView) row.findViewById(R.id.home_row_title)).setText(R.string.home_sources_row_title);
         ((TextView) row.findViewById(R.id.home_row_status)).setText("");
         RecyclerView rv = row.findViewById(R.id.home_row_list);
-        rv.setLayoutManager(new SensitiveLinearLayoutManager(requireContext()));
+        rv.setLayoutManager(sourcesLayoutManager(SECTION_HOME));
         rv.setNestedScrollingEnabled(false);
         mNetworkRowAdapter = new RecyclerView.Adapter<RecyclerView.ViewHolder>() {
             @Override public int getItemCount() { return mHomeSourceCards.size(); }
+            @Override public int getItemViewType(int position) { return sourcesListWanted(SECTION_HOME) ? 2 : 0; }
             @Override public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
-                return new RecyclerView.ViewHolder(LayoutInflater.from(parent.getContext())
-                        .inflate(R.layout.browser_source_card_phone, parent, false)) {};
+                View tile = LayoutInflater.from(parent.getContext())
+                        .inflate(viewType == 2 ? R.layout.browser_source_row_phone : R.layout.browser_source_card_phone, parent, false);
+                if (sourcesGridWanted(SECTION_HOME)) {   // 4 across the phone width
+                    int cell = sourcesGridCell();
+                    ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) tile.getLayoutParams();
+                    lp.width = cell - dpi(10);
+                    tile.setLayoutParams(lp);
+                    tile.findViewById(R.id.tile_artwork).getLayoutParams().height = lp.width;
+                }
+                return new RecyclerView.ViewHolder(tile) {};
             }
             @Override public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
                 View tile = holder.itemView;
@@ -1403,7 +1488,8 @@ abstract public class BrowserCategory extends ListFragment {
                 ((TextView) tile.findViewById(R.id.tile_title)).setText(itemTitle(item));
                 TextView details = tile.findViewById(R.id.tile_subtitle);
                 CharSequence detailText = homeTileDetails(item);
-                details.setText(detailText);
+                details.setText(sourcesListWanted(SECTION_HOME) ? listDetails(detailText) : detailText);
+                details.setSelected(sourcesListWanted(SECTION_HOME));
                 details.setVisibility(detailText.length() > 0 ? View.VISIBLE : View.GONE);
                 tile.findViewById(R.id.tile_pin).setVisibility(View.GONE);
                 ImageView icon = tile.findViewById(R.id.tile_icon);
@@ -1459,8 +1545,9 @@ abstract public class BrowserCategory extends ListFragment {
         androidx.core.widget.NestedScrollView scroll = home.findViewById(R.id.home_classic);
         if (sources == null || scroll == null) return;
 
-        boolean bottom = isSourcesAtBottom();
-        boolean pinned = bottom || mPreferences.getBoolean(KEEP_HOME_SOURCES_VISIBLE, false);
+        boolean listMode = sourcesListWanted(mHomeSection);   // a tall list is never pinned: it scrolls with the home
+        boolean bottom = isSourcesAtBottom() && !listMode;
+        boolean pinned = !listMode && (bottom || mPreferences.getBoolean(KEEP_HOME_SOURCES_VISIBLE, false));
         ViewGroup parent = (ViewGroup) sources.getParent();
         if (parent != null) parent.removeView(sources);
         if (pinned) {
@@ -1473,6 +1560,7 @@ abstract public class BrowserCategory extends ListFragment {
             ((ViewGroup) scroll.getChildAt(0)).addView(sources, 0);
         }
         applySourcesRowSpacing(sources, bottom);
+        trimSourcesHeaderPadding(home);
         // the fixed bottom row uses the home background from Preferences, so the scrolling rows don't show through it
         if (bottom) {
             sources.setBackgroundColor(mPreferences.getInt(HOME_BACKGROUND_COLOR, DEFAULT_HOME_BACKGROUND));
@@ -1482,6 +1570,29 @@ abstract public class BrowserCategory extends ListFragment {
     }
 
     private void applyHomeRowVisibility(View view) {
+        applyHomeRowVisibilityInner(view);
+        trimSourcesHeaderPadding(view);
+    }
+
+    /** The Sources header loses its top padding when it is the first row right under the action bar. */
+    private void trimSourcesHeaderPadding(View root) {
+        if (root == null) return;
+        for (int id : new int[]{R.id.home_sources_row, R.id.home_network_row}) {
+            View row = root.findViewById(id);
+            if (row == null || !(row.getParent() instanceof ViewGroup)) continue;
+            View title = row.findViewById(R.id.home_row_title);
+            if (title == null || !(title.getParent() instanceof View)) continue;
+            ViewGroup parent = (ViewGroup) row.getParent();
+            boolean first = row.getVisibility() == View.VISIBLE;
+            for (int i = 0; first && i < parent.indexOfChild(row); i++) {
+                if (parent.getChildAt(i).getVisibility() == View.VISIBLE) first = false;
+            }
+            View header = (View) title.getParent();
+            header.setPadding(header.getPaddingLeft(), first ? 0 : dpi(12), header.getPaddingRight(), header.getPaddingBottom());
+        }
+    }
+
+    private void applyHomeRowVisibilityInner(View view) {
         if (view == null) return;
         if (mHomeSection != SECTION_HOME) {
             // Library / Files: the home page with only the source cards
@@ -1807,7 +1918,7 @@ abstract public class BrowserCategory extends ListFragment {
         if (adapter == null || status == null || !isAdded()) return;
         final int total = c == null || c.isClosed() ? 0 : c.getCount();
         final ArrayList<HomePosterAdapter.Poster> list = new ArrayList<>();
-        final int cap = id == mLibraryRow ? 500 : HOME_ROW_MAX;   // a library chosen on the Library page shows all its videos
+        final int cap = id == mLibraryRow ? 500 : homeRowMax();   // a library chosen on the Library page shows all its videos
         if (total > 0 && c.moveToFirst()) {
             try {
                 CompatibleCursorMapper mapper = id == LOADER_HOME_SERIES ? new TvshowCursorMapper() : new VideoCursorMapper();
@@ -2150,7 +2261,7 @@ abstract public class BrowserCategory extends ListFragment {
 
     private void openRowPageFromSwipe(int rowId) {
         if (!isAdded() || getActivity() == null) return;
-        final boolean poster = mPreferences.getBoolean(HOME_POSTER_PAGE, true);
+        final boolean poster = true;
         mSlideFromLeft = true;
         try {
             if (rowId == R.id.home_movies_row && poster) openPosterGrid(false);

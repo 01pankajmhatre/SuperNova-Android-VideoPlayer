@@ -54,14 +54,15 @@ public class DelayedBackgroundLoader extends ImageProcessor {
     @Override
     public void loadBitmap(LoadTaskItem taskItem) {
         if (log.isDebugEnabled()) log.debug("background:loadBitmap");
+        if (!BackendSettings.loadBackdrops(mContext)) return;   // Settings > Backend > Backdrops
         long time = System.currentTimeMillis();
         if (taskItem.loadObject instanceof ScraperImage) {
             ScraperImage image = (ScraperImage) taskItem.loadObject;
             String file = image.getLargeFile();
             if (file != null) {
-                image.download(mContext);
+                if (BackendSettings.canDownloadBackdrop(mContext)) image.download(mContext);
                 try {
-                    taskItem.result.bitmap = BitmapUtils.decodeSampledBitmapFromFile(file, mMaxWidth, mMaxHeight);
+                    taskItem.result.bitmap = BitmapUtils.decodeSampledBitmapFromFile(file, Math.min(mMaxWidth, BackendSettings.backdropMaxSide(mContext)), Math.min(mMaxHeight, BackendSettings.backdropMaxSide(mContext)));
                     if (log.isDebugEnabled()) log.debug("background:loadBitmap - loaded.");
                 } catch (OutOfMemoryError e) {
                     log.error("background:loadBitmap - No more memory!", e);

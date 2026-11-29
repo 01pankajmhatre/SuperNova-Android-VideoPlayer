@@ -164,11 +164,13 @@
             <ImageButton
                 android:id="@+id/mobile_strip"
                 style="@style/MobilePlayerButton"
+                android:padding="8dp"
                 android:contentDescription="@string/mobile_player_strip"
                 app:srcCompat="@drawable/mobile_ic_list" />
             <ImageButton
                 android:id="@+id/mobile_more"
                 style="@style/MobilePlayerButton"
+                android:padding="8dp"
                 android:contentDescription="@string/mobile_player_more"
                 app:srcCompat="@drawable/mobile_player_more" />
         </LinearLayout>
@@ -184,18 +186,21 @@
             <ImageButton
                 android:id="@+id/mobile_subtitles"
                 style="@style/MobilePlayerButton"
+                android:padding="8dp"
                 android:contentDescription="@string/menu_subtitles"
                 app:srcCompat="@drawable/mobile_ic_subtitle" />
             <ImageButton
                 android:id="@+id/mobile_audio"
                 style="@style/MobilePlayerButton"
+                android:padding="8dp"
                 android:contentDescription="@string/menu_audio"
                 app:srcCompat="@drawable/mobile_ic_audio" />
             <ImageButton
                 android:id="@+id/mobile_video_fit"
                 style="@style/MobilePlayerButton"
+                android:padding="8dp"
                 android:contentDescription="@string/phone_video_menu"
-                app:srcCompat="@drawable/ic_display_settings_24" />
+                app:srcCompat="@drawable/ic_video_camera" />
         </LinearLayout>
     </RelativeLayout>
 </LinearLayout>

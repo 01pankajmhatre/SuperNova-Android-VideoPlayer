@@ -275,13 +275,7 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
     private void fetchMissingMetaOnStartup(Bundle savedInstanceState) {
         if (sStartupMetaChecked || savedInstanceState != null) return;
         sStartupMetaChecked = true;
-        if (PreferenceManager.getDefaultSharedPreferences(this).getBoolean(BrowserCategory.PREF_FETCH_META_ON_STARTUP, false)
-                && AutoScrapeService.isEnable(this)) {
-            Intent intent = new Intent(AutoScrapeService.RESCAN_EVERYTHING, null, this, AutoScrapeService.class);
-            intent.putExtra(AutoScrapeService.RESCAN_EVERYTHING, true);
-            intent.putExtra(AutoScrapeService.RESCAN_ONLY_DESC_NOT_FOUND, true);
-            startService(intent);
-        }
+        com.archos.mediacenter.video.utils.BackendSettings.runOnAppStart(this);
     }
 
     @Override
@@ -996,6 +990,41 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
         Fragment category = getSupportFragmentManager().findFragmentById(R.id.category);
         if (category instanceof BrowserCategory) {
             ((BrowserCategory) category).startContent(new PhoneHomeSettingsFragment());
+        }
+    }
+
+    /** Settings > Appearance > Sources View: popup with Cards (scrolling row), Grid and List. */
+    void showSourcesViewPicker(Runnable onChanged) {
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(this);
+        int current = preferences.getBoolean(BrowserCategory.SOURCES_LIST, false) ? 2
+                : preferences.getBoolean(BrowserCategory.SOURCES_GRID, false) ? 1 : 0;
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle(R.string.phone_sources_view)
+                .setSingleChoiceItems(new CharSequence[]{getString(R.string.phone_sources_view_cards),
+                        getString(R.string.phone_sources_view_grid), getString(R.string.phone_sources_view_list)},
+                        current, (dialog, which) -> {
+                            preferences.edit()
+                                    .putBoolean(BrowserCategory.SOURCES_GRID, which == 1)
+                                    .putBoolean(BrowserCategory.SOURCES_LIST, which == 2)
+                                    .apply();
+                            updateSourcesGrid();
+                            updateHomeSourcePin();
+                            if (onChanged != null) onChanged.run();
+                            dialog.dismiss();
+                        })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    public void updateSourcesGrid() {
+        Fragment category = getSupportFragmentManager().findFragmentById(R.id.category);
+        if (category instanceof BrowserCategory) ((BrowserCategory) category).applySourcesLayout();
+    }
+
+    public void showBackendSettings() {
+        Fragment category = getSupportFragmentManager().findFragmentById(R.id.category);
+        if (category instanceof BrowserCategory) {
+            ((BrowserCategory) category).startContent(new BackendSettingsFragment());
         }
     }
 

@@ -537,6 +537,17 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
     public static final String PREF_HIDE_TITLE_ROW = "phone_hide_title_row";
     private static final String DEFAULT_MINI_SEEK_COLOR = "#2B2BE0";   // the compact UI's original blue
 
+    /** Settings > Player UI: "standard" (Compact, own switches) or "simple" (playback buttons only, title in the info pill). */
+    public static final String PREF_PLAYER_UI = "phone_player_ui";
+
+    private static boolean uiPref(android.content.SharedPreferences prefs, String key, boolean def) {
+        if ("simple".equals(prefs.getString(PREF_PLAYER_UI, "standard"))) {
+            if (PREF_BUTTON_PILL.equals(key) || PREF_HIDE_EXTRA_BUTTONS.equals(key) || PREF_HIDE_TITLE_ROW.equals(key)) return true;
+            if (PREF_TITLE_ROW_BUTTONS.equals(key)) return false;
+        }
+        return prefs.getBoolean(key, def);
+    }
+
     public static String getPhonePlayerStyle(android.content.SharedPreferences prefs) {
         String style = prefs.getString(PREF_PHONE_PLAYER_STYLE, null);
         // The standard style was removed: anything else (including the old standard value) is the Compact UI.
@@ -652,7 +663,7 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
         root.removeView(standard);
         root.addView(mini, index);
         mMiniUi = true;
-        mMiniPillEnabled = PreferenceManager.getDefaultSharedPreferences(mContext).getBoolean(PREF_BUTTON_PILL, true);
+        mMiniPillEnabled = uiPref(PreferenceManager.getDefaultSharedPreferences(mContext), PREF_BUTTON_PILL, true);
         applyMiniSeekColor(mini);
         moveMiniButtonsToTitleRow(mini);
         moveMiniTitleToTop(root, mini);
@@ -662,8 +673,8 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
     /** "Hide title row" only applies while no buttons sit in the title row. */
     private boolean hideTitleRowActive() {
         android.content.SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(mContext);
-        boolean buttonsInTitle = !hideExtraButtonsActive() && prefs.getBoolean(PREF_TITLE_ROW_BUTTONS, false);
-        return mMiniUi && !buttonsInTitle && prefs.getBoolean(PREF_HIDE_TITLE_ROW, false);
+        boolean buttonsInTitle = !hideExtraButtonsActive() && uiPref(prefs, PREF_TITLE_ROW_BUTTONS, false);
+        return mMiniUi && !buttonsInTitle && uiPref(prefs, PREF_HIDE_TITLE_ROW, false);
     }
 
     /** Collapses the title row to zero height so later setVisibility() calls cannot bring it back. */
@@ -699,13 +710,13 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
     /** "Hide buttons except playback buttons" only applies while the buttons pill is on: the pill has the rest. */
     private boolean hideExtraButtonsActive() {
         return mMiniPillEnabled
-                && PreferenceManager.getDefaultSharedPreferences(mContext).getBoolean(PREF_HIDE_EXTRA_BUTTONS, false);
+                && uiPref(PreferenceManager.getDefaultSharedPreferences(mContext), PREF_HIDE_EXTRA_BUTTONS, false);
     }
 
     /** "Buttons in title row" setting: list, more, subtitles, audio and video go to the right of the title, centred vertically. */
     private void moveMiniButtonsToTitleRow(View mini) {
         if (hideExtraButtonsActive()
-                || !PreferenceManager.getDefaultSharedPreferences(mContext).getBoolean(PREF_TITLE_ROW_BUTTONS, false)) return;
+                || !uiPref(PreferenceManager.getDefaultSharedPreferences(mContext), PREF_TITLE_ROW_BUTTONS, false)) return;
         ViewGroup container = mini.findViewById(R.id.mobile_title_buttons);
         if (container == null) return;
         for (int id : new int[]{R.id.mobile_strip, R.id.mobile_more, R.id.mobile_subtitles, R.id.mobile_audio,
@@ -1129,7 +1140,7 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
         int[][] defs = {
                 {R.id.mobile_subtitles, R.drawable.mobile_ic_subtitle, R.string.menu_subtitles},
                 {R.id.mobile_audio, R.drawable.mobile_ic_audio, R.string.menu_audio},
-                {R.id.mobile_video_fit, R.drawable.ic_display_settings_24, R.string.phone_video_menu},
+                {R.id.mobile_video_fit, R.drawable.ic_video_camera, R.string.phone_video_menu},
                 {R.id.mobile_more, R.drawable.mobile_player_more, R.string.mobile_player_more}};
         for (int[] def : defs) {
             ImageButton button = new ImageButton(mContext, null, 0, R.style.MobilePlayerButton);

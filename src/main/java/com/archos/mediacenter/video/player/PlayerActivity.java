@@ -678,6 +678,7 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
     protected void onCreate(Bundle icicle) {
         sInstanceAlive = true;
         if (log.isDebugEnabled()) log.debug("onCreate");
+        com.archos.mediacenter.video.utils.BackendSettings.onPlaybackStart(getApplicationContext());
 
         AdditionalServiceSingleton.getInstance().bindToService(
                 getApplicationContext(),
@@ -1401,6 +1402,7 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
     protected void onDestroy() {
         if (log.isDebugEnabled()) log.debug("onDestroy");
         sInstanceAlive = false;
+        com.archos.mediacenter.video.utils.BackendSettings.onPlaybackEnd(getApplicationContext());
 
         // System-driven destruction after Home/screensaver is not an external-player exit.
         // finish() normally sends first; this guarded fallback covers framework finish paths.

@@ -16,9 +16,9 @@
         }
       ],
       "attributes": [],
-      "versionCode": 2676388,
-      "versionName": "6.6.4-20261128.1555",
-      "outputFile": "org.novastudio.player-2676388-6.6.4-20261128.1555-amazon-armeabi-v7a-debug.apk"
+      "versionCode": 2676451,
+      "versionName": "6.6.4-20261129.0934",
+      "outputFile": "org.novastudio.player-2676451-6.6.4-20261129.0934-amazon-armeabi-v7a-debug.apk"
     },
     {
       "type": "ONE_OF_MANY",
@@ -29,9 +29,9 @@
         }
       ],
       "attributes": [],
-      "versionCode": 2676388,
-      "versionName": "6.6.4-20261128.1555",
-      "outputFile": "org.novastudio.player-2676388-6.6.4-20261128.1555-amazon-arm64-v8a-debug.apk"
+      "versionCode": 2676451,
+      "versionName": "6.6.4-20261129.0934",
+      "outputFile": "org.novastudio.player-2676451-6.6.4-20261129.0934-amazon-arm64-v8a-debug.apk"
     }
   ],
   "elementType": "File",

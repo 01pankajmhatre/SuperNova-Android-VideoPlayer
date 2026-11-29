@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_sources_view">Sources View</string>
+    <string name="phone_sources_view_cards">Cards (scrolling row)</string>
+    <string name="phone_sources_view_grid">Grid (4 across)</string>
+    <string name="phone_sources_view_list">List</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_sources_grid">Sources grid view</string>
+    <string name="phone_sources_grid_sum">Show all sources in a grid, 4 across the page</string>
+</resources>

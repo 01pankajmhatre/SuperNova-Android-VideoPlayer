@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backend_title">Backend</string>
+    <string name="backend_title_sum">Background services, metadata and performance</string>
+    <string name="backend_cat_start">When the app loads</string>
+    <string name="backend_start_meta">Fetch missing metadata</string>
+    <string name="backend_start_meta_sum">Look up metadata of files that have none</string>
+    <string name="backend_start_rescan">Check for new files by interval</string>
+    <string name="backend_start_rescan_sum">Uses the re-scan interval below</string>
+    <string name="backend_cat_playback">During playback</string>
+    <string name="backend_play_pause">Pause metadata fetching</string>
+    <string name="backend_play_pause_sum">Stops background work while a video plays and resumes afterwards</string>
+    <string name="backend_cat_browse">While browsing</string>
+    <string name="backend_browse_auto">Fetch metadata of new files automatically</string>
+    <string name="backend_browse_auto_sum">Same as Library &gt; Metadata</string>
+    <string name="backend_cat_meta">Images to load</string>
+    <string name="backend_meta_posters">Posters</string>
+    <string name="backend_meta_posters_sum">Load poster images in rows and grids</string>
+    <string name="backend_meta_backdrops">Backdrops</string>
+    <string name="backend_meta_backdrops_sum">Load wide backdrop images on detail pages</string>
+    <string name="backend_cat_interval">Intervals</string>
+    <string name="backend_rescan_interval">Re-scan for new files</string>
+    <string name="backend_refresh_interval">Refresh all metadata</string>
+    <string name="backend_cat_perf">Performance</string>
+    <string name="backend_wifi_only">Background work on Wi-Fi only</string>
+    <string name="backend_wifi_only_sum">Skip automatic fetching on mobile data</string>
+    <string name="backend_low_battery">Skip when battery is low</string>
+    <string name="backend_low_battery_sum">No automatic work below 20% unless charging</string>
+    <string name="backend_row_limit">Items per Home row</string>
+    <string name="player_ui_title">Player UI</string>
+    <string name="player_ui_standard">Compact</string>
+    <string name="player_ui_simple">Simple compact</string>
+    <string name="backend_poster_quality">Poster quality</string>
+    <string name="backend_backdrop_quality">Backdrop quality</string>
+    <string name="backend_backdrop_wifi">Download backdrops on Wi-Fi only</string>
+    <string name="backend_backdrop_wifi_sum">Backdrops already on the device are still shown</string>
+    <string name="backend_start_delay">Delay background work at start</string>
+    <string name="backend_clear_cache">Clear image cache</string>
+    <string name="backend_clear_cache_sum">Frees space used by cached posters</string>
+    <string name="backend_cache_cleared">Freed %1$d MB</string>
+    <string-array name="backend_quality3_labels"><item>Low (fast)</item><item>Medium</item><item>High (sharp)</item></string-array>
+    <string-array name="backend_quality3_values"><item>low</item><item>medium</item><item>high</item></string-array>
+    <string-array name="backend_quality4_labels"><item>Low (1280 px)</item><item>Medium (1920 px)</item><item>High (3840 px)</item><item>Original</item></string-array>
+    <string-array name="backend_quality4_values"><item>low</item><item>medium</item><item>high</item><item>original</item></string-array>
+    <string-array name="backend_delay_labels"><item>No delay</item><item>5 seconds</item><item>15 seconds</item><item>30 seconds</item><item>1 minute</item></string-array>
+    <string-array name="backend_delay_values"><item>0</item><item>5</item><item>15</item><item>30</item><item>60</item></string-array>
+    <string-array name="backend_rescan_labels">
+        <item>Manual only</item><item>Every app start</item><item>Every 6 hours</item><item>Every 12 hours</item><item>Daily</item><item>Weekly</item>
+    </string-array>
+    <string-array name="backend_rescan_values">
+        <item>0</item><item>1</item><item>6</item><item>12</item><item>24</item><item>168</item>
+    </string-array>
+    <string-array name="backend_refresh_labels">
+        <item>Manual only</item><item>Weekly</item><item>Every 2 weeks</item><item>Monthly</item>
+    </string-array>
+    <string-array name="backend_refresh_values">
+        <item>0</item><item>168</item><item>336</item><item>720</item>
+    </string-array>
+    <string-array name="backend_row_limit_labels">
+        <item>20</item><item>40</item><item>60</item><item>100</item>
+    </string-array>
+    <string-array name="backend_row_limit_values">
+        <item>20</item><item>40</item><item>60</item><item>100</item>
+    </string-array>
+    <string-array name="player_ui_labels">
+        <item>Compact</item><item>Simple compact</item>
+    </string-array>
+    <string-array name="player_ui_values">
+        <item>standard</item><item>simple</item>
+    </string-array>
+</resources>
