@@ -15,7 +15,10 @@
 
 package com.archos.mediacenter.video.browser.BrowserByIndexedVideos;
 
+import android.content.BroadcastReceiver;
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.database.Cursor;
 import android.os.Bundle;
 import android.util.Log;
@@ -25,6 +28,8 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.ContextCompat;
 import androidx.core.view.MenuProvider;
 import androidx.loader.app.LoaderManager;
 import androidx.loader.content.Loader;
@@ -35,7 +40,9 @@ import com.archos.mediacenter.video.browser.Browser;
 import com.archos.mediacenter.video.browser.loader.AllVideosLoader;
 import com.archos.mediacenter.video.utils.SortOrder;
 import com.archos.mediacenter.video.utils.VideoPreferencesCommon;
+import com.archos.mediaprovider.ArchosMediaIntent;
 import com.archos.mediaprovider.video.VideoStore;
+import com.archos.mediaprovider.video.VideoStoreImportService;
 import com.archos.mediaprovider.video.VideoStore.MediaColumns;
 import com.archos.mediaprovider.video.VideoStore.Video.VideoColumns;
 import com.archos.mediascraper.AutoScrapeService;
@@ -101,30 +108,11 @@ public class BrowserAllVideos extends CursorBrowserByVideo {
 			public void onCreateMenu(Menu menu, MenuInflater menuInflater) {
 				// Replace base class view-mode item with sort-mode item
 				menu.removeItem(Browser.MENU_VIEW_MODE);
-				if (mBrowserAdapter != null && !mBrowserAdapter.isEmpty() && mSortModeSubmenu != null) {
-					MenuItem sortMenuItem = menu.add(Browser.MENU_VIEW_MODE_GROUP, Browser.MENU_VIEW_MODE, Menu.NONE, R.string.sort_mode);
-					sortMenuItem.setIcon(R.drawable.ic_menu_sort);
-					sortMenuItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM);
-					mSortModeSubmenu.attachMenuItem(sortMenuItem);
-					mSortModeSubmenu.clear();
-					mSortModeSubmenu.addSubmenuItem(0, R.string.sort_by_name_asc,       MENU_ITEM_SORT+MENU_ITEM_NAME    +MENU_ITEM_ASC);
-					mSortModeSubmenu.addSubmenuItem(0, R.string.sort_by_name_desc,      MENU_ITEM_SORT+MENU_ITEM_NAME    +MENU_ITEM_DESC);
-					mSortModeSubmenu.addSubmenuItem(0, R.string.sort_by_date_asc,       MENU_ITEM_SORT+MENU_ITEM_YEAR    +MENU_ITEM_ASC);
-					mSortModeSubmenu.addSubmenuItem(0, R.string.sort_by_date_desc,      MENU_ITEM_SORT+MENU_ITEM_YEAR    +MENU_ITEM_DESC);
-					mSortModeSubmenu.addSubmenuItem(0, R.string.sort_by_duration_asc,   MENU_ITEM_SORT+MENU_ITEM_DURATION+MENU_ITEM_ASC);
-					mSortModeSubmenu.addSubmenuItem(0, R.string.sort_by_duration_desc,  MENU_ITEM_SORT+MENU_ITEM_DURATION+MENU_ITEM_DESC);
-					mSortModeSubmenu.addSubmenuItem(0, R.string.sort_by_rating_asc,     MENU_ITEM_SORT+MENU_ITEM_RATING  +MENU_ITEM_DESC);
-					mSortModeSubmenu.addSubmenuItem(0, R.string.sort_by_date_added_desc, MENU_ITEM_SORT+MENU_ITEM_ADDED+MENU_ITEM_DESC);
-					mSortModeSubmenu.addSubmenuItem(0, R.string.sort_by_date_added_asc,  MENU_ITEM_SORT+MENU_ITEM_ADDED+MENU_ITEM_ASC);
-					int initId = sortorder2itemid(mSortOrder);
-					if (initId == -1) {
-						mSortModeSubmenu.selectSubmenuItem(0);
-					} else {
-						int position = mSortModeSubmenu.getPosition(initId);
-						mSortModeSubmenu.selectSubmenuItem(position < 0 ? 0 : position);
-					}
-					menu.add(0, R.string.rescrap_not_found, 0, R.string.rescrap_not_found).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
-				}
+				// Sort button: always in the action bar (also while the list is still empty): Latest / Name / Oldest
+				MenuItem sortMenuItem = menu.add(0, R.string.sort_mode, 1, R.string.sort_mode);
+				sortMenuItem.setIcon(R.drawable.ic_menu_sort);
+				sortMenuItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+				menu.add(0, R.string.rescrap_not_found, 0, R.string.rescrap_not_found).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
 			}
 			@Override
 			public void onPrepareMenu(Menu menu) {
@@ -134,6 +122,10 @@ public class BrowserAllVideos extends CursorBrowserByVideo {
 			}
 			@Override
 			public boolean onMenuItemSelected(MenuItem item) {
+				if (item.getItemId() == R.string.sort_mode) {
+					showSortDialog();
+					return true;
+				}
 				if (item.getItemId() == R.string.rescrap_not_found) {
 					Intent intent = new Intent(getActivity(), AutoScrapeService.class);
 					intent.putExtra(AutoScrapeService.RESCAN_EVERYTHING, true);
@@ -145,6 +137,67 @@ public class BrowserAllVideos extends CursorBrowserByVideo {
 				return false;
 			}
 		}, getViewLifecycleOwner());
+	}
+
+	// Sort choices: 0 = Latest (newest first), 1 = Name, 2 = Oldest (oldest first)
+	private static final String SORT_LATEST = MediaColumns.DATE_ADDED + " DESC, name COLLATE LOCALIZED ASC";
+	private static final String SORT_OLDEST = MediaColumns.DATE_ADDED + " ASC, name COLLATE LOCALIZED ASC";
+
+	private int currentSortChoice() {
+		if (mSortOrder == null) return 1;
+		if (mSortOrder.contains(MediaColumns.DATE_ADDED)) return mSortOrder.contains(" DESC") ? 0 : 2;
+		if (mSortOrder.contains("name")) return 1;
+		return -1;
+	}
+
+	private void showSortDialog() {
+		if (getActivity() == null) return;
+		CharSequence[] labels = {getString(R.string.all_videos_sort_latest), getString(R.string.all_videos_sort_name),
+				getString(R.string.all_videos_sort_oldest)};
+		new AlertDialog.Builder(requireActivity())
+				.setTitle(R.string.sort_mode)
+				.setSingleChoiceItems(labels, currentSortChoice(), (dialog, which) -> {
+					mSortOrder = which == 0 ? SORT_LATEST : which == 2 ? SORT_OLDEST : DEFAULT_SORT;
+					mPreferences.edit().putString(SORT_PARAM_KEY, mSortOrder).apply();
+					LoaderManager.getInstance(this).restartLoader(0, null, this);
+					dialog.dismiss();
+				})
+				.setNegativeButton(android.R.string.cancel, null)
+				.show();
+	}
+
+	// After a scan the list is reloaded: new files show up, deleted ones disappear.
+	private static long sLastScanRequest;
+	private final BroadcastReceiver mScanReceiver = new BroadcastReceiver() {
+		@Override
+		public void onReceive(Context context, Intent intent) {
+			if (isAdded() && getActivity() != null) {
+				LoaderManager.getInstance(BrowserAllVideos.this).restartLoader(0, null, BrowserAllVideos.this);
+			}
+		}
+	};
+
+	@Override
+	public void onStart() {
+		super.onStart();
+		IntentFilter filter = new IntentFilter(ArchosMediaIntent.ACTION_VIDEO_SCANNER_SCAN_FINISHED);
+		ContextCompat.registerReceiver(requireContext(), mScanReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED);
+		// ask for a scan of new / deleted files when the page opens (at most every 30 s)
+		long now = System.currentTimeMillis();
+		if (now - sLastScanRequest > 30000) {
+			sLastScanRequest = now;
+			Intent scan = new Intent(ArchosMediaIntent.ACTION_VIDEO_SCANNER_IMPORT_INCR);
+			scan.setPackage(requireContext().getPackageName());
+			VideoStoreImportService.startIfHandles(requireContext().getApplicationContext(), scan);
+		}
+	}
+
+	@Override
+	public void onStop() {
+		try {
+			requireContext().unregisterReceiver(mScanReceiver);
+		} catch (IllegalArgumentException ignored) { }
+		super.onStop();
 	}
 
 	@Override

@@ -133,13 +133,13 @@
             android:orientation="horizontal">
             <ImageButton
                 android:id="@+id/backward"
-                style="@style/MobilePlayerButton"
+                style="@style/MobilePlaybackButton"
                 android:padding="8dp"
                 android:contentDescription="@string/mobile_player_backward"
                 app:srcCompat="@drawable/mobile_ic_rewind" />
             <ImageButton
                 android:id="@+id/pause"
-                style="@style/MobilePlayerButton"
+                style="@style/MobilePlaybackButton"
                 android:layout_marginStart="12dp"
                 android:layout_marginEnd="12dp"
                 android:padding="8dp"
@@ -147,7 +147,7 @@
                 app:srcCompat="@drawable/mobile_ic_play" />
             <ImageButton
                 android:id="@+id/forward"
-                style="@style/MobilePlayerButton"
+                style="@style/MobilePlaybackButton"
                 android:padding="8dp"
                 android:contentDescription="@string/mobile_player_forward"
                 app:srcCompat="@drawable/mobile_ic_forward" />
@@ -163,16 +163,16 @@
             android:orientation="horizontal">
             <ImageButton
                 android:id="@+id/mobile_strip"
-                style="@style/MobilePlayerButton"
+                style="@style/MobileActionButton"
                 android:padding="8dp"
                 android:contentDescription="@string/mobile_player_strip"
                 app:srcCompat="@drawable/mobile_ic_list" />
             <ImageButton
                 android:id="@+id/mobile_more"
-                style="@style/MobilePlayerButton"
+                style="@style/MobileActionButton"
                 android:padding="8dp"
                 android:contentDescription="@string/mobile_player_more"
-                app:srcCompat="@drawable/mobile_player_more" />
+                app:srcCompat="@drawable/ic_more_sliders" />
         </LinearLayout>
         <!-- right aligned: subtitles, audio, video -->
         <LinearLayout
@@ -185,19 +185,19 @@
             android:orientation="horizontal">
             <ImageButton
                 android:id="@+id/mobile_subtitles"
-                style="@style/MobilePlayerButton"
+                style="@style/MobileActionButton"
                 android:padding="8dp"
                 android:contentDescription="@string/menu_subtitles"
-                app:srcCompat="@drawable/mobile_ic_subtitle" />
+                app:srcCompat="@drawable/ic_subtitles_card" />
             <ImageButton
                 android:id="@+id/mobile_audio"
-                style="@style/MobilePlayerButton"
+                style="@style/MobileActionButton"
                 android:padding="8dp"
                 android:contentDescription="@string/menu_audio"
-                app:srcCompat="@drawable/mobile_ic_audio" />
+                app:srcCompat="@drawable/ic_audio_headphones" />
             <ImageButton
                 android:id="@+id/mobile_video_fit"
-                style="@style/MobilePlayerButton"
+                style="@style/MobileActionButton"
                 android:padding="8dp"
                 android:contentDescription="@string/phone_video_menu"
                 app:srcCompat="@drawable/ic_video_camera" />

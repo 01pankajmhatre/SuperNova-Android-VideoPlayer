@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phone player icons: white normally, black while the D-pad cursor is on the button (white highlight behind it). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true" android:color="#FF000000" />
+    <item android:color="#FFFFFFFF" />
+</selector>

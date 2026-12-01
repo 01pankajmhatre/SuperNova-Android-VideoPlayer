@@ -9,20 +9,20 @@
     android:background="@drawable/mobile_controls_pill_bar">
     <ImageButton
         android:id="@+id/mobile_controls_toggle"
-        style="@style/MobilePlayerButton"
+        style="@style/MobileActionButton"
         android:layout_gravity="center"
         android:contentDescription="@string/phone_controls_toggle"
         app:srcCompat="@drawable/mobile_ic_controls" />
     <HorizontalScrollView android:id="@+id/mobile_compact_actions" android:layout_width="wrap_content" android:layout_height="@dimen/mobile_controls_buttons_height" android:fillViewport="true" android:scrollbars="none" android:visibility="gone">
         <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="end">
-            <ImageButton android:id="@+id/mobile_pill_strip" style="@style/MobilePlayerButton" app:srcCompat="@drawable/mobile_ic_list" android:contentDescription="@string/mobile_player_strip" />
-            <ImageButton android:id="@+id/mobile_more" style="@style/MobilePlayerButton" app:srcCompat="@drawable/mobile_player_more" android:contentDescription="@string/mobile_player_more" />
-            <ImageButton android:id="@+id/mobile_video_fit" style="@style/MobilePlayerButton" app:srcCompat="@drawable/ic_video_camera" android:contentDescription="@string/phone_video_menu" />
-            <ImageButton android:id="@+id/mobile_audio" style="@style/MobilePlayerButton" app:srcCompat="@drawable/mobile_ic_audio" android:contentDescription="@string/menu_audio" />
-            <ImageButton android:id="@+id/mobile_subtitles" style="@style/MobilePlayerButton" app:srcCompat="@drawable/mobile_ic_subtitle" android:contentDescription="@string/menu_subtitles" />
-            <ImageButton android:id="@+id/mobile_audio_channels" style="@style/MobilePlayerButton" android:padding="11dp" android:visibility="gone" app:srcCompat="@drawable/ic_audio_channels" android:contentDescription="@string/audio_channels_title" />
-            <ImageButton android:id="@+id/mobile_night_mode" style="@style/MobilePlayerButton" app:srcCompat="@drawable/ic_night_mode_off" android:contentDescription="@string/mobile_player_night_mode" />
-            <ImageButton android:id="@+id/mobile_controls_close" style="@style/MobilePlayerButton" app:srcCompat="@android:drawable/ic_menu_close_clear_cancel" android:contentDescription="@string/phone_controls_close" />
+            <ImageButton android:id="@+id/mobile_pill_strip" style="@style/MobileActionButton" app:srcCompat="@drawable/mobile_ic_list" android:contentDescription="@string/mobile_player_strip" />
+            <ImageButton android:id="@+id/mobile_more" style="@style/MobileActionButton" app:srcCompat="@drawable/ic_more_sliders" android:contentDescription="@string/mobile_player_more" />
+            <ImageButton android:id="@+id/mobile_video_fit" style="@style/MobileActionButton" app:srcCompat="@drawable/ic_video_camera" android:contentDescription="@string/phone_video_menu" />
+            <ImageButton android:id="@+id/mobile_audio" style="@style/MobileActionButton" app:srcCompat="@drawable/ic_audio_headphones" android:contentDescription="@string/menu_audio" />
+            <ImageButton android:id="@+id/mobile_subtitles" style="@style/MobileActionButton" app:srcCompat="@drawable/ic_subtitles_card" android:contentDescription="@string/menu_subtitles" />
+            <ImageButton android:id="@+id/mobile_audio_channels" style="@style/MobileActionButton" android:padding="11dp" android:visibility="gone" app:srcCompat="@drawable/ic_audio_channels" android:contentDescription="@string/audio_channels_title" />
+            <ImageButton android:id="@+id/mobile_night_mode" style="@style/MobileActionButton" app:srcCompat="@drawable/ic_night_mode_off" android:contentDescription="@string/mobile_player_night_mode" />
+            <ImageButton android:id="@+id/mobile_controls_close" style="@style/MobileActionButton" app:srcCompat="@android:drawable/ic_menu_close_clear_cancel" android:contentDescription="@string/phone_controls_close" />
         </LinearLayout>
     </HorizontalScrollView>
 </FrameLayout>

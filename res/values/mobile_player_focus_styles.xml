@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- backward, play/pause, forward: icon turns black, white circle highlight on focus -->
+    <style name="MobilePlaybackButton" parent="MobilePlayerButton">
+        <item name="android:background">@drawable/mobile_focus_circle</item>
+        <item name="android:tint">@color/mobile_icon_focus_tint</item>
+    </style>
+    <!-- all other buttons: icon turns black, white rounded square highlight on focus -->
+    <style name="MobileActionButton" parent="MobilePlayerButton">
+        <item name="android:background">@drawable/mobile_focus_square</item>
+        <item name="android:tint">@color/mobile_icon_focus_tint</item>
+    </style>
+</resources>

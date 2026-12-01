@@ -1138,12 +1138,12 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
         panel.setTag("plain_panel");
         int size = Math.round(44 * mContext.getResources().getDisplayMetrics().density);
         int[][] defs = {
-                {R.id.mobile_subtitles, R.drawable.mobile_ic_subtitle, R.string.menu_subtitles},
-                {R.id.mobile_audio, R.drawable.mobile_ic_audio, R.string.menu_audio},
+                {R.id.mobile_subtitles, R.drawable.ic_subtitles_card, R.string.menu_subtitles},
+                {R.id.mobile_audio, R.drawable.ic_audio_headphones, R.string.menu_audio},
                 {R.id.mobile_video_fit, R.drawable.ic_video_camera, R.string.phone_video_menu},
-                {R.id.mobile_more, R.drawable.mobile_player_more, R.string.mobile_player_more}};
+                {R.id.mobile_more, R.drawable.ic_more_sliders, R.string.mobile_player_more}};
         for (int[] def : defs) {
-            ImageButton button = new ImageButton(mContext, null, 0, R.style.MobilePlayerButton);
+            ImageButton button = new ImageButton(mContext, null, 0, R.style.MobileActionButton);
             button.setId(def[0]);
             button.setImageResource(def[1]);
             button.setContentDescription(mContext.getString(def[2]));
