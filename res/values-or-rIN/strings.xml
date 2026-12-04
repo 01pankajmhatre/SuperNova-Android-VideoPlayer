@@ -38,37 +38,21 @@
     <!-- Dialog box button -->
     <!--The fast scroll thumb will show one character from this string depending on the position in the list -->
     <!-- The string used in file/folder infos dialog. -->
-    <string name="video_sources">ଉତ୍ସ</string>
     <!-- Infos dialog tabs -->
-    <string name="info_tab_file">ଫାଇଲ୍ ସୂଚନା</string>
     <string name="info_menu_poster_select">ଅନ୍ୟ ଏକ ପୋଷ୍ଟର୍ ଚୟନ କରନ୍ତୁ</string>
     <string name="info_menu_series_poster_select">ଅନ୍ୟ ଏକ ପୋଷ୍ଟର୍ ଚୟନ କରନ୍ତୁ</string>
     <!-- COVER ROLL -->
     <string name="video_lists">ଚାଳନତାଲିକା</string>
     <!-- The string used in main storage list -->
     <string name="external_storage" tools:ignore="UnusedResources">ବହିଃସ୍ଥ</string>
-    <string name="internal_storage">ଅନ୍ତଃସ୍ଥ</string>
     <string name="network_guest">ଅତିଥି</string>
     <string name="root_storage">ଅନ୍ତଃ ଷ୍ଟୋରେଜ୍</string>
     <!-- VIDEO -->
-    <string name="videos">ଵିଡ଼ିଓ</string>
     <string name="all_videos">ସବୁ ଵିଡ଼ିଓ</string>
     <string name="video_folder">ଫୋଲ୍ଡର୍</string>
     <string name="movies">ଚଳଚ୍ଚିତ୍ର</string>
     <string name="all_movies">ସବୁ ଚଳଚ୍ଚିତ୍ର</string>
-    <string name="all_movies_format">ସବୁ ଚଳଚ୍ଚିତ୍ର  -  %d</string>
     <string name="all_collections" tools:ignore="UnusedResources">ସବୁ ସଂଗ୍ରହ</string>
-    <string name="all_collections_format">ସବୁ ସଂଗ୍ରହ  -  %d</string>
-    <string name="not_watched_movies_format">ଦେଖି ନାହାଁନ୍ତି  -  %d</string>
-    <string name="not_watched_animes_format">ଦେଖି ନାହାଁନ୍ତି  -  %d</string>
-    <string name="movie_collections">ସଂଗ୍ରହ</string>
-    <string name="anime_collections">ଅନିମେ ସଂଗ୍ରହ</string>
-    <string name="not_watched_tvshows_format">ଦେଖି ନାହାଁନ୍ତି  -  %d</string>
-    <string name="not_watched_animeshows_format">ଦେଖି ନାହାଁନ୍ତି  -  %d</string>
-    <string name="all_seasons">ସବୁ ଋତୁ</string>
-    <string name="date_view_week">ସପ୍ତାହ</string>
-    <string name="date_view_month">ମାସ</string>
-    <string name="date_view_year">ଵର୍ଷ</string>
     <string name="mark_as_watched">ଦେଖିସାରିଥିବା ପରି ଚିହ୍ନିତ କର</string>
     <string name="mark_as_not_watched">ଦେଖିନଥିବା ପରି ଚିହ୍ନିତ କର</string>
     <!-- for small screens -->
@@ -82,20 +66,13 @@
     <string name="scrap_cast">ପାତ୍ର</string>
     <string name="scrap_cast_format">ପାତ୍ର: %s</string>
     <string name="scrap_genre">ଧରଣ</string>
-    <string name="scrap_genre_title">ଧରଣ</string>
     <string name="scrap_aired">ପ୍ରସାରଣ ହୋଇଛି</string>
     <string name="scrap_aired_format">ପ୍ରସାରିତ: %s</string>
     <!-- Specific strings for TV shows -->
     <string name="episode_name">ଅଧ୍ୟାୟ</string>
     <string name="episode_season">ଋତୁ</string>
-    <string name="episode_specials">ଵିଶେଷ</string>
     <string name="episode_identification" tools:ignore="PluralsCandidate">ଋତୁ %1$d ଅଧ୍ୟାୟ %2$d</string>
     <string name="season_identification">ଋତୁ %1$d</string>
-    <string name="how_to_mark_season_watched">ଏକ ଋତୁର ସମସ୍ତ ଅଧ୍ୟାୟ ଦେଖିଛନ୍ତି କି ଦେଖିନାହାନ୍ତି ଚିହ୍ନିତ କରିବାକୁ ହେଲେ ତା\' ଉପରେ କ୍ଲିକ୍ କରନ୍ତୁ</string>
-    <string name="how_to_unindex_season">ଏକ ଋତୁର ସମସ୍ତ ଅଧ୍ୟାୟ କାଢ଼ିବାକୁ ହେଲେ ତା\' ଉପରେ କ୍ଲିକ୍ କରନ୍ତୁ</string>
-    <string name="how_to_delete_season">ଏକ ଋତୁର ସମସ୍ତ ଅଧ୍ୟାୟ ଵିଲୋପ କରିବାକୁ ହେଲେ ତା\' ଉପରେ କ୍ଲିକ୍ କରନ୍ତୁ</string>
-    <string name="no_episode_watched">କୌଣସି ଅଧ୍ୟାୟ ଦେଖି ନାହାଁନ୍ତି</string>
-    <string name="all_episodes_watched">ସବୁ ଅଧ୍ୟାୟ ଦେଖି ସାରିଛନ୍ତି</string>
     <plurals name="n_episodes_watched">
         <item quantity="one">%dଟିଏ ଅଧ୍ୟାୟ ଦେଖିଛନ୍ତି</item>
         <item quantity="other">%dଟି ଅଧ୍ୟାୟ ଦେଖିଛନ୍ତି</item>
@@ -118,7 +95,6 @@
     <string name="pref_play_mode_entry_folder">ଫୋଲ୍ଡର୍</string>
     <!-- Skip prompt button labels, shown over the video; keep them short. -->
     <string name="ui_mode_auto">ସ୍ୱତଃ</string>
-    <string name="ui_mode_tv">ଦୂରଦର୍ଶନ</string>
     <string name="pref_s3d_mode_entry_off">ବନ୍ଦ</string>
     <string name="menu_info">ସୂଚନା</string>
     <string name="menu_brightness_settings">ଉଜ୍ଜ୍ୱଳତା</string>
@@ -191,26 +167,7 @@
     <!-- Combined sign-in summary: "Signed in · <sync status>" -->
     <string name="show_all">ସବୁ ଵିଡ଼ିଓ</string>
     <string name="hide_seen">ଦେଖି ନାହାଁନ୍ତି</string>
-    <string name="search_results">ସନ୍ଧାନ ଫଳାଫଳ</string>
-    <string name="no_results_found">କୌଣସି ଫଳାଫଳ ମିଳିଲାନି।</string>
-    <string name="no_results_found_show_helper">ଟିଵି ଶୋ\' ପାଇଁ, \"S01E01\" ପରି ଋତୁ ଓ ଅଧ୍ୟାୟ ଉଲ୍ଲେଖ କରନ୍ତୁ</string>
-    <string name="activate_private_mode">ଘରୋଇ ମୋଡ୍ ସକ୍ରିୟ କରିବା</string>
-    <string name="deactivate_private_mode">ଘରୋଇ ମୋଡ୍ ନିଷ୍କ୍ରିୟ କରିବା</string>
-    <string name="private_mode_is_on">ଘରୋଇ ମୋଡ୍ ଚାଲୁ ଅଛି</string>
-    <string name="private_mode_is_off">ଘରୋଇ ମୋଡ୍ ବନ୍ଦ ଅଛି</string>
-    <string name="private_mode">ଘରୋଇ ମୋଡ୍</string>
-    <string name="dont_show_again">ପୁନଃ ଦେଖାନ୍ତୁନି</string>
     <string name="leanback_browsing" comment="header for network, internal, usb, sdcard">ନେଟୱର୍କ୍ ଓ ଫାଇଲ୍</string>
-    <string name="leanback_subtitles_external">ବହିଃସ୍ଥ</string>
-    <string name="leanback_posters_header">ପୋଷ୍ଟର୍</string>
-    <string name="leanback_season_posters_header">ଋତୁଟିର ପୋଷ୍ଟର୍‌ଗୁଡ଼ା</string>
-    <string name="leanback_poster_changed">ପୋଷ୍ଟର୍ ପରିଵର୍ତ୍ତନ କରାଯାଇଛି</string>
-    <string name="leanback_action_more_details">ଅଧିକ ଵିଵରଣୀ</string>
-    <string name="scheduled_rescan_period_once_a_day">ଦିନରେ ଥରେ</string>
-    <string name="scheduled_rescan_period_twice_a_day">ଦିନରେ ଦୁଇଥର</string>
-    <string name="scheduled_rescan_period_every_six_hours">ପ୍ରତି ୬ ଘଣ୍ଟାରେ</string>
-    <string name="scheduled_rescan_period_every_two_hours">ପ୍ରତି ୨ ଘଣ୍ଟାରେ</string>
-    <string name="scheduled_rescan_period_every_hour">ପ୍ରତି ଘଣ୍ଟାରେ</string>
     <string name="view_more">ଆହୁରି ଦେଖନ୍ତୁ</string>
     <!-- ===== Subtitle settings panel ===== -->
     <!-- Titles -->

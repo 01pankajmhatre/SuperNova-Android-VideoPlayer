@@ -216,6 +216,7 @@ public class AutoScraperActivity extends AppCompatActivity implements AbsListVie
     @Override
     public void onCreate(Bundle icicle) {
         super.onCreate(icicle);
+        if (com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(this)) { finish(); return; }   // metadata disabled: nothing is downloaded
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override

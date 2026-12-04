@@ -8,6 +8,8 @@
     <string name="home_movies">Movies</string>
     <string name="home_series">TV Shows</string>
     <string name="home_count_videos">%1$d videos</string>
+    <string name="home_count_folders">%1$d folders</string>
+    <string name="home_none_folders">No video folders</string>
     <string name="home_count_movies">%1$d movies</string>
     <string name="home_count_series">%1$d TV shows</string>
     <string name="home_none_recent">Nothing played yet</string>

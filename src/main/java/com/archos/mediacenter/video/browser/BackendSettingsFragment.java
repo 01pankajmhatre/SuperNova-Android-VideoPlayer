@@ -18,11 +18,19 @@ public class BackendSettingsFragment extends PreferenceFragmentCompat {
         PreferenceScreen screen = getPreferenceManager().createPreferenceScreen(requireContext());
         setPreferenceScreen(screen);
 
+        PreferenceCategory off = category(screen, R.string.backend_cat_meta_off);
+        addDisableMeta(off);
+
         PreferenceCategory start = category(screen, R.string.backend_cat_start);
         check(start, BackendSettings.KEY_START_META, R.string.backend_start_meta, R.string.backend_start_meta_sum, false);
         check(start, BackendSettings.KEY_START_RESCAN, R.string.backend_start_rescan, R.string.backend_start_rescan_sum, true);
 
         list(start, BackendSettings.KEY_START_DELAY, R.string.backend_start_delay, R.array.backend_delay_labels, R.array.backend_delay_values, "0");
+
+        PreferenceCategory net = category(screen, R.string.backend_cat_network);
+        check(net, BackendSettings.KEY_DISABLE_NET_DISCOVERY, R.string.backend_disable_net_discovery, R.string.backend_disable_net_discovery_sum, false);
+        check(net, BackendSettings.KEY_NET_DISCOVERY_ON_PAGE, R.string.backend_net_discovery_on_page, R.string.backend_net_discovery_on_page_sum, false);
+        net.findPreference(BackendSettings.KEY_NET_DISCOVERY_ON_PAGE).setDependency(BackendSettings.KEY_DISABLE_NET_DISCOVERY);   // only meaningful while the automatic discovery is disabled
 
         PreferenceCategory play = category(screen, R.string.backend_cat_playback);
         check(play, BackendSettings.KEY_PLAY_PAUSE_META, R.string.backend_play_pause, R.string.backend_play_pause_sum, true);
@@ -47,6 +55,53 @@ public class BackendSettingsFragment extends PreferenceFragmentCompat {
         check(perf, BackendSettings.KEY_SKIP_LOW_BATTERY, R.string.backend_low_battery, R.string.backend_low_battery_sum, true);
         list(perf, BackendSettings.KEY_HOME_ROW_LIMIT, R.string.backend_row_limit, R.array.backend_row_limit_labels, R.array.backend_row_limit_values, "40");
         addCacheAction(perf);
+
+        updateMetaDependents();
+    }
+
+    private CheckBoxPreference mDisableMeta;
+
+    /** Disable metadata: clears the existing metadata, stops fetching new metadata, videos use thumbnails taken from the video. */
+    private void addDisableMeta(PreferenceCategory cat) {
+        mDisableMeta = new CheckBoxPreference(requireContext());
+        mDisableMeta.setKey(BackendSettings.KEY_DISABLE_META);
+        mDisableMeta.setTitle(R.string.backend_disable_meta);
+        mDisableMeta.setSummary(R.string.backend_disable_meta_sum);
+        mDisableMeta.setDefaultValue(false);
+        mDisableMeta.setOnPreferenceChangeListener((pref, value) -> {
+            final boolean disable = Boolean.TRUE.equals(value);
+            if (!disable) {
+                BackendSettings.setMetaDisabled(requireContext(), false);
+                updateMetaDependents();
+                return true;
+            }
+            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.backend_disable_meta)
+                    .setMessage(R.string.backend_disable_meta_confirm)
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .setPositiveButton(android.R.string.ok, (d, w) -> {
+                        BackendSettings.setMetaDisabled(requireContext(), true);
+                        mDisableMeta.setChecked(true);
+                        updateMetaDependents();
+                    })
+                    .show();
+            return false;   // set by the dialog
+        });
+        cat.addPreference(mDisableMeta);
+    }
+
+    /** The other metadata settings mean nothing while the metadata is disabled. */
+    private void updateMetaDependents() {
+        boolean enabled = !BackendSettings.isMetaDisabled(requireContext());
+        PreferenceScreen screen = getPreferenceScreen();
+        String[] keys = {BackendSettings.KEY_START_META, BackendSettings.KEY_PLAY_PAUSE_META,
+                com.archos.mediascraper.AutoScrapeService.KEY_ENABLE_AUTO_SCRAP, BackendSettings.KEY_SHOW_POSTERS,
+                BackendSettings.KEY_SHOW_BACKDROPS, BackendSettings.KEY_POSTER_QUALITY, BackendSettings.KEY_BACKDROP_QUALITY,
+                BackendSettings.KEY_BACKDROP_WIFI, BackendSettings.KEY_REFRESH_INTERVAL};
+        for (String key : keys) {
+            androidx.preference.Preference p = screen.findPreference(key);
+            if (p != null) p.setEnabled(enabled);
+        }
     }
 
     private void addCacheAction(PreferenceCategory cat) {

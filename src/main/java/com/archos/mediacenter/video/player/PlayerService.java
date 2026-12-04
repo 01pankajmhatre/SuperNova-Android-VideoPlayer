@@ -58,10 +58,8 @@ import com.archos.mediacenter.utils.videodb.IndexHelper;
 import com.archos.mediacenter.utils.videodb.VideoDbInfo;
 import com.archos.mediacenter.video.CustomApplication;
 import com.archos.mediacenter.video.R;
-import com.archos.mediacenter.video.browser.BootupRecommandationService;
 import com.archos.mediacenter.video.browser.adapters.object.Video;
 import com.archos.mediacenter.video.browser.subtitlesmanager.SubtitleManager;
-import com.archos.mediacenter.video.leanback.channels.ChannelManager;
 import com.archos.mediacenter.video.utils.MiscUtils;
 import com.archos.mediacenter.video.utils.VideoMetadata;
 import com.archos.mediacenter.video.utils.VideoUtils;
@@ -628,8 +626,8 @@ public class PlayerService extends Service implements Player.Listener, IndexHelp
         mSkipDatabase = externalPlayerLaunch;
         if (mSkipDatabase) mDatabaseInfoHasBeenRetrieved = true;
         // The service decides for every new playback: a fresh launch from the app can never inherit "external" from an earlier video
-        if (!continuingSession) PrivateMode.setExternalSession(externalPlayerLaunch);
-        log.info("onStart history: externalPlayerLaunch={} historyOff={} uri={}", externalPlayerLaunch, PrivateMode.isHistoryOff(), mUri);
+        if (!continuingSession) PlaybackHistory.setExternalSession(externalPlayerLaunch);
+        log.info("onStart history: externalPlayerLaunch={} historyOff={} uri={}", externalPlayerLaunch, PlaybackHistory.isHistoryOff(), mUri);
         if(mIndexHelper!=null&&mVideoInfo==null&&!mSkipDatabase) {
             if (log.isDebugEnabled()) log.debug("onStart: mIndexHelper != null, call requestVideoDb()");
             requestVideoDb();
@@ -654,11 +652,11 @@ public class PlayerService extends Service implements Player.Listener, IndexHelp
                 onVideoDb(empty, null);
             }, mSkipDatabase ? 0 : 4000);
         }
-        if (!PrivateMode.isHistoryOff()) {
+        if (!PlaybackHistory.isHistoryOff()) {
             setNowPlayingCard();
         }
         mPlayerState = PlayerState.PREPARING;
-        if (!PrivateMode.isHistoryOff()) {
+        if (!PlaybackHistory.isHistoryOff()) {
             updateNowPlayingState();
         }
     }
@@ -1097,7 +1095,7 @@ public class PlayerService extends Service implements Player.Listener, IndexHelp
     }
 
     public void persistVideoInfoFromFrontend(VideoDbInfo videoInfo) {
-        if (videoInfo == null || mIndexHelper == null || PrivateMode.isHistoryOff()) return;
+        if (videoInfo == null || mIndexHelper == null || PlaybackHistory.isHistoryOff()) return;
         if (Objects.equals(mPlaybackSession.uri, videoInfo.uri)) {
             int position = mPlaybackSession.completed
                     ? LAST_POSITION_END
@@ -1116,7 +1114,7 @@ public class PlayerService extends Service implements Player.Listener, IndexHelp
                         : captureCurrentPosition(mPlayer != null && !mPlayer.isPaused());
                 if (log.isDebugEnabled()) log.debug("saveVideoStateIfReady: source={} position={} completed={}",
                         mPlaybackSession.selectedSource, resumePosition, mPlaybackSession.completed);
-                if (mVideoInfo != null && !PrivateMode.isHistoryOff()) {
+                if (mVideoInfo != null && !PlaybackHistory.isHistoryOff()) {
                     mVideoInfo.resume = resumePosition;
                     int duration = mPlayer.getDuration();
                     if (duration > 0)
@@ -1135,16 +1133,6 @@ public class PlayerService extends Service implements Player.Listener, IndexHelp
                     mVideoInfo.lastTimePlayed = utcSeconds;
                     log.info("saveVideoStateIfReady: save bookmark at {} for videoId {}", mVideoInfo.lastTimePlayed, mVideoInfo.id);
                     mIndexHelper.writeVideoInfo(mVideoInfo, mNetworkBookmarksEnabled);
-                    
-                    
-                    // BootupRecommendationService is for before Android O otherwise TV channels are used
-                    if (ArchosFeatures.isAndroidTV(this))
-                        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-                            Intent intent = new Intent(BootupRecommandationService.UPDATE_ACTION);
-                            intent.setPackage(ArchosUtils.getGlobalContext().getPackageName());
-                            sendBroadcast(intent);
-                        } else
-                            ChannelManager.refreshChannels(this);
                 }
             }
         }
@@ -1179,7 +1167,7 @@ public class PlayerService extends Service implements Player.Listener, IndexHelp
             mPlayer.pause(PlayerController.STATE_OTHER);
             mPlayer.stopPlayback();
             mPlayerState = PlayerState.STOPPED;
-            if (!PrivateMode.isHistoryOff()) {
+            if (!PlaybackHistory.isHistoryOff()) {
                 stopNowPlayingCard();
             }
         }
@@ -1249,7 +1237,7 @@ public class PlayerService extends Service implements Player.Listener, IndexHelp
     }
 
     private void markCurrentVideoWatchedIfComplete() {
-        if (mVideoInfo == null || mVideoInfo.id < 0 || PrivateMode.isHistoryOff()
+        if (mVideoInfo == null || mVideoInfo.id < 0 || PlaybackHistory.isHistoryOff()
                 || !LocalWatchState.shouldMarkWatched(getPlayerProgress())) return;
         ContentValues values = new ContentValues(1);
         values.put(VideoStore.Video.VideoColumns.ARCHOS_TRAKT_SEEN, LocalWatchState.WATCHED);
@@ -1337,7 +1325,7 @@ public class PlayerService extends Service implements Player.Listener, IndexHelp
 
         @Override
         public void onChange(boolean selfChange) {
-            if (mVideoInfo != null && (mVideoInfo.id==-1||mVideoInfo.scraperId <=0)&&!PrivateMode.isHistoryOff()){ // if we need to update
+            if (mVideoInfo != null && (mVideoInfo.id==-1||mVideoInfo.scraperId <=0)&&!PlaybackHistory.isHistoryOff()){ // if we need to update
                 if (log.isDebugEnabled()) log.debug("VideoObserver onChange: update from db");
                 VideoDbInfo info = VideoDbInfo.fromUri(getContentResolver(), mVideoInfo.uri);
                 if (info != null) {
@@ -1352,7 +1340,7 @@ public class PlayerService extends Service implements Player.Listener, IndexHelp
                         mIndexHelper.writeVideoInfo(mVideoInfo, true);
                     }
 
-                    if (!PrivateMode.isHistoryOff())
+                    if (!PlaybackHistory.isHistoryOff())
                         updateNowPlayingMetadata();
                     // check if it has been scraped
                 }
@@ -1373,7 +1361,7 @@ public class PlayerService extends Service implements Player.Listener, IndexHelp
                 }
                 else
                     mScraperTag = result.tag; // save it, it will be retrieved when index has worked
-                if (!PrivateMode.isHistoryOff())
+                if (!PlaybackHistory.isHistoryOff())
                 updateNowPlayingMetadata();
             }*/
         }
@@ -1411,12 +1399,12 @@ public class PlayerService extends Service implements Player.Listener, IndexHelp
         // when returning quickly from screensaver (issue #1590). The lastTimePlayed will
         // be updated when the video is actually stopped via saveVideoStateIfReady().
         // Simply update the in-memory timestamp for now.
-        if (!PrivateMode.isHistoryOff()&&mVideoInfo!=null) {
+        if (!PlaybackHistory.isHistoryOff()&&mVideoInfo!=null) {
             mVideoInfo.lastTimePlayed = Long.valueOf(System.currentTimeMillis() / 1000L);
         }
         mUri = mVideoInfo.uri;
         mIntent.setData(mUri);
-        if (!PrivateMode.isHistoryOff()) {
+        if (!PlaybackHistory.isHistoryOff()) {
             updateNowPlayingMetadata();
         }
         if(mCallOnDataUriOKWhenVideoInfoIsSet)
@@ -1728,7 +1716,7 @@ public class PlayerService extends Service implements Player.Listener, IndexHelp
     }
 
     public void requestIndexAndScrap(){
-        if (!PrivateMode.isHistoryOff()) {
+        if (!PlaybackHistory.isHistoryOff()) {
             if (mVideoInfo.id == -1) {
                 mHasRequestedIndexing = true;
 
@@ -1756,7 +1744,7 @@ public class PlayerService extends Service implements Player.Listener, IndexHelp
     public void onPrepared() {
         if (log.isDebugEnabled()) log.debug("onPrepared()");
         mPlayerState = PlayerState.PREPARED;
-        if (!PrivateMode.isHistoryOff()) {
+        if (!PlaybackHistory.isHistoryOff()) {
             updateNowPlayingState();
         }
         if(mPlayerFrontend!=null) {
@@ -1773,7 +1761,7 @@ public class PlayerService extends Service implements Player.Listener, IndexHelp
         if (log.isDebugEnabled()) log.debug("onCompletion");
         mPlayerState = PlayerState.STOPPED;
 
-        if (!PrivateMode.isHistoryOff()) {
+        if (!PlaybackHistory.isHistoryOff()) {
             updateNowPlayingState();
         }
         mPlaybackSession.completed = true;
@@ -1813,7 +1801,7 @@ public class PlayerService extends Service implements Player.Listener, IndexHelp
     public boolean onError(int errorCode, int errorQualCode, String msg) {
         if (log.isDebugEnabled()) log.debug("onError");
         mPlayerState = PlayerState.STOPPED;
-        if (!PrivateMode.isHistoryOff()) {
+        if (!PlaybackHistory.isHistoryOff()) {
             updateNowPlayingState();
         }
         if(mPlayerFrontend!=null) {
@@ -1858,7 +1846,7 @@ public class PlayerService extends Service implements Player.Listener, IndexHelp
         mPlayOnResume = true;
         
         // Seek-induced pause/resume is momentary: skip the notification/state refresh work.
-        if (state != PlayerController.STATE_SEEK && !PrivateMode.isHistoryOff()) {
+        if (state != PlayerController.STATE_SEEK && !PlaybackHistory.isHistoryOff()) {
             updateNowPlayingState();
         }
         if(mPlayerFrontend!=null) {
@@ -1876,7 +1864,7 @@ public class PlayerService extends Service implements Player.Listener, IndexHelp
         // Seek-induced pause is momentary: skip DB save and notification refresh so the seek is not delayed.
         if (state != PlayerController.STATE_SEEK) {
             saveVideoStateIfReady();
-            if (!PrivateMode.isHistoryOff()) {
+            if (!PlaybackHistory.isHistoryOff()) {
                 updateNowPlayingState();
             }
         }
@@ -2646,7 +2634,7 @@ public class PlayerService extends Service implements Player.Listener, IndexHelp
     }
 
     private String showKey() {
-        return PrivateMode.isHistoryOff() ? null : ShowPlaybackPrefs.keyOf(mVideoInfo);
+        return PlaybackHistory.isHistoryOff() ? null : ShowPlaybackPrefs.keyOf(mVideoInfo);
     }
 
     private String subtitleLanguageCode(VideoMetadata md, int index) {
@@ -2702,7 +2690,7 @@ public class PlayerService extends Service implements Player.Listener, IndexHelp
 
     /** Video format remembered for this episode's show, or null. */
     public Integer getShowVideoFormat(VideoDbInfo info) {
-        String key = PrivateMode.isHistoryOff() ? null : ShowPlaybackPrefs.keyOf(info);
+        String key = PlaybackHistory.isHistoryOff() ? null : ShowPlaybackPrefs.keyOf(info);
         return key == null ? null : showPrefs().getVideoFormat(key);
     }
 

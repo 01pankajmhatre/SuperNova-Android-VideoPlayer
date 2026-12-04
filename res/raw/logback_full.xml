@@ -37,7 +37,6 @@
     <!-- Debug first activity -->
     <logger name="com.archos.mediacenter.video.browser.MainActivity" level="INFO"/>
     <logger name="com.archos.mediacenter.video.browser.MainFragment" level="INFO"/>
-    <logger name="com.archos.mediacenter.video.leanback.MainFragment" level="INFO"/>
     <logger name="com.archos.mediacenter.video.CustomApplication" level="INFO"/>
 
     <logger name="com.archos.mediacenter.video.browser.FileManagerService" level="INFO"/>
@@ -70,7 +69,6 @@
     <logger name="com.archos.filecorelibrary.webdav" level="INFO"/>
 
     <logger name="com.archos.mediacenter.video.browser.filebrowsing.BrowserByFolder" level="INFO"/>
-    <logger name="com.archos.mediacenter.video.leanback.filebrowsing.ListingFragment" level="INFO"/>
 
     <logger name="com.archos.mediacenter.filecoreextension.upnp2" level="INFO"/>
     <logger name="com.archos.mediacenter.upnp" level="INFO"/>
@@ -78,7 +76,6 @@
     <logger name="org.jupnp.transport.impl.DatagramIOImpl" level="OFF"/>
     <logger name="org.jupnp.android.AndroidRouter" level="WARN"/>
     <logger name="com.archos.filecorelibrary.samba.NetworkCredentialsDatabase" level="INFO"/>
-    <logger name="com.archos.mediacenter.video.leanback.network.NetworkServerCredentialsDialog" level="INFO"/>
 
     <!-- bookmarks (also in PlayerService -->
     <logger name="com.archos.mediacenter.utils.videodb.XmlDb" level="INFO"/>
@@ -99,10 +96,6 @@
 
     <!-- Debug: Did not manage to access the file -->
     <logger name="com.archos.mediacenter.video.info.VideoInfoActivityFragment" level="INFO"/>
-    <logger name="com.archos.mediacenter.video.leanback.details.VideoDetailsFragment" level="INFO"/>
-    <logger name="com.archos.mediacenter.video.leanback.details.FileDetailsRowPresenter" level="INFO"/>
-    <logger name="com.archos.mediacenter.video.leanback.overlay.ScannerAndScraperProgress" level="INFO"/>
-    <logger name="com.archos.mediacenter.video.leanback.overlay.Overlay" level="INFO"/>
 
     <logger name="com.archos.mediacenter.video.info.VideoInfoCommonClass" level="INFO"/>
     <logger name="com.archos.mediacenter.video.utils.VideoMetadata" level="INFO"/>
@@ -167,7 +160,6 @@
     <logger name="com.archos.mediascraper.EpisodeTags" level="INFO"/>
     <logger name="com.archos.mediascraper.MovieTags" level="INFO"/>
 
-    <logger name="com.archos.mediacenter.video.leanback.scrapping" level="INFO"/>
     <logger name="com.archos.mediacenter.video.info" level="INFO"/>
 
     <logger name="com.archos.mediaprovider.video.ScraperTables" level="INFO"/>
@@ -200,7 +192,6 @@
     <logger name="com.archos.filecorelibrary.ExtStorageReceiver" level="INFO"/>
 
     <logger name="com.archos.mediacenter.video.utils.DelayedBackgroundLoader" level="INFO"/>
-    <logger name="com.archos.mediacenter.video.leanback.UnavailablePosterBroadcastReceiver" level="INFO"/>
 
     <includes>
         <include file="${LOG_DIR}/logback.xml" optional="true" />

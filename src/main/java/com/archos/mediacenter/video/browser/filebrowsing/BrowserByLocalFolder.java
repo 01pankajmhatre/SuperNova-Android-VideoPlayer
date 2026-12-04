@@ -44,8 +44,10 @@ public abstract class BrowserByLocalFolder extends BrowserByFolder {
         }
 
         if (info != null && getFileType(info.position) == FileExtendedInfo.FileType.Directory) {
-            menu.add(0, R.string.start_auto_scraper_activity, 0,
-                    R.string.start_auto_scraper_activity);
+            if (!com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(getActivity())) {
+                menu.add(0, R.string.start_auto_scraper_activity, 0,
+                        R.string.start_auto_scraper_activity);
+            }
             // TODO unhide
             // menu.add(0, R.string.nfo_export_folder, 0, R.string.nfo_export_folder);
         }

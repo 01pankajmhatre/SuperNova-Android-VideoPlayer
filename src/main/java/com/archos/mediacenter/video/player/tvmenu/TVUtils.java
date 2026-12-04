@@ -15,8 +15,6 @@
 package com.archos.mediacenter.video.player.tvmenu;
 
 import android.content.Context;
-import android.content.SharedPreferences;
-import androidx.preference.PreferenceManager;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewParent;
@@ -59,23 +57,15 @@ public class TVUtils {
         return false;
     }
     /**
-     * True on an Android TV device whose user chose the phone/tablet UI. The whole app (and the player)
-     * must then behave as the phone UI; the remote's D-pad only drives focus. Same rule as
-     * UiChoiceDialog.applicationIsInLeanbackMode(), without its debug logging (this is called very often).
+     * True on an Android TV device. The Leanback/TV interface no longer exists: the app always runs
+     * the phone/tablet UI, and on a TV the remote's D-pad only drives focus.
      */
     public static boolean isPhoneUiOnTv(Context ct) {
-        return ct.getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)
-                && !PreferenceManager.getDefaultSharedPreferences(ct).getBoolean("always_leanback_on_tv_key", true);
+        return ct.getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK);
     }
 
     public static boolean isTV(Context ct){
-        if (isPhoneUiOnTv(ct)) return false; // phone UI selected on a TV: never the TV UI
-        SharedPreferences mPreferences = PreferenceManager.getDefaultSharedPreferences(ct);
-        String mode = mPreferences.getString("uimode", "0");
-        if (mode.equals("1"))
-            return false;
-        if (mode.equals("2"))
-            return true;
+        if (isPhoneUiOnTv(ct)) return false; // phone UI on a TV: never the TV UI
         // make chromeOS considered as being TV
         return (ArchosFeatures.isAndroidTV(ct) || ArchosFeatures.isChromeOS(ct));
     }

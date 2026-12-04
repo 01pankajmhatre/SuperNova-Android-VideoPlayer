@@ -24,6 +24,8 @@ public class VideoEffect {
     public static final int EFFECT_STEREO_MERGE        = 0x00010000;
     public static final int EFFECT_STEREO_MERGE_ARCHOS = 0x00020000;
     public static final int EFFECT_STEREO_SPLIT        = 0x00040000 | EFFECT_NEED_OPENGL;
+    /** Flat 2D picture through a shader: brightness, contrast, saturation, exposure, gamma, HDR to SDR. */
+    public static final int EFFECT_ADJUST              = 0x00080000 | EFFECT_NEED_OPENGL;
 
     public static final int NORMAL_2D_MODE = 0x000000000;
     public static final int STEREO_2D_MODE = 0x000000001;

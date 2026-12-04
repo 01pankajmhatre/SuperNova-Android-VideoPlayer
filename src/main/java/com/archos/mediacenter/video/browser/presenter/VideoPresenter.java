@@ -97,7 +97,21 @@ public class VideoPresenter extends CommonPresenter{
         boolean resume = video.getResumeMs()>0||video.getRemoteResumeMs()>0;
         //boolean subtitles = video.hasSubtitles();
         // Set duration.
-        if(holder.info!=null) {
+        if (holder.durationBadge != null) {
+            // list row: the total time sits on the thumbnail (bottom right), the info line shows the technical details
+            if (video.getDurationMs() > 0) {
+                holder.durationBadge.setText(MediaUtils.formatTime(video.getDurationMs()));
+                holder.durationBadge.setVisibility(View.VISIBLE);
+            } else {
+                holder.durationBadge.setVisibility(View.GONE);
+            }
+            if (holder.info != null) {
+                VideoTechLine.requestMissing(mContext, video);
+                String tech = VideoTechLine.build(video);
+                holder.info.setText(tech);
+                holder.info.setVisibility(tech.isEmpty() ? View.INVISIBLE : View.VISIBLE);
+            }
+        } else if(holder.info!=null) {
             if (video.getDurationMs() > 0) {
 
                 holder.info.setVisibility(View.VISIBLE);

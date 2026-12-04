@@ -14,7 +14,6 @@ Nejlepší přehrávač:
 - podporované formáty titulků: SRT, SUB, ASS, SMI, atd.
 
 Jednoduché použití na TV:
-- dedikované uživatelské rozhraní pro jednoduché použití na Android TV (tzv. “leanback” rozhraní)
 - AC3/DTS passthrough (HDMI or S/PDIF) on supported hardware: Nexus Player, NVidia SHIELD TV, Rockchip and AmLogic based TV-boxes
 - podpora režimu 3D ve formátech side-by-side a top-bottom pro 3D televize
 - režim Audio Boost pro zvýšení úrovně zvuku
@@ -29,7 +28,6 @@ Procházejte média způsobem, který vám vyhovuje:
 A ještě více: 
 - obnovení přehrávání pro síťová zařízení
 - zpracování metadat z NFO souborů pro získání popisů a plakátů
-- možnost naplánovat opětovné skenování vašeho obsahu na síti (pouze v rozhraní "leanback")
 - soukromý režim: dočasně vypnuté ukládání historie sledování
 - možnost ručního nastavení synchronizace titulků
 - možnost ručního nastavení synchronizace audia a videa

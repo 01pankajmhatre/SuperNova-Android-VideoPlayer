@@ -43,28 +43,21 @@
     <!--The fast scroll thumb will show one character from this string depending on the position in the list -->
     <string name="fast_scroll_alphabet">\u0020ᱚᱛᱜᱝᱞᱟᱠᱡᱢᱣᱤᱥᱦᱧᱨᱩᱪᱫᱬᱭᱮᱯᱰᱱᱲᱳᱴᱵᱶᱷᱸᱹᱻ-ᱽ</string>
     <!-- The string used in file/folder infos dialog. -->
-    <string name="video_sources">ᱯᱷᱮᱰᱟᱛ</string>
     <!-- Infos dialog tabs -->
-    <string name="info_tab_file">ᱨᱮᱫ ᱵᱤᱵᱨᱚᱬ</string>
     <string name="info_menu_backdrop_select">ᱵᱮᱠᱰᱨᱚᱯ</string>
     <string name="info_menu_series_backdrop_select">ᱥᱮᱨᱤᱡᱽ ᱵᱮᱠᱰᱨᱚᱯ</string>
     <string name="info_menu_poster_select">ᱮᱴᱟᱜ ᱯᱳᱥᱴᱟᱨ ᱵᱟᱪᱷᱟᱣ ᱢᱮ</string>
     <string name="info_menu_series_poster_select">ᱮᱴᱟᱜ ᱯᱳᱥᱴᱟᱨ ᱵᱟᱪᱷᱟᱣ ᱢᱮ</string>
     <!-- COVER ROLL -->
-    <string name="watching_up_next">ᱧᱮᱞ/ᱛᱟᱭᱚᱢ ᱪᱮᱛᱟᱱ</string>
     <string name="recently_added">ᱱᱤᱛᱚᱜ ᱜᱮ ᱥᱮᱞᱮᱫ ᱟᱠᱟᱱᱟ</string>
     <string name="recently_added_videos">ᱱᱤᱛᱚᱜ ᱜᱮ ᱥᱮᱞᱮᱫ ᱟᱠᱟᱱᱟ</string>
     <string name="recently_played">ᱱᱤᱛᱚᱜ ᱜᱮ ᱪᱟᱞᱩ ᱞᱮᱱᱟ</string>
     <string name="recently_played_videos">ᱱᱤᱛᱚᱜ ᱜᱮ ᱪᱟᱞᱩ ᱞᱮᱱᱟ</string>
-    <string name="new_and_unwatched">ᱧᱮᱞ ᱞᱟᱹᱜᱤᱫ ᱱᱟᱶᱟ</string>
     <string name="new_and_unwatched_videos">ᱧᱮᱞ ᱞᱟᱹᱜᱤᱫ ᱱᱟᱶᱟ</string>
-    <string name="keep_watching">ᱧᱮᱞ ᱛᱟᱦᱮᱱ ᱢᱮ</string>
     <string name="keep_watching_videos">ᱧᱮᱞ ᱛᱟᱦᱮᱱ ᱢᱮ</string>
     <string name="video_lists">ᱯᱞᱮᱞᱤᱥᱴ</string>
     <!-- The string used in main storage list -->
     <string name="external_storage" tools:ignore="UnusedResources">ᱵᱟᱦᱤᱨᱤ</string>
-    <string name="internal_storage">ᱵᱷᱤᱛᱨᱤ </string>
-    <string name="network_storage">ᱱᱮᱴᱣᱟᱨᱠ</string>
     <string name="sd_card_storage">SD ᱠᱟᱨᱰ</string>
     <string name="usb_host_storage">ᱵᱟᱦᱨᱤ ᱰᱨᱟᱭᱤᱵᱷ</string>
     <string name="other_storage">ᱰᱨᱟᱭᱤᱵᱷ </string>
@@ -76,47 +69,15 @@
     <string name="network_cling">UPNP (ᱵᱮᱵᱷᱟᱨ)</string>
     <string name="root_storage">ᱵᱷᱤᱛᱨᱤ ᱥᱴᱳᱨᱮᱡᱽ</string>
     <!-- VIDEO -->
-    <string name="videos">ᱵᱷᱤᱰᱤᱭᱳ ᱠᱚ </string>
     <string name="all_videos">ᱥᱟᱱᱟᱢ ᱵᱷᱤᱰᱤᱭᱳ</string>
     <string name="not_played_yet_videos">ᱱᱤᱛ ᱫᱷᱟᱹᱵᱤᱡ ᱵᱟᱝ ᱪᱟᱹᱞᱩ ᱟᱠᱟᱱᱟ</string>
     <string name="video_folder">ᱯᱷᱚᱞᱰᱟᱨ ᱠᱚ</string>
     <string name="movies">ᱪᱚᱞᱚᱱᱪᱤᱛᱟᱹᱨ ᱠᱚ </string>
-    <string name="animes">ᱮᱱᱤᱢᱮᱥᱚᱱ ᱠᱚ</string>
     <string name="all_movies">ᱥᱟᱱᱟᱢ ᱪᱚᱞᱚᱱᱪᱤᱛᱟᱹᱨ ᱠᱚ</string>
-    <string name="all_movies_format">ᱥᱟᱱᱟᱢ ᱪᱚᱞᱚᱱᱪᱤᱛᱟᱹᱨ - %d</string>
-    <string name="all_animes_format">ᱮᱱᱤᱢᱮᱥᱚᱱ ᱯᱷᱤᱞᱤᱢ ᱠᱚ - %d</string>
     <string name="all_collections" tools:ignore="UnusedResources">ᱥᱟᱱᱟᱢ ᱡᱟᱣᱨᱟ</string>
-    <string name="all_collections_format">ᱥᱟᱱᱟᱢ ᱡᱟᱣᱨᱟ - %d</string>
-    <string name="not_watched_movies_format">ᱵᱟᱝ ᱧᱮᱞ ᱟᱠᱟᱱᱟ - %d</string>
-    <string name="not_watched_animes_format">ᱵᱟᱝ ᱧᱮᱞ ᱟᱠᱟᱱᱟ - %d</string>
-    <string name="movies_by_alpha">ᱯᱷᱤᱞᱤᱢ ᱠᱚ ᱪᱤᱠᱤ ᱞᱮᱠᱟᱛᱮ</string>
     <string name="movies_by_genre">ᱦᱟᱹᱴᱤᱧ ᱞᱮᱠᱟᱛᱮ ᱯᱷᱤᱞᱤᱢ</string>
-    <string name="movies_by_rating">ᱨᱮᱴᱤᱝ ᱞᱮᱠᱟᱛᱮ ᱯᱷᱤᱞᱤᱢ</string>
-    <string name="movie_collections">ᱡᱟᱣᱨᱟ</string>
-    <string name="anime_collections">ᱮᱱᱤᱢᱮ ᱡᱟᱣᱨᱟ ᱠᱚ</string>
     <string name="movies_by_year">ᱥᱮᱨᱢᱟ ᱞᱮᱠᱟᱛᱮ ᱯᱷᱤᱞᱤᱢ</string>
     <string name="all_tv_shows">ᱴᱤᱵᱷᱤ ᱥᱚ</string>
-    <string name="all_tvshows">ᱥᱟᱱᱟᱢ TV ᱥᱚ</string>
-    <string name="all_animes">ᱥᱟᱱᱟᱢ ᱮᱱᱤᱢᱮᱥᱚᱱ ᱯᱷᱤᱞᱤᱢ</string>
-    <string name="all_animes_row">ᱥᱟᱱᱟᱢ ᱮᱱᱤᱢᱮᱥᱚᱱ ᱠᱚ</string>
-    <string name="all_animeshows">ᱥᱟᱱᱟᱢ ᱮᱱᱤᱢᱮᱥᱚᱱ ᱴᱤᱵᱷᱤ ᱥᱚ</string>
-    <string name="animes_by_alpha">ᱮᱱᱤᱢᱮᱥᱚᱱ ᱯᱷᱤᱞᱤᱢ ᱠᱚ ᱪᱤᱠᱤ ᱞᱮᱠᱟᱛᱮ</string>
-    <string name="animes_by_genre">ᱦᱟᱹᱴᱤᱧ ᱞᱮᱠᱟᱛᱮ ᱮᱱᱤᱢᱮᱥᱚᱱ ᱯᱷᱤᱞᱤᱢ</string>
-    <string name="animes_by_rating">ᱨᱮᱴᱤᱝ ᱞᱮᱠᱟᱛᱮ ᱮᱱᱤᱢᱮᱥᱚᱱ ᱯᱷᱤᱞᱤᱢ</string>
-    <string name="animes_by_year">ᱥᱮᱨᱢᱟ ᱞᱮᱠᱟᱛᱮ ᱮᱱᱤᱢᱮᱥᱚᱱ ᱯᱷᱤᱞᱤᱢ</string>
-    <string name="all_tvshows_format">ᱥᱟᱱᱟᱢ TV ᱥᱚ ᱠᱚ - %d</string>
-    <string name="not_watched_tvshows_format">ᱵᱟᱝ ᱧᱮᱞ ᱟᱠᱟᱱᱟ - %d</string>
-    <string name="all_animeshows_format">ᱮᱱᱤᱢᱮᱥᱚᱱ ᱴᱤᱵᱷᱤ ᱥᱚᱫᱚᱨ ᱠᱚ - %d</string>
-    <string name="not_watched_animeshows_format">ᱵᱟᱝ ᱧᱮᱞ ᱟᱠᱟᱱᱟ - %d</string>
-    <string name="all_seasons">ᱥᱟᱱᱟᱢ ᱨᱤᱛᱩ</string>
-    <string name="tvshows_by_alpha">ᱴᱤᱵᱷᱤ ᱫᱚ ᱪᱤᱠᱤ ᱞᱮᱠᱟᱛᱮ ᱩᱫᱩᱜᱚᱜ ᱠᱟᱱᱟ</string>
-    <string name="tvshows_by_genre">ᱦᱟᱹᱴᱤᱧ ᱞᱮᱠᱟᱛᱮ ᱴᱤᱵᱷᱤ ᱥᱚ</string>
-    <string name="tvshows_by_rating">ᱨᱮᱴᱤᱝ ᱞᱮᱠᱟᱛᱮ ᱴᱤᱵᱷᱤ ᱥᱚ</string>
-    <string name="animation_shows_by_alpha">ᱮᱱᱤᱢᱮᱥᱚᱱ ᱥᱚ ᱠᱚ ᱪᱤᱠᱤ ᱞᱮᱠᱟᱛᱮ</string>
-    <string name="episodes_by_date">ᱢᱟᱹᱦᱤᱛ ᱞᱮᱠᱟᱛᱮ ᱮᱯᱤᱥᱚᱰ</string>
-    <string name="date_view_week">ᱦᱟᱯᱛᱟ</string>
-    <string name="date_view_month">ᱪᱟᱸᱫᱚ</string>
-    <string name="date_view_year">ᱥᱮᱨᱢᱟ</string>
     <string name="all_movies_and_tv_shows">ᱯᱷᱤᱞᱤᱢ ᱟᱨ ᱴᱤᱵᱷᱤ ᱥᱚ</string>
     <string name="non_scraped_videos">ᱵᱟᱝ ᱥᱠᱨᱮᱯ ᱵᱷᱤᱰᱤᱭᱳ ᱠᱚ</string>
     <string name="cannot_open_video">ᱱᱚᱣᱟ ᱵᱷᱤᱰᱤᱭᱳ ᱵᱟᱝ ᱡᱷᱤᱡᱽ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ</string>
@@ -127,7 +88,6 @@
     <string name="remote_resume">ᱨᱤᱢᱚᱴ ᱨᱮᱡᱩᱢ</string>
     <string name="bookmark">ᱵᱩᱠᱢᱟᱨᱠ</string>
     <string name="delete">ᱢᱮᱴᱟᱣ ᱢᱮ </string>
-    <string name="confirm_delete_short">ᱢᱮᱴᱟᱣ ᱴᱷᱟᱹᱣᱠᱟᱹ ᱢᱮ</string>
     <string name="delete_resume">ᱨᱤᱡᱩᱢ ᱢᱮᱴᱟᱣ ᱢᱮ</string>
     <string name="mark_as_watched">ᱢᱟᱨᱠ ᱧᱮᱞ ᱠᱮᱫᱟᱭ</string>
     <string name="mark_as_not_watched">ᱢᱟᱨᱠ ᱵᱟᱭ ᱧᱮᱞ ᱟᱠᱟᱫᱟ</string>
@@ -135,7 +95,6 @@
     <string name="scrap_remove">ᱵᱟᱰᱟᱭ ᱚᱪᱚᱜᱽ ᱢᱮ</string>
     <string name="scrap_remove_short">ᱚᱪᱚᱜᱽ ᱢᱮᱸ</string>
     <!-- for small screens -->
-    <string name="scrap_change">ᱥᱟᱱᱟᱢ ᱮᱯᱤᱥᱚᱰ ᱨᱮᱭᱟᱜ ᱵᱟᱯᱟᱰᱟᱭ ᱵᱚᱫᱚᱞ ᱢᱮ</string>
     <string name="scrap_series_change">ᱥᱮᱨᱤᱡᱽ ᱵᱟᱯᱟᱰᱟᱭ ᱵᱚᱫᱚᱞ ᱢᱮ</string>
     <!-- Generic strings for Movies or TV shows -->
     <!-- Specific strings for TV shows -->
@@ -179,17 +138,11 @@
     <string name="you_have_no_video">ᱵᱷᱤᱰᱤᱭᱳ ᱵᱟᱹᱱᱩᱜᱼᱟ</string>
     <string name="you_have_no_video_yet">ᱵᱷᱤᱰᱤᱭᱳ ᱠᱚ ᱥᱮᱸᱫᱽᱨᱟ ᱦᱩᱭᱩᱜ ᱠᱟᱱᱟ&#8230;</string>
     <string name="you_have_no_movies">ᱯᱷᱤᱞᱤᱢ ᱵᱟᱹᱱᱩᱜᱼᱟ</string>
-    <string name="you_have_no_animes">ᱮᱱᱤᱢᱮᱥᱚᱱ ᱯᱷᱤᱞᱤᱢ ᱵᱟᱹᱱᱩᱜᱼᱟ</string>
-    <string name="you_have_no_movie_collections">ᱪᱮᱫ ᱦᱚᱸ ᱡᱟᱣᱨᱟ ᱵᱟᱹᱱᱩᱜᱼᱟ</string>
-    <string name="you_have_no_anime_collections">ᱮᱱᱤᱢᱮ ᱡᱟᱣᱨᱟ ᱠᱚ ᱵᱟᱹᱱᱩᱜᱼᱟ</string>
     <string name="you_have_no_tv_shows">ᱪᱮᱫ ᱴᱤᱵᱷᱤ ᱥᱚ ᱵᱟᱹᱱᱩᱜᱼᱟ</string>
-    <string name="you_have_no_anime_shows">ᱮᱱᱤᱢᱮᱥᱚᱱ ᱴᱤᱵᱷᱤ ᱥᱚ ᱵᱟᱹᱱᱩᱜᱼᱟ</string>
     <string name="you_have_no_non_scraped_videos">ᱱᱚᱱ ᱥᱠᱨᱮᱯ ᱵᱷᱤᱰᱤᱭᱳ ᱵᱟᱹᱱᱩᱜᱼᱟ</string>
     <!-- Media Center -->
     <string name="mediacenterlabel">ᱢᱤᱰᱤᱭᱟ ᱛᱟᱞᱢᱟ</string>
     <string name="view_mode">ᱰᱤᱥᱯᱞᱮ ᱢᱚᱰ</string>
-    <string name="switch_to_list">ᱞᱤᱥᱴ</string>
-    <string name="switch_to_grid">ᱜᱽᱨᱤᱰ</string>
     <!-- VideoPlayer -->
     <string name="player_track">ᱴᱨᱟᱠ</string>
     <string name="player_loading_video">ᱵᱷᱤᱰᱤᱭᱚ ᱞᱳᱰᱤᱝ ᱠᱟᱱᱟ\u2026</string>
@@ -272,11 +225,9 @@
     <string name="ftp_shortcuts">FTP ᱥᱚᱴᱠᱟᱴ</string>
     <string name="add_to_indexed_folders">ᱤᱱᱰᱮᱠᱥ ᱯᱷᱚᱞᱰᱟᱨ</string>
     <string name="add_to_library">ᱞᱟᱭᱵᱨᱮᱨᱤ ᱨᱮ ᱥᱮᱞᱮᱫ ᱢᱮ</string>
-    <string name="add_all_items_to_library">ᱥᱟᱱᱟᱢ ᱵᱷᱤᱰᱤᱭᱳ ᱠᱚ ᱞᱟᱭᱵᱨᱮᱨᱤ ᱨᱮ ᱱᱤᱛ ᱜᱮ ᱥᱮᱞᱮᱫ ᱢᱮ ?</string>
     <string name="invalid_host">ᱢᱤᱫ ᱢᱟᱱᱭᱟ ᱦᱚᱥᱴ ᱴᱷᱤᱠᱟᱹᱱᱟ ᱨᱩᱯ ᱵᱟᱝ ᱠᱟᱱᱟ</string>
     <string name="invalid_port">ᱢᱤᱫ ᱢᱟᱱᱟᱣᱟᱱ ᱯᱚᱨᱴ ᱯᱷᱚᱨᱢᱟᱴ ᱵᱟᱝ ᱠᱟᱱᱟ</string>
     <string name="invalid_path">ᱢᱤᱫ ᱢᱟᱱᱟᱣᱟᱱ ᱰᱟᱦᱟᱨ ᱨᱩᱯ ᱵᱟᱝ ᱠᱟᱱᱟ</string>
-    <string name="shortcut_folder_added">ᱯᱷᱚᱞᱰᱟᱨ %s ᱥᱚᱴᱠᱟᱴ ᱞᱮᱠᱟᱛᱮ ᱥᱮᱞᱮᱫ ᱮᱱᱟ</string>
     <string name="indexed_folder_added">ᱯᱷᱚᱞᱰᱟᱨ %s ᱞᱟᱭᱵᱨᱮᱨᱤ ᱨᱮ ᱥᱮᱞᱮᱫ ᱮᱱᱟ</string>
     <string name="remove_from_indexed_folders">ᱞᱟᱭᱵᱨᱮᱨᱤ ᱠᱷᱚᱱ ᱚᱰᱚᱠ ᱢᱮ</string>
     <!-- Preferences -->

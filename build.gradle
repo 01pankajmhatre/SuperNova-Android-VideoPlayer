@@ -185,8 +185,8 @@ android {
         // below version tracks the one from F-Droid or universal package when generated with ./gradlew -Puniversal
         // this is overridden when using split apk and normal split apk generation or oneapk amazon generation
         // amazon apk is generated with ./gradlew -Poneapk
-        versionCode = 6060004
-        versionName = '6.6.4'
+        versionCode = 6060006
+        versionName = '6.6.6'
         def novaVersionName = versionName
         if (! project.hasProperty("universal")) {
             // override versionName and versionCode to get it dependent on the date
@@ -390,7 +390,6 @@ dependencies {
     //debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.14'
     implementation 'com.jakewharton.threetenabp:threetenabp:1.4.9'
     implementation 'com.squareup.picasso:picasso:2.8'
-    implementation 'androidx.tvprovider:tvprovider:1.1.0'
     implementation 'androidx.media:media:1.8.0'
     implementation 'androidx.core:core:1.19.1'
     implementation 'androidx.legacy:legacy-support-core-utils:1.0.0'
@@ -409,9 +408,6 @@ dependencies {
         exclude group: 'com.android.support', module: 'support-v4'
     }
     implementation 'com.google.android.material:material:1.14.0'
-    implementation 'androidx.leanback:leanback:1.2.0'
-    implementation 'androidx.leanback:leanback-preference:1.2.0'
-    implementation 'androidx.tvprovider:tvprovider:1.1.0'
     implementation 'com.squareup.okhttp3:logging-interceptor:5.5.1'
     implementation 'com.github.tony19:logback-android:3.0.0'
     implementation 'io.sentry:sentry-android:8.61.1'

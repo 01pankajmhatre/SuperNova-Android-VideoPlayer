@@ -151,7 +151,7 @@ public abstract class BrowserByVideoObjects extends Browser implements CommonPre
         }
         if (video == null) return false;
         androidx.appcompat.widget.PopupMenu menu = new androidx.appcompat.widget.PopupMenu(requireActivity(), v);
-        menu.getMenu().add(0, 1, 0, R.string.home_poster_fetch_meta);
+        if (!com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(requireActivity())) menu.getMenu().add(0, 1, 0, R.string.home_poster_fetch_meta);
         final boolean canDelete = video.getFileUri() != null && video.locationSupportsDelete()
                 && !FileUtils.isSlowRemote(Uri.parse(video.getFilePath()));
         if (canDelete) menu.getMenu().add(0, 2, 1, R.string.home_poster_delete_video);
@@ -321,17 +321,27 @@ public abstract class BrowserByVideoObjects extends Browser implements CommonPre
         boolean ret = true;
         int index = item.getItemId();
         AdapterContextMenuInfo info = (AdapterContextMenuInfo) item.getMenuInfo();
-        Video video = mAdapterByVideoObjects.getVideoItem(info.position);
+        if (!performVideoAction(index, info.position)) {
+            ret = super.onContextItemSelected(item);
+            log.error("onContextItemSelected: unexpected default case! {}", index);
+        }
+
+        return ret;
+    }
+
+    /** Runs one of the video actions of the context menu on the video at the given position. */
+    protected boolean performVideoAction(int index, int position) {
+        Video video = mAdapterByVideoObjects.getVideoItem(position);
         if (index == R.string.play_from_beginning) {
             startVideo(video, PlayerActivity.RESUME_NO);
         } else if (index == R.string.resume) {
             startVideo(video, PlayerActivity.RESUME_FROM_LAST_POS);
         } else if (index == R.string.info) {
-            displayInfo(info.position);
+            displayInfo(position);
         } else if (index == R.string.video_browser_index_file) {
             VideoStore.requestIndexing(video.getFileUri(), getActivity());
         } else if (index == R.string.delete_resume) {
-            updateDbXml(info.position, UpdateDbXmlType.RESUME, -1);
+            updateDbXml(position, UpdateDbXmlType.RESUME, -1);
             
         } else if (index == R.string.delete) {
             if (ArchosSettings.isDemoModeActive(getActivity())) {
@@ -339,22 +349,22 @@ public abstract class BrowserByVideoObjects extends Browser implements CommonPre
                         new Intent(ArchosIntents.ACTION_DEMO_MODE_FEATURE_DISABLED));
             } else {
                 List<Uri> toDelete = new ArrayList<>();
-                toDelete.add(getRealPathUriFromPosition(info.position));
-                mDeletedPosition = info.position;
+                toDelete.add(getRealPathUriFromPosition(position));
+                mDeletedPosition = position;
                 showConfirmDeleteDialog(false, toDelete);
             }
         } else if (index == R.string.mark_as_watched) {
-            markAsRead(info.position, true, mPreferences.getBoolean(BrowserByNetwork.KEY_NETWORK_BOOKMARKS, true));
+            markAsRead(position, true, mPreferences.getBoolean(BrowserByNetwork.KEY_NETWORK_BOOKMARKS, true));
         } else if (index == R.string.mark_as_not_watched) {
-            markAsNotRead(info.position, true, mPreferences.getBoolean(BrowserByNetwork.KEY_NETWORK_BOOKMARKS, true));
+            markAsNotRead(position, true, mPreferences.getBoolean(BrowserByNetwork.KEY_NETWORK_BOOKMARKS, true));
         } else if (index == R.string.get_subtitles_online) {
             Intent subIntent = new Intent(Intent.ACTION_MAIN);
-            if (log.isDebugEnabled()) log.debug("onContextItemSelected: get_subtitles_online for {}", getRealPathUriFromPosition(info.position));
+            if (log.isDebugEnabled()) log.debug("onContextItemSelected: get_subtitles_online for {}", getRealPathUriFromPosition(position));
             subIntent.setClass(mContext, SubtitlesDownloaderActivity2.class);
-            subIntent.putExtra(SubtitlesDownloaderActivity2.FILE_URL, getRealPathUriFromPosition(info.position).toString());
+            subIntent.putExtra(SubtitlesDownloaderActivity2.FILE_URL, getRealPathUriFromPosition(position).toString());
             getActivity().startActivity(subIntent);
         } else if (index == R.string.video_browser_unindex_file) {
-            updateDbXml(info.position, UpdateDbXmlType.HIDE, 1);
+            updateDbXml(position, UpdateDbXmlType.HIDE, 1);
         } else if (index == R.string.copy_on_device) {
             List<Uri> toCopy = new ArrayList<>();
             toCopy.add(video.getFileUri());
@@ -366,11 +376,9 @@ public abstract class BrowserByVideoObjects extends Browser implements CommonPre
             dialog.setArguments(bundle);
             dialog.show(getActivity().getSupportFragmentManager(), "list_dialog");
         } else {
-            ret = super.onContextItemSelected(item);
-            log.error("onContextItemSelected: unexpected default case! {}", index);
+            return false;
         }
-
-        return ret;
+        return true;
     }
 
 

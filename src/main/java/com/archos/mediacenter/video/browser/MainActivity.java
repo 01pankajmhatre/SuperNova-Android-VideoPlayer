@@ -39,12 +39,9 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.DisplayCutout;
-import android.view.InputDevice;
-import android.view.InputEvent;
 import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.MenuItem;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -69,7 +66,6 @@ import com.archos.mediacenter.video.CustomApplication;
 import com.archos.mediacenter.video.DensityTweak;
 import com.archos.mediacenter.video.EntryActivity;
 import com.archos.mediacenter.video.R;
-import com.archos.mediacenter.video.UiChoiceDialog;
 import com.archos.mediacenter.video.autoscraper.AutoScraperActivity;
 import com.archos.mediacenter.video.browser.BrowserByIndexedVideos.BrowserListOfSeasons;
 import com.archos.mediacenter.video.browser.BrowserByIndexedVideos.CursorBrowserByVideo;
@@ -79,7 +75,6 @@ import com.archos.mediacenter.video.browser.dialogs.Paste;
 import com.archos.mediacenter.video.browser.filebrowsing.BrowserByVideoFolder;
 import com.archos.mediacenter.video.info.SingleVideoLoader;
 import com.archos.mediacenter.video.player.PlayerActivity;
-import com.archos.mediacenter.video.player.PrivateMode;
 import com.archos.mediacenter.video.utils.ActiveOperationMonitor;
 import com.archos.mediacenter.video.utils.ExternalPlayerResultListener;
 import com.archos.mediacenter.video.utils.ExternalPlayerWithResultStarter;
@@ -117,8 +112,6 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
     private static final int MENU_SEARCH_GROUP = 6;
     private static final int MENU_SEARCH_ITEM = 32;
 
-    private static final int MENU_PRIVATE_MODE_GROUP = 7;
-    private static final int MENU_PRIVATE_MODE_ITEM = 33;
 
     // phone home page action bar items (VideoPlayer-style home: Preferences, Rescan, Help in the action bar)
     private static final int MENU_RESCAN_ITEM = 34;
@@ -137,9 +130,6 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
 
     public static final int ACTIVITY_REQUEST_CODE_PREFERENCES = 101;
 
-    private String mCurrentUiModeLeanback = null;
-
-
 
     private final ActivityResultLauncher<Intent> playLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
@@ -149,15 +139,7 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
     private final ActivityResultLauncher<Intent> preferencesLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
             result -> {
-                if (result.getResultCode() == VideoPreferencesCommon.ACTIVITY_RESULT_UI_MODE_CHANGED) {
-                    String newUiModeLeanback = PreferenceManager.getDefaultSharedPreferences(this)
-                            .getString(UiChoiceDialog.UI_CHOICE_LEANBACK_KEY, "-");
-                    if (!newUiModeLeanback.equals(mCurrentUiModeLeanback)) {
-                        finish();
-                        startActivity(new Intent(this, EntryActivity.class));
-                    }
-                    mCurrentUiModeLeanback = null;
-                } else if (result.getResultCode() == VideoPreferencesCommon.ACTIVITY_RESULT_UI_ZOOM_CHANGED) {
+                if (result.getResultCode() == VideoPreferencesCommon.ACTIVITY_RESULT_UI_ZOOM_CHANGED) {
                     new DensityTweak(this).forceDensityDialogAtNextStart();
                     finish();
                     startActivity(new Intent(this, EntryActivity.class));
@@ -219,39 +201,25 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
     }
 
     public void setBackground() {
-        // Update private mode indicator visibility
-        View privateModeIndicator = findViewById(R.id.private_mode_indicator);
-        if (privateModeIndicator != null) {
-            privateModeIndicator.setVisibility(PrivateMode.isActive() ? View.VISIBLE : View.GONE);
-        }
-        
-        if (PrivateMode.isActive()) {
-            // Private mode: use theme-appropriate color for both phone and TV
-            int backgroundColor = ThemeManager.getInstance(this).getPrivateModeColor();
-            getWindow().getDecorView().setBackgroundColor(backgroundColor);
-            if(mDrawerLayout != null)
-                mDrawerLayout.findViewById(R.id.category_container).setBackgroundColor(backgroundColor);
-        } else if (ThemeManager.getInstance(this).isBlackTheme() && 
-                   ThemeManager.getInstance(this).isPhoneMode(this)) {
+        if (ThemeManager.getInstance(this).isBlackTheme()) {
             // Phone + Black theme: Apply gradient to window AND category container
             ThemeManager.getInstance(this).applyPhoneWindowGradient(this);
             if(mDrawerLayout != null)
                 mDrawerLayout.findViewById(R.id.category_container).setBackground(
                     ThemeManager.getInstance(this).getPhoneCategoryGradient());
         } else {
-            // TV or Blue theme: Keep existing behavior
+            // Blue theme: Keep existing behavior
             ThemeManager.getInstance(this).applyWindowGradient(this);
             if(mDrawerLayout != null)
                 mDrawerLayout.findViewById(R.id.category_container).setBackgroundColor(
-                    ThemeManager.getInstance(this).getLeanbackBackgroundColor());
+                    ThemeManager.getInstance(this).getBackgroundColor());
         }
         // Theme gradients are applied after the initial home setup as well.
         // Restore the selected phone-home background and system-bar surface last.
-        if (isPhoneHome() && !PrivateMode.isActive()) updatePhoneHomeActionBar();
+        if (isPhoneHome()) updatePhoneHomeActionBar();
     }
 
     private void setHomeButton() {
-        int iconResId = PrivateMode.isActive() ? R.mipmap.nova_private : R.mipmap.nova;
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setDisplayShowHomeEnabled(false);
 
@@ -346,9 +314,6 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
             }
         };
         ThemeManager.getInstance(this).registerThemeChangeListener(mThemeChangeListener);
-
-        // Update uimode/uimode_leanback to reflect we're in phone/tablet mode
-        com.archos.mediacenter.video.UiChoiceDialog.updateUiModePreferences(this, false);
 
         //Setup an preferences before we start activites.
         mPreferences = PreferenceManager.getDefaultSharedPreferences(this);
@@ -451,9 +416,6 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
         mPermissionChecker = new PermissionChecker(hasManageExternalStoragePermission(getApplicationContext()));
         setBackground();
 
-        mNewVideosActionProvider = new NewVideosActionProvider(this);
-        LoaderManager.getInstance(this).initLoader(0, null, mNewVideosActionProvider);
-
         // Register a content observer which will be used to update the global
         // resume view
         if (savedInstanceState==null) {
@@ -476,9 +438,29 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
                 || getString(R.string.action_recently_played).equals(getIntent().getAction()));
     }
 
+    /** Landscape: status bar hidden (swipe from the top edge shows it briefly); portrait: normal. */
+    private void applyLandscapeStatusBar() {
+        androidx.core.view.WindowInsetsControllerCompat c = androidx.core.view.WindowCompat.getInsetsController(
+                getWindow(), getWindow().getDecorView());
+        if (c == null) return;
+        if (getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE) {
+            c.setSystemBarsBehavior(androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            c.hide(androidx.core.view.WindowInsetsCompat.Type.statusBars());
+        } else {
+            c.show(androidx.core.view.WindowInsetsCompat.Type.statusBars());
+        }
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) applyLandscapeStatusBar();
+    }
+
     @Override
     public void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
+        applyLandscapeStatusBar();
 
     }
 
@@ -626,7 +608,6 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
         LoaderUtils.mMustHideWatchedVideo = mPreferences.getBoolean("hide_watched", false);
         LoaderUtils.mSmartRecentlyRows = mPreferences.getBoolean("smart_recently_rows", false);
 
-        LoaderManager.getInstance(this).restartLoader(0, null, mNewVideosActionProvider);
         mKeepScreenOnHandler.post(mKeepScreenOnRunnable);
     }
 
@@ -714,19 +695,6 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
             item.setActionView(mSearchView);
             mSearchItem = item;
         }
-        MenuItem menuItem = menu.add(MENU_SCRAPER_GROUP, MENU_START_AUTO_SCRAPER_ACTIVITY, Menu.NONE,
-                R.string.start_auto_scraper_activity);
-        menuItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
-        // below line removed to avoid warning W/ActionProvider(support): setVisibilityListener: Setting a new ActionProvider.VisibilityListener when one is already set. Are you reusing this NewVideosActionProvider instance while it is still in use somewhere else?
-        //MenuItemCompat.setActionProvider(menuItem, mNewVideosActionProvider);
-        mNewVideosActionProvider.manageVisibility(menuItem);
-
-        if (!isPhoneHome()) {
-            menuItem = menu.add(MENU_PRIVATE_MODE_GROUP, MENU_PRIVATE_MODE_ITEM, Menu.CATEGORY_SECONDARY, R.string.activate_private_mode);
-            menuItem.setIcon(R.drawable.ic_menu_private_mode);
-            menuItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
-        }
-
         if (isPhoneHome()) {
             // these used to be tiles of the home page: they are now action bar items (shown on the home page only)
             final android.content.res.ColorStateList white = android.content.res.ColorStateList.valueOf(0xFFFFFFFF);
@@ -776,17 +744,7 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
 
     @Override
     public boolean onPrepareOptionsMenu(Menu menu) {
-        boolean scraperVisible = true;
-        // Allow to launch the auto scraper activity only if it is not currently running
-        if (((CustomApplication) getApplication()).isAutoScraperActive()) {
-            scraperVisible = false;
-        }
-        mNewVideosActionProvider.setEnabled(scraperVisible);
 
-        MenuItem item = menu.findItem(MENU_PRIVATE_MODE_ITEM);
-        if (item != null) {
-            item.setTitle(PrivateMode.isActive() ? R.string.deactivate_private_mode : R.string.activate_private_mode);
-        }
         // Rescan / Settings only make sense on the phone home page, where the action bar is just
         // the app label + those two buttons: search and the overflow items (Preferences, Help, Sponsor) stay out of it
         final boolean homeShowing = isPhoneHome() && findViewById(R.id.category_container).getVisibility() == View.VISIBLE;
@@ -828,7 +786,7 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
 
             case MENU_RESCAN_ITEM: {
                 Fragment category = getSupportFragmentManager().findFragmentById(R.id.category);
-                if (category instanceof BrowserCategory) ((BrowserCategory) category).showRescanPopup();
+                if (category instanceof BrowserCategory) ((BrowserCategory) category).startRescan();
                 else com.archos.mediaprovider.video.NetworkAutoRefresh.forceRescan(this);
                 break;
             }
@@ -841,14 +799,6 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
                 com.archos.mediacenter.video.utils.WebUtils.openWebLink(this, getString(R.string.sponsor_url));
                 break;
 
-            case MENU_PRIVATE_MODE_ITEM:
-                if (!PrivateMode.isActive() && PrivateMode.canShowDialog(this)) {
-                    PrivateMode.showDialog(this);
-                }
-                PrivateMode.toggle(this);
-                setBackground();
-                //setHomeButton();
-                break;
             case android.R.id.home:
                 boolean drawerHandled = false;
                 if (mDrawerLayout != null && mDrawerToggle != null) {
@@ -870,8 +820,6 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
     public void startPreference(){
         Intent p = new Intent(Intent.ACTION_MAIN);
         p.setComponent(new ComponentName(this, VideoPreferencesActivity.class));
-        // Save the uimode_leanback to check if it changed when back from preferences
-        mCurrentUiModeLeanback = PreferenceManager.getDefaultSharedPreferences(this).getString(UiChoiceDialog.UI_CHOICE_LEANBACK_KEY, "-");
         preferencesLauncher.launch(p);
     }
 
@@ -1008,7 +956,6 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
                                     .putBoolean(BrowserCategory.SOURCES_LIST, which == 2)
                                     .apply();
                             updateSourcesGrid();
-                            updateHomeSourcePin();
                             if (onChanged != null) onChanged.run();
                             dialog.dismiss();
                         })
@@ -1029,7 +976,7 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
     }
 
     void refreshHomeMetadata() {
-        if (!AutoScrapeService.isEnable(this)) return;
+        if (com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(this) || !AutoScrapeService.isEnable(this)) return;
         Intent refresh = new Intent(AutoScrapeService.RESCAN_EVERYTHING, null, this, AutoScrapeService.class);
         refresh.putExtra(AutoScrapeService.RESCAN_EVERYTHING, true);
         refresh.putExtra(AutoScrapeService.RESCAN_ONLY_DESC_NOT_FOUND, false);
@@ -1046,7 +993,7 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
     /** Settings > Re-scan. */
     void showHomeRescan() {
         Fragment category = getSupportFragmentManager().findFragmentById(R.id.category);
-        if (category instanceof BrowserCategory) ((BrowserCategory) category).showRescanPopup();
+        if (category instanceof BrowserCategory) ((BrowserCategory) category).startRescan();
     }
 
     /** Settings: bottom pill switched on or off. */
@@ -1067,28 +1014,18 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
         if (category instanceof BrowserCategory) ((BrowserCategory) category).refreshHomeGrid();
     }
 
-    void updateHomeSourcePin() {
-        Fragment category = getSupportFragmentManager().findFragmentById(R.id.category);
-        if (category instanceof BrowserCategory) {
-            ((BrowserCategory) category).applyHomeSourcePin(category.getView());
-        }
-    }
-
-    /** Settings > Movie details page: the standard phone page, or the real TV details page (TV layout). */
+    /** Settings > Movie details page: the standard phone page, or phone page 3. */
     void showDetailsStylePicker() {
         SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(this);
-        final boolean tvLayout = com.archos.mediacenter.video.info.VideoInfoActivity.isTvLayoutEnabled(this);
         final boolean page3 = com.archos.mediacenter.video.info.VideoInfoActivity.isPage3Enabled(this);
         new androidx.appcompat.app.AlertDialog.Builder(this)
                 .setTitle(R.string.phone_details_style)
                 .setSingleChoiceItems(new CharSequence[]{getString(R.string.phone_details_style_standard),
-                        getString(R.string.phone_details_style_tvlayout),
                         getString(R.string.phone_details_style_page3)},
-                        tvLayout ? 1 : page3 ? 2 : 0,
+                        page3 ? 1 : 0,
                         (dialog, which) -> {
                             preferences.edit()
-                                    .putBoolean(com.archos.mediacenter.video.info.VideoInfoActivity.PREF_TV_LAYOUT_DETAILS, which == 1)
-                                    .putBoolean(com.archos.mediacenter.video.info.VideoInfoActivity.PREF_PHONE_DETAILS_PAGE3, which == 2)
+                                    .putBoolean(com.archos.mediacenter.video.info.VideoInfoActivity.PREF_PHONE_DETAILS_PAGE3, which == 1)
                                     .apply();
                             dialog.dismiss();
                         })
@@ -1127,7 +1064,6 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
                             .putInt(key, colors[which]).apply();
                     Fragment category = getSupportFragmentManager().findFragmentById(R.id.category);
                     if (cards && category instanceof BrowserCategory) ((BrowserCategory) category).refreshSourceCardColors();
-                    if (!cards && category instanceof BrowserCategory) ((BrowserCategory) category).applyHomeSourcePin(category.getView());   // bottom row follows the background
                     updatePhoneHomeActionBar();
                     dialog.dismiss();
                 })
@@ -1279,106 +1215,5 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
         BrowserCategory category = (BrowserCategory) getSupportFragmentManager().findFragmentById(R.id.category);
         Fragment f = new BrowserByVideoFolder();
         category.loadFragmentAfterStackReset(f);
-    }
-
-    // ====================== UiChoiceDialog ====================
-
-    // Only used to skip the UiChoiceDialog check for a few hardware keys; it does not consume
-    // or otherwise intercept the BACK event (always delegates to super), so there is no
-    // OnBackPressedCallback/predictive-back equivalent to migrate to here.
-    @SuppressLint("GestureBackNavigation")
-    @Override
-    public boolean dispatchKeyEvent(KeyEvent ev) {
-        boolean ignore = false;
-
-        // Special case: BACK button on touchscreen generate a keyboard event... Let's ignore it...
-        if (ev.getKeyCode() == KeyEvent.KEYCODE_BACK) {
-            ignore = true;
-        }
-
-        // Special case: Vol- and Vol+ buttons on phone generate a keyboard event... Let's ignore it...
-        if (ev.getKeyCode() == KeyEvent.KEYCODE_VOLUME_UP || ev.getKeyCode() == KeyEvent.KEYCODE_VOLUME_DOWN) {
-            ignore = true;
-        }
-
-        // Special case: many phones also have an hardware MENU key...
-        if (ev.getKeyCode() == KeyEvent.KEYCODE_MENU) {
-            ignore = true;
-        }
-
-        if (!ignore) {
-            checkUiChoice(ev);
-        }
-        return super.dispatchKeyEvent(ev);
-    }
-
-    @Override
-    public boolean dispatchTouchEvent(MotionEvent ev) {
-        checkUiChoice(ev);
-        return super.dispatchTouchEvent(ev);
-    }
-
-    @Override
-    public boolean dispatchGenericMotionEvent(MotionEvent ev) {
-        checkUiChoice(ev);
-        return super.dispatchGenericMotionEvent(ev);
-    }
-
-    @Override
-    public boolean dispatchTrackballEvent(MotionEvent ev) {
-        checkUiChoice(ev);
-        return super.dispatchTrackballEvent(ev);
-    }
-
-    static boolean sUiChoiceCheckDone = false;
-
-    /**
-     * Check if the input event make us think that user is on TV.
-     * If it is the case and if the Ui mode is not setup, then we propose to try the TV UI.
-     * @param event
-     */
-    private void checkUiChoice(InputEvent event) {
-
-        // Make sure we go through this method only once
-        if (sUiChoiceCheckDone) {
-            return;
-        }
-        sUiChoiceCheckDone = true;
-
-        boolean probablyTv = false;
-
-        switch (event.getSource()) {
-            // All these case mean the user is probably on TV
-            case InputDevice.SOURCE_KEYBOARD:
-            case InputDevice.SOURCE_TOUCHPAD:
-            case InputDevice.SOURCE_DPAD:
-            case InputDevice.SOURCE_GAMEPAD:
-            case InputDevice.SOURCE_JOYSTICK:
-            case InputDevice.SOURCE_HDMI:
-                if (log.isDebugEnabled()) log.debug("event source = {} -> probably TV", event.getSource());
-                probablyTv = true;
-                break;
-            case InputDevice.SOURCE_STYLUS:
-            case InputDevice.SOURCE_TOUCHSCREEN:
-            case InputDevice.SOURCE_TRACKBALL:
-            case InputDevice.SOURCE_MOUSE:
-            default:
-                if (log.isDebugEnabled()) log.debug("event source = {} -> probably not TV", event.getSource());
-                probablyTv = false;
-                break;
-        }
-
-        if (!probablyTv) {
-            return;
-        }
-
-        final String uiMode = PreferenceManager.getDefaultSharedPreferences(this)
-                .getString(UiChoiceDialog.UI_CHOICE_LEANBACK_KEY, "unset");
-
-        // If the choice has not been done yet, ask user
-        if (uiMode.equals("unset") &&
-             !getPackageManager().hasSystemFeature(PackageManager.FEATURE_LEANBACK)) { // no UI choice to do on actual AndroidTV devices
-            new UiChoiceDialog().show(getSupportFragmentManager(), "UiChoiceDialog");
-        }
     }
 }

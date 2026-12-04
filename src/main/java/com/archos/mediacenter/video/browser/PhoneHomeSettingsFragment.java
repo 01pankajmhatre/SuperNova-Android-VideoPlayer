@@ -56,6 +56,25 @@ public class PhoneHomeSettingsFragment extends PreferenceFragmentCompat {
         playerUi.setEntryValues(R.array.player_ui_values);
         playerUi.setDefaultValue("standard");
         playerUi.setSummaryProvider(ListPreference.SimpleSummaryProvider.getInstance());
+        playerUi.setOnPreferenceChangeListener((preference, newValue) -> {
+            boolean toSimple = PlayerMode.SIMPLE.equals(newValue);
+            boolean wasSimple = PlayerMode.isSimple(requireContext());
+            if (toSimple && !wasSimple) {
+                // ask first: Simple compact erases all the metadata
+                new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                        .setTitle(R.string.player_mode_simple_title)
+                        .setMessage(R.string.player_mode_simple_message)
+                        .setPositiveButton(R.string.player_mode_simple_confirm, (dialog, which) -> {
+                            playerUi.setValue(PlayerMode.SIMPLE);
+                            PlayerMode.enterSimple(requireContext());
+                        })
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show();
+                return false;
+            }
+            if (!toSimple && wasSimple) PlayerMode.leaveSimple(requireContext());
+            return true;
+        });
         screen.addPreference(playerUi);
 
         PreferenceCategory decoder = addCategory(screen, R.string.decoder_category);
@@ -82,18 +101,6 @@ public class PhoneHomeSettingsFragment extends PreferenceFragmentCompat {
         addAction(appearance, R.string.home_background_theme, activity == null ? null : () -> activity.showHomeColorPicker(false));
         addAction(appearance, R.string.home_card_color, activity == null ? null : () -> activity.showHomeColorPicker(true));
         addAction(appearance, R.string.phone_details_style, activity == null ? null : activity::showDetailsStylePicker);
-
-        SwitchPreferenceCompat pin = new SwitchPreferenceCompat(requireContext());
-        pin.setKey(BrowserCategory.KEEP_HOME_SOURCES_VISIBLE);
-        pin.setTitle(R.string.phone_pin_sources);
-        pin.setSummaryOn(R.string.phone_sources_pinned);
-        pin.setSummaryOff(R.string.phone_sources_scroll);
-        pin.setDefaultValue(false);
-        pin.setOnPreferenceClickListener(preference -> {
-            if (activity != null) activity.updateHomeSourcePin();
-            return true;
-        });
-        appearance.addPreference(pin);
 
         final Preference[] sourcesView = new Preference[1];
         sourcesView[0] = addAction(appearance, R.string.phone_sources_view, activity == null ? null
@@ -144,6 +151,36 @@ public class PhoneHomeSettingsFragment extends PreferenceFragmentCompat {
         hideExtraButtons.setDefaultValue(false);
         playback.addPreference(hideExtraButtons);
 
+        // hides the whole button bar (playback buttons too); only possible while the pill is on
+        final SwitchPreferenceCompat hideButtonBar = new SwitchPreferenceCompat(requireContext());
+        hideButtonBar.setKey(PlayerController.PREF_HIDE_BUTTON_BAR);
+        hideButtonBar.setTitle(R.string.phone_hide_button_bar);
+        hideButtonBar.setSummary(R.string.phone_hide_button_bar_summary);
+        hideButtonBar.setDefaultValue(false);
+        playback.addPreference(hideButtonBar);
+
+        final android.content.SharedPreferences saved =
+                androidx.preference.PreferenceManager.getDefaultSharedPreferences(requireContext());
+        // settings saved before the single "Title position" setting (title on top / center switches) are converted once
+        if (!saved.contains(PlayerController.PREF_MINI_TITLE_POSITION)) {
+            saved.edit().putString(PlayerController.PREF_MINI_TITLE_POSITION,
+                    PlayerController.getMiniTitlePosition(saved)).apply();
+        }
+        final ListPreference titlePosition = new ListPreference(requireContext());
+        titlePosition.setKey(PlayerController.PREF_MINI_TITLE_POSITION);
+        titlePosition.setTitle(R.string.phone_mini_title_position);
+        titlePosition.setDialogTitle(R.string.phone_mini_title_position);
+        titlePosition.setEntries(new CharSequence[]{getString(R.string.phone_mini_title_position_above_seekbar),
+                getString(R.string.phone_mini_title_position_button_row),
+                getString(R.string.phone_mini_title_position_top_left),
+                getString(R.string.phone_mini_title_position_top_center)});
+        titlePosition.setEntryValues(new CharSequence[]{PlayerController.MINI_TITLE_ABOVE_SEEKBAR,
+                PlayerController.MINI_TITLE_BUTTON_ROW, PlayerController.MINI_TITLE_TOP_LEFT,
+                PlayerController.MINI_TITLE_TOP_CENTER});
+        titlePosition.setDefaultValue(PlayerController.MINI_TITLE_ABOVE_SEEKBAR);
+        titlePosition.setSummaryProvider(ListPreference.SimpleSummaryProvider.getInstance());
+        playback.addPreference(titlePosition);
+
         final SwitchPreferenceCompat titleRowButtons = new SwitchPreferenceCompat(requireContext());
         titleRowButtons.setKey(PlayerController.PREF_TITLE_ROW_BUTTONS);
         titleRowButtons.setTitle(R.string.phone_title_row_buttons);
@@ -151,19 +188,18 @@ public class PhoneHomeSettingsFragment extends PreferenceFragmentCompat {
         titleRowButtons.setDefaultValue(false);
         playback.addPreference(titleRowButtons);
 
-        final SwitchPreferenceCompat titleOnTop = new SwitchPreferenceCompat(requireContext());
-        titleOnTop.setKey(PlayerController.PREF_MINI_TITLE_ON_TOP);
-        titleOnTop.setTitle(R.string.phone_mini_title_on_top);
-        titleOnTop.setSummary(R.string.phone_mini_title_on_top_summary);
-        titleOnTop.setDefaultValue(false);
-        playback.addPreference(titleOnTop);
-
-        final SwitchPreferenceCompat titleCenter = new SwitchPreferenceCompat(requireContext());
-        titleCenter.setKey(PlayerController.PREF_MINI_TITLE_CENTER);
-        titleCenter.setTitle(R.string.phone_mini_title_center);
-        titleCenter.setSummary(R.string.phone_mini_title_center_summary);
-        titleCenter.setDefaultValue(false);
-        playback.addPreference(titleCenter);
+        androidx.preference.ListPreference sidePill = new androidx.preference.ListPreference(requireContext());
+        sidePill.setKey(PlayerController.PREF_SIDE_PILL);
+        sidePill.setTitle(R.string.phone_side_pill);
+        sidePill.setSummary(R.string.phone_side_pill_summary);
+        sidePill.setDialogTitle(R.string.phone_side_pill);
+        sidePill.setEntries(new CharSequence[]{getString(R.string.phone_side_pill_off),
+                getString(R.string.phone_side_pill_top_left), getString(R.string.phone_side_pill_top_right)});
+        sidePill.setEntryValues(new CharSequence[]{PlayerController.SIDE_PILL_OFF,
+                PlayerController.SIDE_PILL_TOP_LEFT, PlayerController.SIDE_PILL_TOP_RIGHT});
+        sidePill.setDefaultValue(PlayerController.SIDE_PILL_OFF);
+        sidePill.setSummaryProvider(androidx.preference.ListPreference.SimpleSummaryProvider.getInstance());
+        playback.addPreference(sidePill);
 
         final SwitchPreferenceCompat hideTitleRow = new SwitchPreferenceCompat(requireContext());
         hideTitleRow.setKey(PlayerController.PREF_HIDE_TITLE_ROW);
@@ -173,25 +209,33 @@ public class PhoneHomeSettingsFragment extends PreferenceFragmentCompat {
         playback.addPreference(hideTitleRow);
 
         // Settings that do not apply right now are greyed out, never hidden.
-        // state: 0 = pill, 1 = hide extra buttons, 2 = buttons in title row, 3 = title on top
-        final android.content.SharedPreferences saved =
-                androidx.preference.PreferenceManager.getDefaultSharedPreferences(requireContext());
+        // state: 0 = pill, 1 = hide extra buttons, 2 = buttons in title row, 3 = (unused), 4 = hide button bar
         final boolean[] state = {
                 saved.getBoolean(PlayerController.PREF_BUTTON_PILL, true),
                 saved.getBoolean(PlayerController.PREF_HIDE_EXTRA_BUTTONS, false),
                 saved.getBoolean(PlayerController.PREF_TITLE_ROW_BUTTONS, false),
-                saved.getBoolean(PlayerController.PREF_MINI_TITLE_ON_TOP, false)};
+                false,
+                saved.getBoolean(PlayerController.PREF_HIDE_BUTTON_BAR, false)};
+        final String[] position = {PlayerController.getMiniTitlePosition(saved)};
         final Runnable updateStates = () -> {
             boolean hidden = state[0] && state[1];            // extra buttons live in the pill only
-            boolean buttonsInTitle = state[2] && !hidden;     // buttons really sit in the title row
+            // buttons can only be in the title row with the title above the seek bar or at the top left
+            boolean titleAllowsButtons = PlayerController.titleRowAllowsButtons(position[0]);
+            boolean buttonsInTitle = state[2] && !hidden && titleAllowsButtons;   // buttons really sit in the title row
             hideExtraButtons.setEnabled(state[0]);
-            titleRowButtons.setEnabled(!hidden);
-            titleCenter.setEnabled(state[3] && !buttonsInTitle);
+            hideButtonBar.setEnabled(state[0]);
+            titleRowButtons.setEnabled(!hidden && titleAllowsButtons);
             hideTitleRow.setEnabled(!buttonsInTitle);
         };
         updateStates.run();
-        final androidx.preference.Preference[] prefs = {buttonPill, hideExtraButtons, titleRowButtons, titleOnTop};
+        titlePosition.setOnPreferenceChangeListener((preference, value) -> {
+            position[0] = String.valueOf(value);
+            updateStates.run();
+            return true;
+        });
+        final androidx.preference.Preference[] prefs = {buttonPill, hideExtraButtons, titleRowButtons, null, hideButtonBar};
         for (int i = 0; i < prefs.length; i++) {
+            if (prefs[i] == null) continue;
             final int index = i;
             prefs[i].setOnPreferenceChangeListener((preference, value) -> {
                 state[index] = Boolean.TRUE.equals(value);
@@ -216,7 +260,9 @@ public class PhoneHomeSettingsFragment extends PreferenceFragmentCompat {
         metadata.setSummary(R.string.phone_metadata_enabled_summary);
         metadata.setDefaultValue(true);
         metadata.setOnPreferenceClickListener(preference -> {
-            if (metadata.isChecked()) AutoScrapeService.startService(requireContext());
+            if (metadata.isChecked()) {
+                com.archos.mediacenter.video.utils.BackendSettings.setMetaDisabled(requireContext(), false);
+            }
             return true;
         });
         library.addPreference(metadata);

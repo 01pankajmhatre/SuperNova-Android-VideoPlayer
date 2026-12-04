@@ -14,7 +14,6 @@ Miglior player:
 - Tipi di file di sottotitoli supportati: SRT, SUB, ASS, SMI, ecc.
 
 TV semplice:
-- Interfaccia utente "leanback" dedicata per Android TV
 -AC3/DTS passthrough (HDMI o S/PDIF) su hardware supportato: Nexus Player, NVidia SHIELD TV, Rockchip e AmLogic based TV-boxes
 - Supporto 3D con riproduzione di formati superiori e laterali per TV 3D
 - Modalità Boost Audio per aumentare il livello del volume
@@ -29,7 +28,6 @@ Naviga come vuoi:
 E molto altro: 
 - Ripresa video di rete multi-dispositivo
 - Elaborazione dei metadati NFO per descrizioni e poster
-- Riscansione pianificata del contenuto della rete (solo UI Leanback)
 - Modalità Privata: disabilita temporaneamente la registrazione della cronologia di riproduzione
 - Regola manualmente la sincronizzazione dei sottotitoli
 - Regola manualmente la sincronizzazione dei sottotitoli

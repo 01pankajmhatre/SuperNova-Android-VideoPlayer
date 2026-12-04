@@ -60,6 +60,7 @@ public class CommonPresenter implements Presenter {
 
         ImageView video3D;
         TextView info;
+        TextView durationBadge;
         TextView name;
         TextView number;
         TextView episodeNumberBadge;
@@ -110,6 +111,7 @@ public class CommonPresenter implements Presenter {
         holder.count = (TextView) view.findViewById(R.id.occurencies_text_view);
         holder.countcontainer = view.findViewById(R.id.occurencies_container);
         holder.info = (TextView) view.findViewById(R.id.info);
+        holder.durationBadge = (TextView) view.findViewById(R.id.duration_badge);
         holder.resume = (ProgressBar) view.findViewById(R.id.resume_notif);
         holder.bookmark = (ImageLabel) view.findViewById(R.id.bookmark_notif);
         holder.subtitle = (ImageLabel) view.findViewById(R.id.subtitle_notif);

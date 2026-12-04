@@ -275,7 +275,7 @@ public class PlayUtils implements IndexHelper.Listener {
             if (log.isDebugEnabled()) log.debug("onResumeReady: nova player");
             intent.putExtra(PlayerService.VIDEO, video);
             intent.putExtra(PlayerActivity.EXTRA_INTERNAL_LAUNCH, true);
-            com.archos.mediacenter.video.player.PrivateMode.setExternalSession(false);   // a video started from the app is logged again
+            com.archos.mediacenter.video.player.PlaybackHistory.setExternalSession(false);   // a video started from the app is logged again
             intent.setClass(context, PlayerActivity.class);
             intent.setDataAndType(dataUri, mimeType);
         } else {

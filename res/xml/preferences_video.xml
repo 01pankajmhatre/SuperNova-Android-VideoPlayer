@@ -228,9 +228,13 @@
             app:useSimpleSummaryProvider="true"
             app:iconSpaceReserved="false" />
 
-        <!-- first "uimode" item is for Android before 4.2 that does not support leanback -->
-        <!-- second "uimode" item is for Android >= 4.2 that does support leanback -->
-        <!-- (in case of actual leanback device we display none) -->
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="phone_play_direct"
+            android:summary="@string/backend_play_direct_sum"
+            android:title="@string/backend_play_direct"
+            app:iconSpaceReserved="false"/>
+
         <CheckBoxPreference
             android:defaultValue="false"
             android:key="smart_recently_rows"
@@ -259,34 +263,6 @@
             android:title="@string/preferences_sort_ignore_articles_title"
             app:iconSpaceReserved="false"/>
 
-        <ListPreference
-            android:defaultValue="0"
-            android:dialogTitle="@string/ui_mode_title"
-            android:entries="@array/ui_mode_entries"
-            android:entryValues="@array/ui_mode_entryvalues"
-            android:key="uimode"
-            android:persistent="true"
-            android:summary="@string/ui_mode_summary"
-            android:title="@string/ui_mode_title"
-            app:iconSpaceReserved="false"/>
-
-        <ListPreference
-            android:dialogTitle="@string/ui_mode_title"
-            android:entries="@array/ui_mode_leanback_entries"
-            android:entryValues="@array/ui_mode_leanback_entryvalues"
-            android:key="uimode_leanback"
-            android:persistent="true"
-            android:summary="@string/ui_mode_summary"
-            android:title="@string/ui_mode_title"
-            app:iconSpaceReserved="false"/>
-
-        <Preference android:title="@string/interface_size"
-            android:key="ui_zoom"
-            android:summary="@string/interface_size_summary"
-            app:iconSpaceReserved="false"/>
-
-        
-
          <CheckBoxPreference
             android:defaultValue="false"
             android:key="@string/reset_brightness_on_start_key"
@@ -310,94 +286,6 @@
             android:persistent="true"
             android:summary="@string/theme_selection_summary"
             android:title="@string/theme_selection_title"
-            app:iconSpaceReserved="false"/>
-    </PreferenceCategory>
-    <PreferenceCategory android:title="@string/preferences_leanback_user_interface" android:key="category_leanback_user_interface"
-        app:iconSpaceReserved="false" >
-
-        <CheckBoxPreference
-            android:defaultValue="true"
-            android:key="always_leanback_on_tv_key"
-            android:summary="@string/always_leanback_on_tv_summary"
-            android:title="@string/always_leanback_on_tv"
-            app:iconSpaceReserved="false"/>
-
-        <CheckBoxPreference
-            android:defaultValue="true"
-            android:key="separate_anime_movie_show"
-            android:summary="@string/preferences_separate_animation_from_movies_summary"
-            android:title="@string/preferences_separate_animation_from_movies"
-            app:iconSpaceReserved="false"/>
-        
-        <CheckBoxPreference
-            android:defaultValue="true"
-            android:key="show_last_added_row"
-            android:summary="@string/preferences_show_last_added_row_summary"
-            android:title="@string/preferences_show_last_added_row"
-            app:iconSpaceReserved="false"/>
-
-        <CheckBoxPreference
-            android:defaultValue="true"
-            android:key="show_last_played_row"
-            android:summary="@string/preferences_show_last_played_row_summary"
-            android:title="@string/preferences_show_last_played_row"
-            app:iconSpaceReserved="false"/>
-
-        <CheckBoxPreference
-            android:defaultValue="false"
-            android:key="show_watching_up_next_row"
-            android:summary="@string/preferences_show_watching_up_next_row_summary"
-            android:title="@string/preferences_show_watching_up_next_row"
-            app:iconSpaceReserved="false"/>
-
-        <Preference
-            android:key="reset_last_played_row"
-	        android:title="@string/preferences_reset_last_played_row"
-	        app:iconSpaceReserved="false" />
-
-        <CheckBoxPreference
-            android:defaultValue="false"
-            android:key="show_all_movies_row"
-            android:summary="@string/preferences_show_all_movies_row_summary"
-            android:title="@string/preferences_show_all_movies_row"
-            app:iconSpaceReserved="false"/>
-	    
-	    <ListPreference
-            android:dialogTitle="@string/preferences_movie_sort_order_title"
-            android:key="preferences_movie_sort_order"
-            android:persistent="true"
-            android:summary="@string/preferences_movie_sort_order_summary"
-            android:title="@string/preferences_movie_sort_order_title"
-        app:iconSpaceReserved="false"/>
-
-        <CheckBoxPreference
-            android:defaultValue="false"
-            android:key="show_all_tv_shows_row"
-            android:summary="@string/preferences_show_all_tv_shows_row_summary"
-            android:title="@string/preferences_show_all_tv_shows_row"
-            app:iconSpaceReserved="false"/>
-	    
-	    <ListPreference
-            android:dialogTitle="@string/preferences_tv_show_sort_order_title"
-            android:key="preferences_tv_show_sort_order"
-            android:persistent="true"
-            android:summary="@string/preferences_tv_show_sort_order_summary"
-            android:title="@string/preferences_tv_show_sort_order_title"
-        app:iconSpaceReserved="false"/>
-
-        <CheckBoxPreference
-            android:defaultValue="false"
-            android:key="show_all_animes_row"
-            android:summary="@string/preferences_show_all_animes_row_summary"
-            android:title="@string/preferences_show_all_animes_row"
-            app:iconSpaceReserved="false"/>
-
-        <ListPreference
-            android:dialogTitle="@string/preferences_anime_sort_order_title"
-            android:key="preferences_animes_sort_order"
-            android:persistent="true"
-            android:summary="@string/preferences_anime_sort_order_summary"
-            android:title="@string/preferences_anime_sort_order_title"
             app:iconSpaceReserved="false"/>
     </PreferenceCategory>
     <PreferenceCategory android:title="@string/category_languages"

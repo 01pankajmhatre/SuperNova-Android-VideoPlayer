@@ -7,6 +7,8 @@
     <string name="backend_start_meta_sum">Look up metadata of files that have none</string>
     <string name="backend_start_rescan">Check for new files by interval</string>
     <string name="backend_start_rescan_sum">Uses the re-scan interval below</string>
+    <string name="backend_play_direct">Play videos directly</string>
+    <string name="backend_play_direct_sum">Tapping a video starts it, without the detail page</string>
     <string name="backend_cat_playback">During playback</string>
     <string name="backend_play_pause">Pause metadata fetching</string>
     <string name="backend_play_pause_sum">Stops background work while a video plays and resumes afterwards</string>
@@ -27,7 +29,7 @@
     <string name="backend_low_battery">Skip when battery is low</string>
     <string name="backend_low_battery_sum">No automatic work below 20% unless charging</string>
     <string name="backend_row_limit">Items per Home row</string>
-    <string name="player_ui_title">Player UI</string>
+    <string name="player_ui_title">Player Mode</string>
     <string name="player_ui_standard">Compact</string>
     <string name="player_ui_simple">Simple compact</string>
     <string name="backend_poster_quality">Poster quality</string>

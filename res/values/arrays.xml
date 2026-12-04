@@ -1,27 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
 
-    <string-array name="ui_mode_entries" translatable="false">
-        <item>@string/ui_mode_auto</item>
-        <item>@string/ui_mode_normal</item>
-        <item>@string/ui_mode_tv</item>
-    </string-array>
-
-    <string-array name="ui_mode_entryvalues">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>    
-    </string-array>
-
-    <string-array name="ui_mode_leanback_entries" translatable="false">
-        <item>@string/ui_mode_normal</item>
-        <item>@string/ui_mode_tv</item>
-    </string-array>
-
-    <string-array name="ui_mode_leanback_entryvalues">
-        <item>tablet</item>
-        <item>tv</item>
-    </string-array>
-
     <string-array name="pref_passthrough_mode_entries" translatable="false">
         <item>@string/preferences_force_audio_passthrough_disabled</item>
         <item>@string/preferences_force_audio_passthrough_enable</item>

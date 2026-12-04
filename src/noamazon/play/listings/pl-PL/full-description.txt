@@ -14,7 +14,6 @@ Najlepszy odtwarzacz:
 - Obsługa plików z napisami typu: SRT, SUB, ASS, SMI itp.
 
 Działa na telewizorach:
-- Interfejs użytkownika zgodny z "leanback for Android TV"
 - Przekazywanie AC3 / DTS (HDMI lub S / PDIF) na obsługiwanym sprzęcie: Nexus Player, NVidia SHIELD TV, Rockchip i AmLogic TV-box < 0>- Obsługa 3D z odtwarzaniem formatów side-by-side i top-bottom dla telewizo
 - Zgodność z poziomymi i pionowymi formatami transmisji dla telewizorów 3D
 - Tryb wzmocnienia poziomu dźwięku

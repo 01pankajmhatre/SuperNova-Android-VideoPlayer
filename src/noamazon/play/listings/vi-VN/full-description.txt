@@ -14,7 +14,6 @@ Trình phát tốt nhất:
 - Hỗ trợ nhiều loại tệp phụ đề: SRT, SUB, ASS, SMI, v. v.
 
 Thân thiện với TV:
-- Giao diện người dùng “Leanback” dành riêng cho Android TV
 - AC3/DTS passthrough (HDMI or S/PDIF) on supported hardware: Nexus Player, NVidia SHIELD TV, Rockchip and AmLogic based TV-boxes
 - Hỗ trợ 3D với định dạng phát side-by-side và top-bottom cho TV 3D
 - Chế độ Audio Boost để tăng mức âm lượng
@@ -29,7 +28,6 @@ Duyệt theo cách bạn muốn:
 Và thậm chí nhiều hơn nữa: 
 - Tiếp tục video mạng đa thiết bị
 - Xử lý siêu dữ liệu NFO cho các mô tả và áp phích
-- Đặt lịch quét lại nội dung mạng của bạn (chỉ giao diện Leanback)
 - Chế độ riêng tư: tạm thời tắt ghi lịch sử phát
 - Điều chỉnh thủ công đồng bộ hóa phụ đề
 - Điều chỉnh thủ công đồng bộ hóa âm thanh/video

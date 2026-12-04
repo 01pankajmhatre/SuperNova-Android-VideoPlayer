@@ -25,5 +25,4 @@
     </style>
     <string name="phone_details_style_tvlayout2">TV layout page 2 (separate copy of the TV layout page)</string>
     <string name="phone_details_style_alternate">Alternate page</string>
-    <string name="phone_details_style_tvlayout">TV layout page (the real TV details page: sources, trailers, posters, backdrops)</string>
 </resources>

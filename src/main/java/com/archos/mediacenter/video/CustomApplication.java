@@ -61,10 +61,8 @@ import com.archos.filecorelibrary.samba.SambaDiscovery;
 import com.archos.filecorelibrary.smbj.SmbjUtils;
 import com.archos.filecorelibrary.sshj.SshjUtils;
 import com.archos.filecorelibrary.webdav.WebdavUtils;
-import com.archos.mediacenter.video.browser.BootupRecommandationService;
 import com.archos.mediacenter.video.picasso.SmbRequestHandler;
 import com.archos.mediacenter.video.picasso.ThumbnailRequestHandler;
-import com.archos.mediacenter.video.player.PrivateMode;
 import com.archos.mediacenter.video.player.PlayerService;
 import com.archos.mediacenter.video.utils.CodecDiscovery;
 import com.archos.mediacenter.video.utils.LocaleConfigParser;
@@ -798,8 +796,6 @@ public class CustomApplication extends Application implements DefaultLifecycleOb
 
         // init application context to make it available to all static methods
         mContext = getApplicationContext();
-        // restore persisted private mode state so it survives process restarts for all UIs
-        PrivateMode.init(mContext);
         // must be done after context is available
         log = LoggerFactory.getLogger(CustomApplication.class);
         configureFullLoggingAsync();
@@ -881,9 +877,6 @@ public class CustomApplication extends Application implements DefaultLifecycleOb
             };
 
         ArchosUtils.setGlobalContext(this.getApplicationContext());
-        // only launch BootupRecommandation if on AndroidTV and before Android O otherwise target TV channels
-        if(ArchosFeatures.isAndroidTV(this) && Build.VERSION.SDK_INT < Build.VERSION_CODES.O)
-            BootupRecommandationService.init(this);
 
         if (log.isTraceEnabled()) log.trace("onCreate: manifest permissions {}", Arrays.toString(getPermissions(mContext)));
         hasManageExternalStoragePermissionInManifest = hasPermission("android.permission.MANAGE_EXTERNAL_STORAGE", mContext);

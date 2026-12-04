@@ -814,7 +814,9 @@ public abstract class Browser extends Fragment implements AbsListView.OnScrollLi
                 emptyViewText.setText(getEmptyMessage());
                 // Check if a button is needed in the empty view
                 Button emptyViewButton = (Button)emptyView.findViewById(R.id.empty_view_button);
-                if (showEmptyViewButton()) {
+                if (showEmptyViewButton() && !(com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(getActivity())
+                        && (getEmptyViewButtonLabel() == R.string.scraper_no_movie_button_label
+                        || getEmptyViewButtonLabel() == R.string.scraper_no_tv_show_button_label))) {
                     // Show the button and update its label
                     emptyViewButton.setVisibility(View.VISIBLE);
                     emptyViewButton.setText(getEmptyViewButtonLabel());
@@ -1124,6 +1126,7 @@ public abstract class Browser extends Fragment implements AbsListView.OnScrollLi
      * searching inside the provided folder otherwise
      */
     protected void startOnlineSearchForFolder(String folderPath) {
+        if (com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(getActivity())) return;
         Intent intent = new Intent(Intent.ACTION_MAIN);
         intent.setClass(getActivity(), AutoScraperActivity.class);
         if (folderPath != null && folderPath.length() > 0) {

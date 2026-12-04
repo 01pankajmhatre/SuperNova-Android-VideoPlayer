@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- TV features and the Leanback launcher are inherited from the main manifest. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    tools:ignore="MissingLeanbackLauncher,ImpliedTouchscreenHardware,MissingLeanbackSupport">
+    tools:ignore="ImpliedTouchscreenHardware">
     <application>
         <!-- DUMP is granted to adb shell; ordinary apps cannot configure tests. -->
         <receiver

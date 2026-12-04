@@ -48,7 +48,6 @@
     <string name="recently_played_videos">최근 재생된 항목</string>
     <!-- The string used in main storage list -->
     <string name="external_storage" tools:ignore="UnusedResources">외부메모리</string>
-    <string name="internal_storage">내부메모리</string>
     <string name="sd_card_storage">SD카드</string>
     <string name="usb_host_storage">외장 드라이브</string>
     <string name="network_media_servers">미디어 서버 (UPnP)</string>

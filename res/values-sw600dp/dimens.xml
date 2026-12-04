@@ -113,8 +113,6 @@
     <!-- ============ ALBUMART EXTRACTION ============ -->
 
     <!-- ============ UiChoiceDialog ============ -->
-    <dimen name="ui_choice_dialog_image_width">360dip</dimen>
-    <dimen name="ui_choice_dialog_padding">24dip</dimen>
 
     <!-- ============ DelayPickerDialog ============ -->
     <dimen name="delai_picker_dialog_button_width">75dip</dimen>

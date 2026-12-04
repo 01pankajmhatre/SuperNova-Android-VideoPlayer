@@ -21,6 +21,10 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.RelativeLayout;
+import com.archos.mediacenter.video.browser.PhoneMovieRowView;
+import com.archos.mediacenter.video.player.PlayerActivity;
 import com.archos.mediacenter.video.browser.presenter.Presenter;
 import com.archos.mediacenter.video.browser.presenter.PhoneMovieGridPresenter;
 import com.archos.mediacenter.video.browser.adapters.PresenterAdapterInterface;
@@ -44,6 +48,115 @@ import com.archos.mediaprovider.video.VideoStore.MediaColumns;
 import com.archos.mediaprovider.video.VideoStore.Video.VideoColumns;
 
 public class BrowserByVideoSelection extends CursorBrowserByVideo {
+
+    private static final int MENU_ROW_VIEW = 0x5201;
+    private static final String PREF_ROW_VIEW = "phone_movie_row_view";
+    private PhoneMovieRowView mRowView;
+    private boolean mRowMode;
+
+    private void applyRowMode() {
+        if (mRowView == null || mArchosGridView == null) return;
+        final boolean has = mBrowserAdapter != null && mAdapterByVideoObjects != null && mBrowserAdapter.getCount() > 0;
+        final boolean row = mRowMode && has;
+        mRowView.setVisibility(row ? View.VISIBLE : View.GONE);
+        mArchosGridView.setVisibility(row ? View.GONE : View.VISIBLE);
+    }
+
+    private void refreshRowView() {
+        if (mRowView == null) return;
+        mRowView.refresh();
+        applyRowMode();
+    }
+
+    @Override
+    protected void postBindAdapter() {
+        super.postBindAdapter();
+        refreshRowView();
+    }
+
+    @Override
+    public void onLoadFinished(Loader<Cursor> loader, Cursor cursor) {
+        super.onLoadFinished(loader, cursor);
+        refreshRowView();
+    }
+
+    @Override
+    public void onDestroyView() {
+        if (mRowView != null) {
+            mRowView.release();
+            mRowView = null;
+        }
+        super.onDestroyView();
+    }
+
+    private void createRowView() {
+        mRowMode = mPreferences.getBoolean(PREF_ROW_VIEW, false);
+        mRowView = new PhoneMovieRowView(requireContext(), new PhoneMovieRowView.Host() {
+            @Override public int getCount() {
+                return mBrowserAdapter == null || mAdapterByVideoObjects == null ? 0 : mBrowserAdapter.getCount();
+            }
+            @Override public Video getItem(int position) {
+                return mAdapterByVideoObjects == null || position < 0 || position >= mBrowserAdapter.getCount()
+                        ? null : mAdapterByVideoObjects.getVideoItem(position);
+            }
+            @Override public java.util.List<PhoneMovieRowView.Action> getActions(int position) {
+                final Video v = getItem(position);
+                final java.util.List<PhoneMovieRowView.Action> list = new java.util.ArrayList<>();
+                if (v == null || getActivity() == null) return list;
+                final int resume = v.getResumeMs();
+                final boolean canResume = resume > 0 && resume != PlayerActivity.LAST_POSITION_END;
+                list.add(new PhoneMovieRowView.Action(getString(canResume ? R.string.play_from_beginning : R.string.play_selection),
+                        b -> performVideoAction(R.string.play_from_beginning, position)));
+                if (canResume) {
+                    list.add(new PhoneMovieRowView.Action(getString(R.string.resume) + " (" + com.archos.mediacenter.utils.MediaUtils.formatTime(resume) + ")",
+                            b -> performVideoAction(R.string.resume, position)));
+                }
+                list.add(new PhoneMovieRowView.Action(getString(R.string.cast_on_tv),
+                        b -> com.archos.mediacenter.video.browser.dlna.DlnaCastActivity.start(requireActivity(), v)));
+                list.add(new PhoneMovieRowView.Action(getString(R.string.info),
+                        b -> performVideoAction(R.string.info, position)));
+                if (resume != PlayerActivity.LAST_POSITION_END) {
+                    list.add(new PhoneMovieRowView.Action(getString(R.string.mark_as_watched),
+                            b -> performVideoAction(R.string.mark_as_watched, position)));
+                } else {
+                    list.add(new PhoneMovieRowView.Action(getString(R.string.mark_as_not_watched),
+                            b -> performVideoAction(R.string.mark_as_not_watched, position)));
+                }
+                if (resume > 0) {
+                    list.add(new PhoneMovieRowView.Action(getString(R.string.delete_resume),
+                            b -> performVideoAction(R.string.delete_resume, position)));
+                }
+                list.add(new PhoneMovieRowView.Action(getString(R.string.get_subtitles_online),
+                        b -> performVideoAction(R.string.get_subtitles_online, position)));
+                if (v.hasScraperData()) {
+                    list.add(new PhoneMovieRowView.Action(getString(R.string.add_to_list),
+                            b -> performVideoAction(R.string.add_to_list, position)));
+                }
+                if (v instanceof Movie && !com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(requireActivity())) {
+                    list.add(new PhoneMovieRowView.Action(getString(R.string.home_poster_fetch_meta),
+                            b -> com.archos.mediacenter.video.utils.PhoneMetadataRefresh.start(requireActivity(), v, b,
+                                    BrowserByVideoSelection.this::refresh)));
+                }
+                if (v.getId() > 0) {
+                    list.add(new PhoneMovieRowView.Action(getString(R.string.video_browser_unindex_file),
+                            b -> performVideoAction(R.string.video_browser_unindex_file, position)));
+                }
+                if (v.getFileUri() != null && !com.archos.filecorelibrary.FileUtils.isLocal(v.getFileUri())) {
+                    list.add(new PhoneMovieRowView.Action(getString(R.string.copy_on_device),
+                            b -> performVideoAction(R.string.copy_on_device, position)));
+                }
+                if (v.getFileUri() != null && v.locationSupportsDelete()
+                        && !com.archos.filecorelibrary.FileUtils.isSlowRemote(android.net.Uri.parse(v.getFilePath()))) {
+                    list.add(new PhoneMovieRowView.Action(getString(R.string.delete),
+                            b -> performVideoAction(R.string.delete, position)));
+                }
+                return list;
+            }
+        });
+        ((ViewGroup) mRootView).addView(mRowView,
+                new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        mRowView.setVisibility(View.GONE);
+    }
 
     private boolean usesPhoneMovieGrid() {
         return (this instanceof BrowserAllMovies || getClass() == BrowserByVideoSelection.class)
@@ -155,10 +268,17 @@ public class BrowserByVideoSelection extends CursorBrowserByVideo {
 	@Override
 	public void onViewCreated(View view, Bundle savedInstanceState) {
 		super.onViewCreated(view, savedInstanceState);
+		if (usesPhoneMovieGrid() && mRootView instanceof ViewGroup) createRowView();
 		requireActivity().addMenuProvider(new MenuProvider() {
 			@Override
 			public void onCreateMenu(Menu menu, MenuInflater menuInflater) {
 				menu.removeItem(Browser.MENU_VIEW_MODE);
+				menu.removeItem(MENU_ROW_VIEW);
+				if (mRowView != null && mBrowserAdapter != null && !mBrowserAdapter.isEmpty()) {
+					MenuItem rowItem = menu.add(Browser.MENU_VIEW_MODE_GROUP, MENU_ROW_VIEW, Menu.NONE, R.string.row_view);
+					rowItem.setIcon(mRowMode ? R.drawable.ic_menu_grid_view : R.drawable.ic_menu_row_view);
+					rowItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+				}
 				if (mBrowserAdapter != null && !mBrowserAdapter.isEmpty() && mSortModeSubmenu != null) {
 					MenuItem sortMenuItem = menu.add(Browser.MENU_VIEW_MODE_GROUP, Browser.MENU_VIEW_MODE, Menu.NONE, R.string.sort_mode);
 					sortMenuItem.setIcon(R.drawable.ic_menu_sort);
@@ -190,6 +310,13 @@ public class BrowserByVideoSelection extends CursorBrowserByVideo {
 			}
 			@Override
 			public boolean onMenuItemSelected(MenuItem item) {
+				if (item.getItemId() == MENU_ROW_VIEW && mRowView != null) {
+					mRowMode = !mRowMode;
+					mPreferences.edit().putBoolean(PREF_ROW_VIEW, mRowMode).apply();
+					applyRowMode();
+					item.setIcon(mRowMode ? R.drawable.ic_menu_grid_view : R.drawable.ic_menu_row_view);
+					return true;
+				}
 				return false;
 			}
 		}, getViewLifecycleOwner());

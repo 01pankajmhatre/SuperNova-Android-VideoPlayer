@@ -37,7 +37,6 @@ import android.os.Message;
 import androidx.preference.PreferenceManager;
 import androidx.appcompat.app.ActionBar;
 
-import com.archos.mediacenter.video.leanback.overlay.Clock;
 
 import android.text.format.DateFormat;
 import android.util.DisplayMetrics;
@@ -61,6 +60,7 @@ import androidx.core.view.WindowInsetsControllerCompat;
 import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
@@ -525,13 +525,25 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
     public static final String PREF_YTUI_SEEK_COLOR = "phone_ytui_seek_color";
     /** Hide the buttons except the playback buttons; the buttons pill (swipe up / D-pad UP) has the rest. */
     public static final String PREF_HIDE_EXTRA_BUTTONS = "phone_hide_extra_buttons";
-    /** Compact UI: show the video title in a bar at the top of the screen instead of above the seek bar. */
+    /** Legacy (only read to migrate to {@link #PREF_MINI_TITLE_POSITION}): title in a bar at the top of the screen. */
     public static final String PREF_MINI_TITLE_ON_TOP = "phone_mini_title_on_top";
+    /** Compact UI, Settings > Title position: one of the MINI_TITLE_* values below. */
+    public static final String PREF_MINI_TITLE_POSITION = "phone_mini_title_position";
+    /** Default: title row above the seek bar (buttons in the title row allowed). */
+    public static final String MINI_TITLE_ABOVE_SEEKBAR = "above_seekbar";
+    /** Title left aligned in the playback button row; list and more move to the right side (no buttons in the title row). */
+    public static final String MINI_TITLE_BUTTON_ROW = "button_row";
+    /** Title at the top left of the screen (buttons in the title row allowed). */
+    public static final String MINI_TITLE_TOP_LEFT = "top_left";
+    /** Title at the top center of the screen (no buttons in the title row). */
+    public static final String MINI_TITLE_TOP_CENTER = "top_center";
     /** Compact UI: the buttons pill (swipe up / D-pad UP). On by default. */
     public static final String PREF_BUTTON_PILL = "phone_button_pill";
     /** Compact UI: subtitles, audio, video, more and list buttons sit at the right of the title row. */
     public static final String PREF_TITLE_ROW_BUTTONS = "phone_title_row_buttons";
-    /** Compact UI, title on top and no buttons in the title row: centre the title. */
+    /** Compact UI + buttons pill: hide the whole button bar (playback buttons too). */
+    public static final String PREF_HIDE_BUTTON_BAR = "phone_hide_button_bar";
+    /** Legacy (only read to migrate to {@link #PREF_MINI_TITLE_POSITION}): centre the title at the top. */
     public static final String PREF_MINI_TITLE_CENTER = "phone_mini_title_center";
     /** Compact UI, no buttons in the title row: hide the title row; the title shows in the info pill when a video starts or resumes. */
     public static final String PREF_HIDE_TITLE_ROW = "phone_hide_title_row";
@@ -539,6 +551,11 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
 
     /** Settings > Player UI: "standard" (Compact, own switches) or "simple" (playback buttons only, title in the info pill). */
     public static final String PREF_PLAYER_UI = "phone_player_ui";
+    /** Vertical pill with play / pause, forward, backward and the buttons pill buttons: off, top_left or top_right. */
+    public static final String PREF_SIDE_PILL = "phone_side_pill_position";
+    public static final String SIDE_PILL_OFF = "off", SIDE_PILL_TOP_LEFT = "top_left", SIDE_PILL_TOP_RIGHT = "top_right";
+    private View mSidePill;
+    private ImageButton mSidePillPause;
 
     private static boolean uiPref(android.content.SharedPreferences prefs, String key, boolean def) {
         if ("simple".equals(prefs.getString(PREF_PLAYER_UI, "standard"))) {
@@ -546,6 +563,36 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
             if (PREF_TITLE_ROW_BUTTONS.equals(key)) return false;
         }
         return prefs.getBoolean(key, def);
+    }
+
+    /** The saved title position; settings saved before the single "Title position" setting are converted. */
+    public static String getMiniTitlePosition(android.content.SharedPreferences prefs) {
+        String position = prefs.getString(PREF_MINI_TITLE_POSITION, null);
+        if (MINI_TITLE_ABOVE_SEEKBAR.equals(position) || MINI_TITLE_BUTTON_ROW.equals(position)
+                || MINI_TITLE_TOP_LEFT.equals(position) || MINI_TITLE_TOP_CENTER.equals(position)) return position;
+        if (prefs.getBoolean(PREF_MINI_TITLE_ON_TOP, false)) {
+            boolean centred = prefs.getBoolean(PREF_MINI_TITLE_CENTER, false) && !prefs.getBoolean(PREF_TITLE_ROW_BUTTONS, false);
+            return centred ? MINI_TITLE_TOP_CENTER : MINI_TITLE_TOP_LEFT;
+        }
+        return MINI_TITLE_ABOVE_SEEKBAR;
+    }
+
+    /** Buttons can only sit in the title row while the title is above the seek bar or at the top left. */
+    public static boolean titleRowAllowsButtons(String position) {
+        return MINI_TITLE_ABOVE_SEEKBAR.equals(position) || MINI_TITLE_TOP_LEFT.equals(position);
+    }
+
+    /** The title position in use: the title cannot sit in the button row while the whole button bar is hidden. */
+    private String miniTitlePosition() {
+        String position = getMiniTitlePosition(PreferenceManager.getDefaultSharedPreferences(mContext));
+        if (MINI_TITLE_BUTTON_ROW.equals(position) && hideButtonBarActive()) return MINI_TITLE_ABOVE_SEEKBAR;
+        return position;
+    }
+
+    /** True when list, more, subtitles, audio and video really sit in the title row. */
+    private boolean buttonsInTitleRowActive() {
+        return !hideExtraButtonsActive() && titleRowAllowsButtons(miniTitlePosition())
+                && uiPref(PreferenceManager.getDefaultSharedPreferences(mContext), PREF_TITLE_ROW_BUTTONS, false);
     }
 
     public static String getPhonePlayerStyle(android.content.SharedPreferences prefs) {
@@ -667,20 +714,86 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
         applyMiniSeekColor(mini);
         moveMiniButtonsToTitleRow(mini);
         moveMiniTitleToTop(root, mini);
+        moveMiniTitleToButtonRow(mini);
         hideMiniTitleRow(root);
+        addSidePill(root);
+    }
+
+    private View sidePillSource(int id) {
+        View v = mControllerViewLeft == null ? null : mControllerViewLeft.findViewById(id);
+        if (v == null && mSwipePill != null) v = mSwipePill.findViewById(id);   // the buttons pill lives in its own overlay
+        return v;
+    }
+
+    private ImageButton sidePillButton(int icon, int description, int sourceId, int sizeDp) {
+        ImageButton b = new ImageButton(mContext, null, 0, R.style.MobileActionButton);
+        b.setImageResource(icon);
+        b.setContentDescription(mContext.getString(description));
+        b.setOnClickListener(v -> {
+            if (sourceId == 0) {                      // the single button that opens the buttons pill
+                if (mSwipePill != null) showSwipePill();
+                return;
+            }
+            View source = sidePillSource(sourceId);
+            if (source != null) source.performClick();
+            sendFadeOut(SHOW_TIMEOUT);
+        });
+        int size = swipeDp(sizeDp);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(size, size);
+        b.setLayoutParams(lp);
+        return b;
+    }
+
+    /** Settings > Player > Vertical pill: a small vertical pill in the top left / top right corner. */
+    private void addSidePill(RelativeLayout root) {
+        mSidePill = null;
+        mSidePillPause = null;
+        String position = PreferenceManager.getDefaultSharedPreferences(mContext).getString(PREF_SIDE_PILL, SIDE_PILL_OFF);
+        if (!SIDE_PILL_TOP_LEFT.equals(position) && !SIDE_PILL_TOP_RIGHT.equals(position)) return;
+
+        LinearLayout pill = new LinearLayout(mContext);
+        pill.setOrientation(LinearLayout.VERTICAL);
+        pill.setGravity(Gravity.CENTER_HORIZONTAL);
+        pill.setPadding(swipeDp(4), swipeDp(8), swipeDp(4), swipeDp(8));
+        android.graphics.drawable.GradientDrawable background = new android.graphics.drawable.GradientDrawable();
+        background.setColor(0x99000000);
+        background.setCornerRadius(swipeDp(28));
+        pill.setBackground(background);
+        pill.setVisibility(View.GONE);
+
+        // play / pause on top, then backward and forward, then one button that opens the buttons pill
+        mSidePillPause = sidePillButton(R.drawable.mobile_ic_play, R.string.play_selection, R.id.pause, 52);
+        pill.addView(mSidePillPause);
+        pill.addView(sidePillButton(R.drawable.mobile_skip_backward, R.string.mobile_player_backward, R.id.backward, 44));
+        pill.addView(sidePillButton(R.drawable.mobile_skip_forward, R.string.mobile_player_forward, R.id.forward, 44));
+        pill.addView(sidePillButton(R.drawable.mobile_ic_controls, R.string.phone_controls_toggle, 0, 44));
+
+        RelativeLayout.LayoutParams lp = new RelativeLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.addRule(RelativeLayout.ALIGN_PARENT_TOP);
+        lp.addRule(SIDE_PILL_TOP_LEFT.equals(position) ? RelativeLayout.ALIGN_PARENT_START : RelativeLayout.ALIGN_PARENT_END);
+        // the distance to the screen edges is the size (width) of the pill itself: 52dp button + 2 x 4dp padding
+        final int edge = swipeDp(60);
+        lp.topMargin = edge;
+        lp.setMarginStart(edge);
+        lp.setMarginEnd(edge);
+        root.addView(pill, lp);
+        mSidePill = pill;
     }
 
     /** "Hide title row" only applies while no buttons sit in the title row. */
     private boolean hideTitleRowActive() {
         android.content.SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(mContext);
-        boolean buttonsInTitle = !hideExtraButtonsActive() && uiPref(prefs, PREF_TITLE_ROW_BUTTONS, false);
-        return mMiniUi && !buttonsInTitle && uiPref(prefs, PREF_HIDE_TITLE_ROW, false);
+        return mMiniUi && !buttonsInTitleRowActive() && uiPref(prefs, PREF_HIDE_TITLE_ROW, false);
     }
 
     /** Collapses the title row to zero height so later setVisibility() calls cannot bring it back. */
     private void hideMiniTitleRow(RelativeLayout root) {
         if (!hideTitleRowActive()) return;
-        View row = root.findViewById(R.id.mobile_title_row);
+        collapseMiniTitleRow(root.findViewById(R.id.mobile_title_row));
+    }
+
+    private void collapseMiniTitleRow(View row) {
         if (row == null) return;
         row.setVisibility(View.GONE);
         row.setMinimumHeight(0);
@@ -707,6 +820,12 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
     /** Compact UI: the buttons pill is switched on in the settings (default). */
     private boolean mMiniPillEnabled = true;
 
+    /** "Hide button bar" only applies while the buttons pill is on: the pill has the buttons. */
+    private boolean hideButtonBarActive() {
+        return mMiniPillEnabled
+                && PreferenceManager.getDefaultSharedPreferences(mContext).getBoolean(PREF_HIDE_BUTTON_BAR, false);
+    }
+
     /** "Hide buttons except playback buttons" only applies while the buttons pill is on: the pill has the rest. */
     private boolean hideExtraButtonsActive() {
         return mMiniPillEnabled
@@ -715,8 +834,7 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
 
     /** "Buttons in title row" setting: list, more, subtitles, audio and video go to the right of the title, centred vertically. */
     private void moveMiniButtonsToTitleRow(View mini) {
-        if (hideExtraButtonsActive()
-                || !uiPref(PreferenceManager.getDefaultSharedPreferences(mContext), PREF_TITLE_ROW_BUTTONS, false)) return;
+        if (!buttonsInTitleRowActive()) return;   // also false for "button row" and "top center" title positions
         ViewGroup container = mini.findViewById(R.id.mobile_title_buttons);
         if (container == null) return;
         for (int id : new int[]{R.id.mobile_strip, R.id.mobile_more, R.id.mobile_subtitles, R.id.mobile_audio,
@@ -734,11 +852,72 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
     }
 
     /**
+     * "In the playback button row" title position: the title (with the seek spinner) sits left aligned in the
+     * playback button row, the list and more buttons move to the right side in front of subtitles, audio and video,
+     * and the title row above the seek bar is collapsed. Buttons are never in the title row for this position.
+     */
+    private void moveMiniTitleToButtonRow(View mini) {
+        if (!MINI_TITLE_BUTTON_ROW.equals(miniTitlePosition()) || hideTitleRowActive()) return;
+        View bar = mini.findViewById(R.id.button_bar);
+        View row = mini.findViewById(R.id.mobile_title_row);
+        View title = mini.findViewById(R.id.mobile_video_title);
+        View transport = mini.findViewById(R.id.mobile_transport);
+        View left = mini.findViewById(R.id.mobile_left_buttons);
+        View right = mini.findViewById(R.id.mobile_right_buttons);
+        if (!(bar instanceof RelativeLayout) || !(row instanceof ViewGroup) || title == null || transport == null
+                || !(left instanceof ViewGroup) || !(right instanceof ViewGroup)) return;
+        final boolean extraButtons = !hideExtraButtonsActive();
+
+        // all the left side buttons go to the right side
+        ViewGroup leftGroup = (ViewGroup) left;
+        ViewGroup rightGroup = (ViewGroup) right;
+        int index = 0;
+        for (int id : new int[]{R.id.mobile_strip, R.id.mobile_more}) {
+            View button = mini.findViewById(id);
+            if (button == null || button.getParent() != leftGroup) continue;
+            leftGroup.removeView(button);
+            rightGroup.addView(button, index++);
+        }
+        left.setVisibility(View.GONE);
+
+        // title + seek spinner box, left aligned and ending where the playback buttons start
+        ViewGroup titleRow = (ViewGroup) row;
+        LinearLayout box = new LinearLayout(mContext);
+        box.setOrientation(LinearLayout.HORIZONTAL);
+        box.setGravity(Gravity.CENTER_VERTICAL);
+        View spinner = mini.findViewById(R.id.seek_state);
+        titleRow.removeView(title);
+        box.addView(title);
+        if (spinner != null && spinner.getParent() == titleRow) {
+            titleRow.removeView(spinner);
+            box.addView(spinner);
+        }
+        RelativeLayout.LayoutParams boxParams = new RelativeLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+        boxParams.addRule(RelativeLayout.ALIGN_PARENT_START);
+        boxParams.addRule(RelativeLayout.CENTER_VERTICAL);
+        boxParams.addRule(RelativeLayout.START_OF, R.id.mobile_transport);
+        boxParams.setMarginStart(-swipeDp(8));   // the bar has 8dp padding: line the title up with the seek bar
+        ((RelativeLayout) bar).addView(box, boxParams);
+
+        if (extraButtons) {
+            // not centred any more: the playback buttons end where the buttons on the right start (no overlap)
+            RelativeLayout.LayoutParams transportParams = (RelativeLayout.LayoutParams) transport.getLayoutParams();
+            transportParams.removeRule(RelativeLayout.CENTER_IN_PARENT);
+            transportParams.addRule(RelativeLayout.CENTER_VERTICAL);
+            transportParams.addRule(RelativeLayout.START_OF, R.id.mobile_right_buttons);
+            transport.setLayoutParams(transportParams);
+        }
+        collapseMiniTitleRow(row);   // nothing is left in the row above the seek bar
+    }
+
+    /**
      * "Title on top" setting: moves the title row out of the bottom bar to the top edge of the screen. It is a
      * direct child of the controller, so showControlBar() shows / hides it together with the control bar.
      */
     private void moveMiniTitleToTop(RelativeLayout root, View mini) {
-        if (!PreferenceManager.getDefaultSharedPreferences(mContext).getBoolean(PREF_MINI_TITLE_ON_TOP, false)) return;
+        final String position = miniTitlePosition();
+        if (!MINI_TITLE_TOP_LEFT.equals(position) && !MINI_TITLE_TOP_CENTER.equals(position)) return;
         View row = mini.findViewById(R.id.mobile_title_row);
         if (row == null || !(row.getParent() instanceof ViewGroup)) return;
         ((ViewGroup) row.getParent()).removeView(row);
@@ -746,11 +925,8 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
         RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         params.addRule(RelativeLayout.ALIGN_PARENT_TOP);
-        View titleButtons = mini.findViewById(R.id.mobile_title_buttons);
-        boolean buttonsInTitle = titleButtons != null && titleButtons.getVisibility() == View.VISIBLE;
         TextView title = row.findViewById(R.id.mobile_video_title);
-        if (title != null && !buttonsInTitle
-                && PreferenceManager.getDefaultSharedPreferences(mContext).getBoolean(PREF_MINI_TITLE_CENTER, false)) {
+        if (title != null && MINI_TITLE_TOP_CENTER.equals(position)) {
             title.setGravity(Gravity.CENTER);
             title.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
             title.setPaddingRelative(0, 0, 0, 0);
@@ -1009,6 +1185,10 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
                 if (extra != null) extra.setVisibility(View.GONE);
             }
         }
+        if (hideButtonBarActive()) {
+            View bar = view.findViewById(R.id.button_bar);
+            if (bar != null) bar.setVisibility(View.GONE);   // the whole bar: only the seek bar is left
+        }
         View strip = view.findViewById(R.id.mobile_strip);
         if (strip != null && !hideExtraButtonsActive()) {
             strip.setOnClickListener(button -> {
@@ -1024,6 +1204,16 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
                 R.id.mobile_subtitles, R.id.mobile_audio, R.id.mobile_video_fit}) {
             View button = view.findViewById(id);
             if (button != null) button.setNextFocusUpId(R.id.seek_progress);
+        }
+        ViewGroup titleButtons = view.findViewById(R.id.mobile_title_buttons);
+        if (titleButtons != null && titleButtons.getVisibility() == View.VISIBLE && titleButtons.getChildCount() > 0) {
+            // buttons in the title row: DOWN goes to the seek bar, UP from the seek bar comes back to the first one
+            for (int i = 0; i < titleButtons.getChildCount(); i++) {
+                View button = titleButtons.getChildAt(i);
+                button.setNextFocusDownId(R.id.seek_progress);
+                button.setNextFocusUpId(button.getId());
+            }
+            seek.setNextFocusUpId(titleButtons.getChildAt(0).getId());
         }
         if (hideExtraButtonsActive()) {
             // only backward / play / forward are left: the cursor stays on them (nothing beyond forward or backward,
@@ -1206,6 +1396,16 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
     private android.widget.FrameLayout mSwipePillOverlay;
     private View mSwipePill;
     private boolean mSwipePillShowing;
+    /** Swipe to seek while the pill is open: the DOWN of the touch that started outside the pill, and whether it became a seek. */
+    private MotionEvent mSwipePillDownEvent;
+    private boolean mPillSeeking;
+
+    private void clearSwipePillDownEvent() {
+        if (mSwipePillDownEvent != null) {
+            mSwipePillDownEvent.recycle();
+            mSwipePillDownEvent = null;
+        }
+    }
     private boolean mSwipePillClosing;
     private boolean mSwipePillFromControls;   // opened while the control area was visible
     private android.animation.ValueAnimator mSwipePillAnimator;
@@ -1249,7 +1449,7 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
     int buttonsPillTopOnScreen() {
         if (mSwipePill == null) return -1;
         int height = mContext.getResources().getDimensionPixelSize(R.dimen.mobile_controls_buttons_height);
-        return swipeSeekCenterY() - height / 2 + swipeDp(16);
+        return swipePillCenterY() - height / 2 + swipeDp(16);
     }
 
     private void showSwipePill() {
@@ -1263,7 +1463,7 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
         int[] overlayLocation = new int[2];
         mSwipePillOverlay.getLocationOnScreen(overlayLocation);
         // shifted a little down from the seek bar line
-        lp.topMargin = Math.max(0, swipeSeekCenterY() - overlayLocation[1] - height / 2 + swipeDp(16));
+        lp.topMargin = Math.max(0, swipePillCenterY() - overlayLocation[1] - height / 2 + swipeDp(16));
 
         // Full width of the pill with its buttons.
         actions.setVisibility(View.VISIBLE);
@@ -1371,6 +1571,22 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
     private int mSwipeSeekCenterYCache = -1;
 
     /** Screen Y of the seek bar's line; remembered while the control bar is visible. */
+    /**
+     * Vertical anchor of the buttons pill and of its swipe-up area. With the button bar hidden the seek bar sits that
+     * much lower, so the anchor is moved back up by the height of the hidden bar: the pill and its swipe area stay
+     * exactly where they are when the bar is shown, independent of the mini bar.
+     */
+    private int swipePillCenterY() {
+        int y = swipeSeekCenterY();
+        // only a measured seek bar position is lower when the bar is hidden; the fallback estimate is not
+        if (mMiniUi && hideButtonBarActive() && mSwipeSeekCenterYCache >= 0) {
+            y -= mContext.getResources().getDimensionPixelSize(R.dimen.mobile_controls_buttons_height)
+                    + mContext.getResources().getDimensionPixelSize(R.dimen.mobile_button_bar_margin_bottom)
+                    - swipeDp(4);   // the button bar has a -4dp top margin
+        }
+        return y;
+    }
+
     private int swipeSeekCenterY() {
         View seek = mProgress;
         if (seek != null && seek.isShown() && seek.getHeight() > 0) {
@@ -1393,7 +1609,7 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
         int[] origin = new int[2];
         mControllerViewLeft.getLocationOnScreen(origin);
         float bottom = origin[1] + mControllerViewLeft.getHeight();
-        float top = swipeSeekCenterY() - swipeDp(22);          // a little above the seek line
+        float top = swipePillCenterY() - swipeDp(22);          // a little above the line where the pill belongs (same with or without the button bar)
         return event.getRawY() >= top && event.getRawY() <= bottom;
     }
 
@@ -1409,6 +1625,9 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
                 mSwipeDownX = event.getRawX();
                 mSwipeDownY = event.getRawY();
                 mHandler.removeCallbacks(mAutoDismissSwipePill);
+                clearSwipePillDownEvent();
+                mPillSeeking = false;
+                if (!mSwipeTouchOnPill) mSwipePillDownEvent = MotionEvent.obtain(event);
             }
             if (mSwipeTouchOnPill) {
                 if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
@@ -1418,7 +1637,35 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
                 }
                 return false;                                  // let the pill buttons handle it
             }
+            if (mPillSeeking) {
+                // a horizontal swipe outside the pill keeps seeking while the pill stays open
+                handlePhoneGesture(event);
+                if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                    mPillSeeking = false;
+                    clearSwipePillDownEvent();
+                    if (mSwipePillShowing && !mSwipePillClosing) {
+                        mHandler.removeCallbacks(mAutoDismissSwipePill);
+                        mHandler.postDelayed(mAutoDismissSwipePill, 6000);
+                    }
+                }
+                return true;
+            }
             float dy = event.getRawY() - mSwipeDownY;
+            if (action == MotionEvent.ACTION_MOVE && mSwipeOutsidePending && swipeSeekEnabled()
+                    && mSwipePillDownEvent != null) {
+                float dx = event.getRawX() - mSwipeDownX;
+                if (Math.abs(dx) > android.view.ViewConfiguration.get(mContext).getScaledTouchSlop()
+                        && Math.abs(dx) > Math.abs(dy)) {
+                    if (handlePhoneGesture(mSwipePillDownEvent)) {
+                        mPillSeeking = true;
+                        mPhoneTopZone = true;              // only the horizontal seek here, no volume / brightness
+                        mSwipeOutsidePending = false;      // this touch is a seek, not a tap outside
+                        mHandler.removeCallbacks(mAutoDismissSwipePill);
+                        handlePhoneGesture(event);
+                        return true;
+                    }
+                }
+            }
             if (action == MotionEvent.ACTION_MOVE && mSwipeOutsidePending && dy > swipeDp(40)) {
                 mSwipeOutsidePending = false;
                 dismissSwipePill(true);                        // swipe down closes the pill
@@ -1431,6 +1678,7 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
                 }
                 mSwipeOutsidePending = false;
             }
+            if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) clearSwipePillDownEvent();
             return true;
         }
 
@@ -2508,6 +2756,10 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
     private void setOSDVisibility(boolean visible, int flags) {
         if (log.isDebugEnabled()) log.debug("setOSDVisibility, visiblity {}", flags);
         if ((flags & FLAG_SIDE_CONTROL_BAR) != 0) {
+            if (mSidePill != null) {
+                mSidePill.setVisibility(visible ? View.VISIBLE : View.GONE);
+                if (visible) mSidePill.bringToFront();
+            }
             showControlBar(visible);
             // On phone we don't know how to display control bar without volume bar nicely, so force volume bar
             
@@ -2992,6 +3244,7 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
             if (mPlayPauseTouchZone != null) mPlayPauseTouchZone.setVisibility(View.GONE);
         }
         boolean labelPaused = !(mSeekWasPlaying || Player.sPlayer.isPlaying());
+        if (mSidePillPause != null) mSidePillPause.setImageResource(labelPaused ? playIconRes() : pauseIconRes());
         if (mProgress instanceof TimeLabelSeekBar) ((TimeLabelSeekBar) mProgress).setPaused(labelPaused);
         if (mProgress2 instanceof TimeLabelSeekBar) ((TimeLabelSeekBar) mProgress2).setPaused(labelPaused);
         if (mPauseButton == null)
@@ -3965,7 +4218,17 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
         }
         return phoneHit(mControlBar, event) || phoneHit(mControlBar2, event)
                 || (isCompactPhoneControls() && phoneHit(
-                        mControllerViewLeft.findViewById(R.id.mobile_compact_transport), event));
+                        mControllerViewLeft.findViewById(R.id.mobile_compact_transport), event))
+                || hitsMiniTitleButtons(event);
+    }
+
+    /**
+     * Compact UI, title at the top: the buttons in the title row are outside the control bar, so touches on them
+     * must not start a player gesture (that would swallow the tap before the button sees it).
+     */
+    private boolean hitsMiniTitleButtons(MotionEvent event) {
+        if (!mMiniUi || mControllerViewLeft == null) return false;
+        return phoneHit(mControllerViewLeft.findViewById(R.id.mobile_title_buttons), event);
     }
 
     private void previewPhoneSeek(long eventTime, int duration) {
@@ -4005,6 +4268,7 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
                     || mWindow == null || !mWindow.getDecorView().hasWindowFocus()
                     || Player.sPlayer == null || !Player.sPlayer.isInPlaybackState()
                     || hitsPhoneControls(event)
+                    || phoneHit(mSidePill, event)
                     || (mActionBarShowing && event.getY() < mActionBarHeight)) {
                 cancelStandardTapDetection();
                 return false;
@@ -4706,7 +4970,7 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
         }
         if (mSwipePill != null && TVUtils.isTV(mContext)) {
             if (mSwipePillShowing) return handleSwipePillKey(keyCode, event);
-            if (keyCode == KeyEvent.KEYCODE_DPAD_UP && !isTVMenuDisplayed && !mIsStopped && swipePillEnabled()) {
+            if (keyCode == KeyEvent.KEYCODE_DPAD_UP && !isTVMenuDisplayed && !mIsStopped && !mControlBarShowing && swipePillEnabled()) {
                 if (event.getAction() == KeyEvent.ACTION_DOWN) showSwipePill();
                 return true;                                   // UP opens the pill instead of the TV menu
             }
@@ -5010,6 +5274,13 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
      * - Menu opens "more playback options"
      * Returns null to keep the default handling of the key.
      */
+    private static boolean isMiniBarButton(View view) {
+        int id = view.getId();
+        return id == R.id.mobile_strip || id == R.id.mobile_more || id == R.id.backward || id == R.id.pause
+                || id == R.id.forward || id == R.id.mobile_subtitles || id == R.id.mobile_audio
+                || id == R.id.mobile_video_fit;
+    }
+
     private Boolean handlePhoneRemoteKey(int keyCode, KeyEvent event) {
         if (mControllerViewLeft == null) return null;
         final boolean down = event.getAction() == KeyEvent.ACTION_DOWN;
@@ -5021,11 +5292,23 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
             case KeyEvent.KEYCODE_DPAD_CENTER:
             case KeyEvent.KEYCODE_ENTER:
             case KeyEvent.KEYCODE_NUMPAD_ENTER:
+                if ((keyCode == KeyEvent.KEYCODE_DPAD_LEFT || keyCode == KeyEvent.KEYCODE_DPAD_RIGHT)
+                        && mMiniUi && mControlBarShowing && mControllerViewLeft.hasFocus()) {
+                    // left-most / right-most button: the cursor stays where it is (it must not jump to the seek bar)
+                    View focused = mControllerViewLeft.findFocus();
+                    if (focused != null && isMiniBarButton(focused)) {
+                        View next = focused.focusSearch(keyCode == KeyEvent.KEYCODE_DPAD_LEFT ? View.FOCUS_LEFT : View.FOCUS_RIGHT);
+                        if (next == null || !isMiniBarButton(next)) {
+                            if (down) show(FLAG_SIDE_CONTROL_BAR | FLAG_SIDE_ACTION_BAR | FLAG_SIDE_SYSTEM_BAR, SHOW_TIMEOUT);
+                            return true;
+                        }
+                    }
+                }
                 if (keyCode == KeyEvent.KEYCODE_DPAD_DOWN && mMiniUi && mControlBarShowing
                         && mControllerViewLeft.hasFocus()) {
-                    // DOWN on the button bar (not on the seek bar) opens the episodes / movies strip
+                    // DOWN on the button bar (or on the seek bar when the button bar is hidden) opens the episodes / movies strip
                     View focused = mControllerViewLeft.findFocus();
-                    if (focused != null && focused.getId() != R.id.seek_progress) {
+                    if (focused != null && (focused.getId() != R.id.seek_progress || hideButtonBarActive())) {
                         if (down && mContext instanceof PlayerActivity) {
                             ((PlayerActivity) mContext).showMobileVideoStrip();
                         }
@@ -5450,7 +5733,7 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
                 if (duration > 0 && duration > position) {
                     long remainingMs = (long) ((duration - position) / speed);
                     String endClockText = getDateFormat().format(new Date(now + remainingMs));
-                    mClock.setText(Clock.formatTimeWithArrow(currentClockText, endClockText));
+                    mClock.setText(currentClockText + " → " + endClockText);
                     return;
                 }
             }

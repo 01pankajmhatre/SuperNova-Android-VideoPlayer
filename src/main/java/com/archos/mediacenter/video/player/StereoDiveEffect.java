@@ -187,6 +187,15 @@ public class StereoDiveEffect extends VideoEffect {
         }
     }
     
+    /** The fragment shader that draws the video (subclasses add their own picture processing). */
+    protected String getEyeFragmentShader() {
+        return EYE_FRAGMENT_SHADER;
+    }
+
+    /** Called each time the video program is in use, to set the extra uniforms of a custom shader. */
+    protected void onEyeProgramInUse(int program) {
+    }
+
     private static int getScreenOrientation(Context context) {
         int rotation = MiscUtils.getRotation(context);
         return ((8 - rotation + 1) % 4);
@@ -296,7 +305,11 @@ public class StereoDiveEffect extends VideoEffect {
     }
 
     public void initGLComponents() {
-        mEyeGLProgram = OpenGLUtils.createProgram(EYE_VERTEX_SHADER, EYE_FRAGMENT_SHADER);
+        mEyeGLProgram = OpenGLUtils.createProgram(EYE_VERTEX_SHADER, getEyeFragmentShader());
+        if (mEyeGLProgram == 0 && !EYE_FRAGMENT_SHADER.equals(getEyeFragmentShader())) {
+            // the custom shader does not build on this GPU: plain video rather than a black screen
+            mEyeGLProgram = OpenGLUtils.createProgram(EYE_VERTEX_SHADER, EYE_FRAGMENT_SHADER);
+        }
         mUIOverlayProgram = OpenGLUtils.createProgram(EYE_VERTEX_SHADER, EYE_FRAGMENT_SHADER);
         if (FISH_EYE_CORRECTION) {
             mSceneGLProgram = OpenGLUtils.createProgram(SCENE_VERTEX_SHADER, SCENE_FRAGMENT_SHADER);
@@ -583,6 +596,7 @@ public class StereoDiveEffect extends VideoEffect {
         
         mColorFilterHandle = GLES20.glGetUniformLocation(glProgram, "u_filter");
         mColorFilter = CLEAR_COLOR_FILTER;
+        if (glProgram == mEyeGLProgram) onEyeProgramInUse(glProgram);
     }
 
     public void draw() {

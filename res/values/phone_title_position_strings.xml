@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_mini_title_position">Title position</string>
+    <string name="phone_mini_title_position_above_seekbar">Above the seek bar</string>
+    <string name="phone_mini_title_position_button_row">In the playback button row</string>
+    <string name="phone_mini_title_position_top_left">Top left</string>
+    <string name="phone_mini_title_position_top_center">Top center</string>
+</resources>

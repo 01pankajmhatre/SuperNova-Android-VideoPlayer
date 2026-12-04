@@ -43,28 +43,21 @@
     <!--The fast scroll thumb will show one character from this string depending on the position in the list -->
     <string name="fast_scroll_alphabet">\u0020ABCDEFGHIJKLMNOPQRSTUVWXYZ</string>
     <!-- The string used in file/folder infos dialog. -->
-    <string name="video_sources">Források</string>
     <!-- Infos dialog tabs -->
-    <string name="info_tab_file">Fájlinfó</string>
     <string name="info_menu_backdrop_select">Háttér</string>
     <string name="info_menu_series_backdrop_select">Sorozatok háttere</string>
     <string name="info_menu_poster_select">Másik poszter választása</string>
     <string name="info_menu_series_poster_select">Másik poszter választása</string>
     <!-- COVER ROLL -->
-    <string name="watching_up_next">Most nézett/Következő</string>
     <string name="recently_added">Mostanában hozzáadva</string>
     <string name="recently_added_videos">Mostanában hozzáadva</string>
     <string name="recently_played">Mostanában lejátszott</string>
     <string name="recently_played_videos">Mostanában lejátszott</string>
-    <string name="new_and_unwatched">Megnézendő</string>
     <string name="new_and_unwatched_videos">Megnézendő</string>
-    <string name="keep_watching">Folytatás</string>
     <string name="keep_watching_videos">Folytatás</string>
     <string name="video_lists">Lejátszólisták</string>
     <!-- The string used in main storage list -->
     <string name="external_storage" tools:ignore="UnusedResources">Külső</string>
-    <string name="internal_storage">Belső</string>
-    <string name="network_storage">Hálózat</string>
     <string name="sd_card_storage">SD kártya</string>
     <string name="usb_host_storage">Külső meghajtó</string>
     <string name="other_storage">Meghajtó</string>
@@ -76,47 +69,15 @@
     <string name="network_cling">UPNP (kísérleti)</string>
     <string name="root_storage">Belső tárhely</string>
     <!-- VIDEO -->
-    <string name="videos">Videók</string>
     <string name="all_videos">Összes videó</string>
     <string name="not_played_yet_videos">Még nem játszott</string>
     <string name="video_folder">Mappák</string>
     <string name="movies">Filmek</string>
-    <string name="animes">Animációk</string>
     <string name="all_movies">Összes film</string>
-    <string name="all_movies_format">Összes film - %d</string>
-    <string name="all_animes_format">Animációs filmek - %d</string>
     <string name="all_collections" tools:ignore="UnusedResources">Összes gyűjtemény</string>
-    <string name="all_collections_format">Összes gyűjtemény - %d</string>
-    <string name="not_watched_movies_format">Nem látott - %d</string>
-    <string name="not_watched_animes_format">Nem látott - %d</string>
-    <string name="movies_by_alpha">Filmek cím szerint</string>
     <string name="movies_by_genre">Filmek műfaj szerint</string>
-    <string name="movies_by_rating">Filmek értékelés szerint</string>
-    <string name="movie_collections">Gyűjtemények</string>
-    <string name="anime_collections">Anime gyűjtemény</string>
     <string name="movies_by_year">Filmek év szerint</string>
     <string name="all_tv_shows">Sorozatok</string>
-    <string name="all_tvshows">Minden sorozat</string>
-    <string name="all_animes">Az összes animációs film</string>
-    <string name="all_animes_row">Az összes animáció</string>
-    <string name="all_animeshows">Az összes animációs sorozat</string>
-    <string name="animes_by_alpha">Animációs filmek betűsorrendben</string>
-    <string name="animes_by_genre">Animációs filmek műfaj szerint</string>
-    <string name="animes_by_rating">Animációs filmek értékelés szerint</string>
-    <string name="animes_by_year">Animációs filmek év szerint</string>
-    <string name="all_tvshows_format">Összes sorozat - %d</string>
-    <string name="not_watched_tvshows_format">Nem látott - %d</string>
-    <string name="all_animeshows_format">Animációs sorozatok - %d</string>
-    <string name="not_watched_animeshows_format">Nem látott - %d</string>
-    <string name="all_seasons">Összes évad</string>
-    <string name="tvshows_by_alpha">Sorozatok ABC sorrendben</string>
-    <string name="tvshows_by_genre">Sorozatok műfaj szerint</string>
-    <string name="tvshows_by_rating">Sorozatok értékelés szerint</string>
-    <string name="animation_shows_by_alpha">Animációs sorozatok betűrendben</string>
-    <string name="episodes_by_date">Epizódok értékelés szerint</string>
-    <string name="date_view_week">Hét</string>
-    <string name="date_view_month">Hónap</string>
-    <string name="date_view_year">Év</string>
     <string name="all_movies_and_tv_shows">Filmek és Sorozatok</string>
     <string name="non_scraped_videos">Feldolgozatlan videók</string>
     <string name="cannot_open_video">Ezt a videót nem lehet megnyitni</string>
@@ -127,7 +88,6 @@
     <string name="remote_resume">Távoli folytatás</string>
     <string name="bookmark">Könyvjelző</string>
     <string name="delete">Törlés</string>
-    <string name="confirm_delete_short">Törlés megerősítése</string>
     <string name="delete_resume">Folytatási pont törlése</string>
     <string name="mark_as_watched">Látottként jelölés</string>
     <string name="mark_as_not_watched">Nem látotként jelölés</string>
@@ -135,13 +95,7 @@
     <string name="scrap_remove">Leírás eltávolítása</string>
     <string name="scrap_remove_short">Eltávolítás</string>
     <!-- for small screens -->
-    <string name="scrap_change">Cserélje az összes epizód infóját</string>
     <string name="scrap_series_change">Cserélje a sorozat infóját</string>
-    <string name="scrap_change_confirmation">Cseréli az összes epizódot\n\t\"%1$s\"\nés\n\t\"%2$s\" között?</string>
-    <string name="scrap_change_title">Minden epizód változtatása</string>
-    <string name="scrap_change_initializing">Inicializálás…</string>
-    <string name="scrap_change_finalizing">Véglegesítés…</string>
-    <string name="scrap_get_title">Infó lekérése</string>
     <!-- Generic strings for Movies or TV shows -->
     <string name="scrap_director">Rendező</string>
     <string name="scrap_writer">Író</string>
@@ -152,27 +106,18 @@
     <string name="scrap_year">Év</string>
     <string name="scrap_year_format">Év: %d</string>
     <string name="scrap_studio">Stúdió</string>
-    <string name="scrap_plot">Filmterv</string>
-    <string name="scrap_trailer">Előzetesek</string>
     <string name="scrap_cast">Szereplők</string>
     <string name="scrap_cast_format">Szereplők: %s</string>
     <string name="scrap_genre">Műfaj</string>
-    <string name="scrap_genre_title">Műfajok</string>
     <string name="scrap_aired">Sugározva</string>
     <string name="scrap_aired_format">Sugározva: %s</string>
     <!-- Specific strings for TV shows -->
     <string name="episode_name">Epizód</string>
     <string name="episode_season">Évad</string>
-    <string name="episode_specials">Speciális részek</string>
     <string name="episode_identification" tools:ignore="PluralsCandidate">%1$d. évad %2$d epizód</string>
     <string name="season_identification">%1$d. évad</string>
     <string name="next_episode">Következő epizód</string>
     <string name="list_episodes">Epizódok mutatása</string>
-    <string name="how_to_mark_season_watched">Kattintson egy évadra a benne lévő epizódok megnézettként vagy nem látottként jelöléshez</string>
-    <string name="how_to_unindex_season">Kattints egy évadra, az összes epizód eltávolításához</string>
-    <string name="how_to_delete_season">Kattints egy évadra, az összes epizód törléséhez</string>
-    <string name="no_episode_watched">Nincs megnézett epizód</string>
-    <string name="all_episodes_watched">Minden epizód megnézve</string>
     <plurals name="n_episodes_watched">
         <item quantity="one">%d epizód megnézve</item>
         <item quantity="other">%d epizód megnézve</item>
@@ -224,11 +169,7 @@
     <string name="you_have_no_video">Nincsenek videók</string>
     <string name="you_have_no_video_yet">Videók keresése&#8230;</string>
     <string name="you_have_no_movies">Nincsenek filmek</string>
-    <string name="you_have_no_animes">Nincs animációs film</string>
-    <string name="you_have_no_movie_collections">Nincsenek gyűjtemények</string>
-    <string name="you_have_no_anime_collections">Nincs anime gyűjtemény</string>
     <string name="you_have_no_tv_shows">Nincsenek sorozatok</string>
-    <string name="you_have_no_anime_shows">Nincs animációs sorozat</string>
     <string name="you_have_no_non_scraped_videos">Feldolgozatlan videók kivételével</string>
     <plurals name="Nmovies">
         <item quantity="one">1 film</item>
@@ -247,8 +188,6 @@
     <!-- Media Center -->
     <string name="mediacenterlabel">Médiaközpont</string>
     <string name="view_mode">Megjelenítési mód</string>
-    <string name="switch_to_list">Lista</string>
-    <string name="switch_to_grid">Rács</string>
     <!-- VideoPlayer -->
     <string name="player_track">Sáv</string>
     <string name="player_loading_video">Videó betöltése\u2026</string>
@@ -275,8 +214,6 @@
     <string name="pref_audio_filt_title">Hangkiemelés</string>
     <string name="pref_audio_filt_night_mode">Éjszakai mód</string>
     <string name="ui_mode_auto">Automatikus</string>
-    <string name="ui_mode_tv">TV</string>
-    <string name="ui_mode_normal">Tablet/Mobil</string>
     <string name="pref_s3d_mode_title">3D mód</string>
     <string name="pref_s3d_mode_entry_sbs">Egymás mellett</string>
     <string name="pref_s3d_mode_entry_topbottom">Felül és alul</string>
@@ -355,7 +292,6 @@
     <string name="subtitles_wizard_add_files">Több feliratfájlt is másolhat ebbe a mappába ahhoz, hogy a videóhoz társítsa.</string>
     <string name="subtitles_wizard_help">Válassza ki bármelyiket az elérhető feliratfájlok közül, a videóhoz való társításhoz %s. A fájl át lesz nevezve, hogy megegyezzen a videó nevével.</string>
     <string name="subtitles_wizard_empty_list_help">Nem található feliratfájl. Másoljon egy vagy több feliratfájlt ebbe a mappába ahhoz, hogy a(z) %s videóhoz társítsa.</string>
-    <string name="subtitles_wizard_cache">Gyorsítótár</string>
     <!-- Subloader -->
     <string name="get_subtitles_online">Feliratok lekérése online</string>
     <string name="toast_subloader_service_unreachable">Felirat webszolgáltatás kiesés</string>
@@ -409,11 +345,9 @@
     <string name="ftp_shortcuts">FPT parancsikonok</string>
     <string name="add_to_indexed_folders">Mappa indexelése</string>
     <string name="add_to_library">Hozzáadás a könyvtárhoz</string>
-    <string name="add_all_items_to_library">Az összes videó azonnali hozzáadása a könyvtárhoz?</string>
     <string name="invalid_host">Érvénytelen cím formátum</string>
     <string name="invalid_port">Érvénytelen port formátum</string>
     <string name="invalid_path">Érvénytelen útvonal formátum</string>
-    <string name="shortcut_folder_added">%s mappa hozzáadva parancsikonként</string>
     <string name="indexed_folder_added">%s mappa hozzáadva a könyvtárhoz</string>
     <string name="remove_from_indexed_folders">Eltávolítás a könyvtárból</string>
     <string name="indexed_folder_removed">%s mappa eltávolítva a könyvtárból</string>
@@ -422,9 +356,6 @@
     <string name="indexed_folders_list_empty_network">Jelenleg nincs indexelt hálózati mappa.</string>
     <string name="open_indexed_folder">"Megnyit"</string>
     <string name="rescan_indexed_folders">Az összes indexelt mappa újravizsgálása</string>
-    <string name="last_rescan_never">Soha</string>
-    <string name="upnp_indexing_warning_title">UPnP indexelés</string>
-    <string name="upnp_indexing_warning_message">Az UPnP indexelés nem támogat ugyanannyi funkciót, mint az SMB indexelés.\nSMB mappa indexelése javasolt, amennyiben ezt a szerver vagy a PC támogatja.\n</string>
     <string name="ssh_remote_address">Távoli cím</string>
     <string name="ssh_port">Port</string>
     <string name="ssh_password">Jelszó</string>
@@ -494,8 +425,6 @@
     <string name="ui_language_title">Felhasználói felület nyelvének kiválasztása</string>
     <string name="UiLang_title">Felhasználói felület nyelve</string>
     <string name="UiLang_summary">A NOVA felhasználói felület nyelvének beállítása. Válassza a Rendszer opciót a rendszer nyelvének használatához</string>
-    <string name="ui_mode_title">Felhasználói felület módja</string>
-    <string name="ui_mode_summary">Válasszon TV vagy Tablet/Telefon felület között</string>
     <string name="theme_selection_title">Színséma</string>
     <string name="theme_selection_summary">Válaszd ki a kedvenc színsémádat</string>
     <string name="theme_blue">Kék</string>
@@ -552,7 +481,6 @@
     <string name="help_overlay_network_indexing_text1">Nyomja meg ezt a menüelemet, a jelenlegi mappa és ennek almappáinak a Videó Könyvtárhoz való hozzáadáshoz.</string>
     <string name="help_overlay_network_indexing_text2">Ez lehetővé teszi a poszterek és leírások lekérését a filmekhez és a sorozatokhoz.</string>
     <string name="help_overlay_scraper_text">Nyomja meg ezt a menüelemet poszterek és leírások kereséséhez a videóihoz. </string>
-    <string name="help_overlay_network_shortcut_text1_lb">Használja a + gombot a mappa hozzáadásához hálózati parancsikonként azzal a lehetőséggel, hogy a tartalmát hozzáadhassa a videokönyvtárhoz.</string>
     <string name="new_videos_count">Új videó: %d</string>
     <string name="new_videos_scrape_message">Vannak olyan új videói, melyekhez még nincs leírás és poszter.</string>
     <string name="network_bookmarks">Folytatási pontok és helyzetjelzők a hálózaton</string>
@@ -588,7 +516,6 @@
     <string name="sort_mode">Rendezés</string>
     <string name="sort_by_name_asc">Név szerint (a &gt; z)</string>
     <string name="sort_by_name_desc">Név szerint (z &gt; a)</string>
-    <string name="sort_by_release_date_desc">Kiadási dátum szerint (legújabb előbb)</string>
     <string name="sort_by_year_asc">Év szerint (legrégebbi előbb)</string>
     <string name="sort_by_year_desc">Év szerint (legújabb előbb)</string>
     <string name="sort_by_date_asc">Dátum szerint (legrégebbi előbb)</string>
@@ -600,10 +527,8 @@
     <string name="sort_by_rating_asc">Értékelés szerint (legjobb előbb)</string>
     <string name="sort_by_date_added_desc">Hozzáadás dátuma szerint (legújabb előbb)</string>
     <string name="sort_by_date_added_asc">Hozzáadás dátuma szerint (legrégebbi előbb)</string>
-    <string name="sort_by_date_played_desc">Lejátszási dátum szerinti rendezés (legújabb előbb)</string>
     <string name="sort_by_date_premiered_desc">Rendezés premier dátuma szerint (legújabb előbb)</string>
     <string name="sort_by_date_premiered_asc">Rendezés premier dátuma szerint (legrégebbi előbb)</string>
-    <string name="sort_by_date_aired_desc">Rendezés sugárzási dátum szerint (legújabb előbb)</string>
     <string name="sort_by_recently_added_episode_desc">Mostanában hozzáadott epizódok előbb</string>
     <string name="sort_by_size_asc">Méret szerint (kisebb előbb)</string>
     <string name="sort_by_size_desc">Méret szerint (nagyobb előbb)</string>
@@ -636,29 +561,7 @@
     <string name="reset_brightness_on_start">Videó fényerejének megjegyzése.</string>
     <string name="reset_brightness_on_start_summary">A legutóbb használt fényerő-beállítás megjegyzése. Kapcsolja ki, ha a rendszer fényerejét szeretné használni.</string>
     <string name="hide_controls_on_pause">Gombok elrejtése szünetelés közben.</string>
-    <string name="preferences_leanback_user_interface">TV felhasználói felület</string>
-    <string name="preferences_separate_animation_from_movies_summary">Jelölje ki az animációk elkülönítéséhez a filmektől és sorozatoktól, valamint egy animációk sor létrehozásához</string>
-    <string name="preferences_separate_animation_from_movies">Animációk elkülönítése a filmektől és sorozatoktól</string>
-    <string name="preferences_show_watching_up_next_row_summary">Egy polc megjelenítése a jelenleg nézett, és a következő videókkal</string>
-    <string name="preferences_show_watching_up_next_row">Épp nézett/Következő polc megjelenítése</string>
-    <string name="preferences_show_last_added_row_summary">Egy polc megjelenítése az utoljára hozzáadott médiával</string>
-    <string name="preferences_show_last_added_row">Utoljára hozzáadott polc megjelenítése</string>
-    <string name="preferences_show_last_played_row_summary">Egy polc megjelenítése az utoljára lejátszott médiával</string>
-    <string name="preferences_show_last_played_row">Utoljára lejátszott polc megjelenítése</string>
-    <string name="preferences_reset_last_played_row">Utoljára játszott törlése most</string>
     <string name="reset_last_played_row_in_progress">Utoljára játszott törlés alatt</string>
-    <string name="preferences_show_all_movies_row_summary">Egy polc megjelenítése az összes filmmel, a filmkategóriák polc helyett</string>
-    <string name="preferences_show_all_movies_row">Összes film polc megjelenítése</string>
-    <string name="preferences_movie_sort_order_summary">Az összes film polc rendezési szempontjának kiválasztása</string>
-    <string name="preferences_movie_sort_order_title">Összes film polc rendezése</string>
-    <string name="preferences_show_all_tv_shows_row_summary">Egy polc megjelenítése az összes sorozattal, a sorozatkategóriák polc helyett</string>
-    <string name="preferences_show_all_tv_shows_row">Összes sorozat polc megjelenítése</string>
-    <string name="preferences_tv_show_sort_order_summary">Válassza ki a sorozatok rendezési sorrendjét</string>
-    <string name="preferences_tv_show_sort_order_title">Sorozatok rendezése</string>
-    <string name="preferences_show_all_animes_row_summary">Jelölje be, ha az animációs kategóriák sora helyett az összes animációs filmjét szeretné megjeleníteni</string>
-    <string name="preferences_show_all_animes_row">Az összes animációs sor megjelenítése</string>
-    <string name="preferences_anime_sort_order_summary">Válassza ki az összes animáció sor rendezési sorrendjét</string>
-    <string name="preferences_anime_sort_order_title">Az összes animációs sor megjelenítése sorrendben</string>
     <string name="codepage_title">Feliratok kódolása</string>
     <string name="codepage_summary">A feliratokban használt szövegkódolás beállítása</string>
     <string name="codepage_default">Eszköz nyelve %s</string>
@@ -722,69 +625,16 @@
     <!-- Combined sign-in summary: "Signed in · <sync status>" -->
     <string name="show_all">Összes videó</string>
     <string name="hide_seen">Nem látott</string>
-    <string name="search_results">Keresési eredmények</string>
-    <string name="no_results_found">Nincs találat.</string>
-    <string name="no_results_found_show_helper">Sorozatok esetén, adja meg az évadot és az epizódot, így \"S01E01\"</string>
-    <string name="leanback_video_info_custom_search_file_hint">"Filmcím vagy Sorozatcím S01E01"</string>
-    <string name="activate_private_mode">Privát mód bekapcsolása</string>
-    <string name="deactivate_private_mode">Privát mód kikapcsolása</string>
-    <string name="private_mode_is_on">Privát mód BE</string>
-    <string name="private_mode_is_off">Privát mód KI</string>
-    <string name="private_mode">Privát mód</string>
-    <string name="private_mode_description">Privát módban a következő funkciók nem elérhetőek:\n
-        - Lejátszott videók automatikus indexelése és vizsgálata\n
-        - Nemrég lejátszott lista\n
-        - Folytatási pontok\n
-        - Trakt szinkronizálás</string>
-    <string name="dont_show_again">Ne mutasd többet</string>
     <string name="leanback_browsing" comment="header for network, internal, usb, sdcard">Hálózat &amp; Fájlok</string>
-    <string name="leanback_subtitles_integrated">Beépített</string>
-    <string name="leanback_subtitles_external">Külső</string>
-    <string name="leanback_posters_header">Poszter</string>
-    <string name="leanback_season_posters_header">Évad poszterek</string>
-    <string name="leanback_backdrops_header">Hátterek</string>
-    <string name="leanback_tvshow_backdrops_header">Sorozat háttérképe</string>
-    <string name="leanback_poster_changed">A poszter meg lett változtatva</string>
-    <string name="leanback_backdrop_changed">A háttér meg lett változtatva</string>
-    <string name="leanback_weblinks_header">Linkek</string>
-    <string name="leanback_action_more_details">További részletek</string>
     <string name="leanback_scrap">Leírás lekérése</string>
-    <string name="leanback_scrap_choose_the_description">Leírás kiválasztása</string>
-    <string name="leanback_scrap_choose_the_description_for">"Leírás kiválasztása ehhez: \"%s\""</string>
-    <string name="leanback_scrap_searching_tvshow_hint">Sorozat címe</string>
-    <string name="leanback_unscrap">@string/scrap_remove</string>
-    <string name="leanback_legacy_ui">Hagyományos felület</string>
-    <string name="leanback_hint_long_press_on_back">TIPP: a VISSZA gomb hosszan megnyomása bezárja a fájlböngészőt</string>
     <string name="leanback_archos_video_webview">Nova Video WebView</string>
     <string name="file_access_error">A fájlhoz való hozzáférés sikertelen</string>
     <string name="interface_size">Felület mérete</string>
-    <string name="interface_size_summary">Változtasson ezen, ha a felhasználói felület túl kicsi vagy túl nagy</string>
     <string name="interface_size_very_small">Nagyon kicsi (mdpi)</string>
     <string name="interface_size_small">Kicsi (hdpi)</string>
     <string name="interface_size_standard">Szabványos (xhdpi)</string>
     <string name="interface_size_large">Nagy (xxhdpi)</string>
     <string name="rescan">Újrafeldolgozás</string>
-    <string name="rescan_description">Az indexelt mappák újrafeldolgozása új tartalom hozzáadásához</string>
-    <string name="rescan_now">Újrafeldolgozás most</string>
-    <string name="rescan_now_description">Kézi újrafeldolgozás</string>
-    <string name="rescan_select_shares">Parancsikonok kiválasztása</string>
-    <string name="rescan_select_shares_description">Válassza ki az automatikusan újravizsgálandó hálózati parancsikonokat</string>
-    <string name="rescan_error_wifi_info_standby">Úgy tűnik, hogy a WiFi készenléti állapotban le van tiltva. Az automatikus újrakeresés sikerességének biztosítása érdekében állítsa be készenléti állapotban is a WiFi engedélyezését.</string>
-    <string name="rescan_error_wifi">Hiba: a WiFi ki volt kapcsolva az újrafeldolgozás során</string>
-    <string name="rescan_error_wifi_click_for_more_info">kattintson ide a részletekért</string>
-    <string name="rescan_error_server">Hiba: nem sikerül elérni a szervert</string>
-    <string name="scan_running">Újrafeldolgozás folyamatban</string>
-    <string name="scheduled_rescan">Időzített újrafeldolgozás</string>
-    <string name="scheduled_rescan_period">Újrafeldolgozási időszak</string>
-    <string name="scheduled_rescan_period_no">Nincs</string>
-    <string name="scheduled_rescan_period_once_a_day">Naponta egyszer</string>
-    <string name="scheduled_rescan_period_twice_a_day">Naponta kétszer</string>
-    <string name="scheduled_rescan_period_every_six_hours">6 óránként</string>
-    <string name="scheduled_rescan_period_every_two_hours">2 óránként</string>
-    <string name="scheduled_rescan_period_every_hour">Óránként</string>
-    <string name="scheduled_rescan_time">Újrafeldolgozási idő</string>
-    <string name="rescan_when_opening_application">Újrafeldolgozás az applikáció megnyitásakor</string>
-    <string name="last_rescan_occured">Utolsó újrafeldolgozás:</string>
     <string name="error_permission_display_over_apps">Az ablak módnak speciális engedélyekre van szüksége ahhoz, hogy más alkalmazások előtt megjelenjen. Kérjük, adja meg a Nova Video Playernek ezt az engedélyt, hogy ablak módba váltson.</string>
     <string name="drawer_open">draweropen</string>
     <string name="drawer_close">drawer_close</string>

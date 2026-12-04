@@ -1,3 +1,16 @@
+
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        google()
+        mavenCentral()
+        maven { url = 'https://jitpack.io' }
+    }
+}
+
+// Keep your existing settings.gradle configuration below.
+
+
 // settings.gradle
 rootProject.name = 'Video'  // This names your root project
 

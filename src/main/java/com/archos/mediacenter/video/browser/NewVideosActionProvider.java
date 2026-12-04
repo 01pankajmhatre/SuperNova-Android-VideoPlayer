@@ -143,7 +143,7 @@ public class NewVideosActionProvider extends ActionProvider implements
     private void updateCount(int count) {
         mCount = count;
         if (mItem != null) {
-            if (count > 0 && mEnabled&& !(AutoScrapeService.isEnable(getContext())&& NetworkState.isNetworkConnected(getContext()))) {
+            if (count > 0 && mEnabled && !com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(getContext()) && !(AutoScrapeService.isEnable(getContext())&& NetworkState.isNetworkConnected(getContext()))) {
                 mItem.setVisible(true);
                 mItem.setEnabled(true);
 
@@ -175,6 +175,7 @@ public class NewVideosActionProvider extends ActionProvider implements
     @Override
     public boolean onPerformDefaultAction() {
         if (log.isDebugEnabled()) log.debug("onPerformDefaultAction");
+        if (com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(mContext)) return false;   // metadata disabled: nothing is downloaded
         // Search all the videos in the database
         Intent as = new Intent(mContext, AutoScraperActivity.class);
         as.setAction(Intent.ACTION_MAIN);

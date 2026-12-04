@@ -44,9 +44,9 @@ for informations (duration for files, number of files for directories).
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignBottom="@id/thumbnail"
-            android:layout_alignEnd="@id/thumbnail"
+            android:layout_alignStart="@id/thumbnail"
             android:layout_marginBottom="@dimen/video_3d_label_margin_list"
-            android:layout_marginEnd="@dimen/video_3d_label_margin_list"
+            android:layout_marginStart="@dimen/video_3d_label_margin_list"
             app:srcCompat="@drawable/label_3d_small"
             android:visibility="gone"
         android:contentDescription="@null" />
@@ -63,13 +63,158 @@ for informations (duration for files, number of files for directories).
             android:visibility="gone"
         android:contentDescription="@null" />
 
+        <!-- total duration, bottom right of the thumbnail -->
+        <TextView
+            android:id="@+id/duration_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignBottom="@id/thumbnail"
+            android:layout_alignEnd="@id/thumbnail"
+            android:layout_marginBottom="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/duration_badge_background"
+            android:importantForAccessibility="no"
+            android:includeFontPadding="false"
+            android:paddingBottom="1dp"
+            android:paddingEnd="4dp"
+            android:paddingStart="4dp"
+            android:paddingTop="1dp"
+            android:singleLine="true"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:visibility="gone" />
+
         
     </RelativeLayout>
 
-    <include layout="@layout/browser_item_list_common"
+    <!-- row content (copy of browser_item_list_common, kept separate so the show list rows are unchanged) -->
+    <!--
+         (i) symbol.
+	     NOTE: Active area larger than the icon itself due to different left and right padding
+    -->
+    <View
+        android:id="@+id/right_wrapper"
+        android:layout_height="0dp"
+        android:layout_width="1dp"
+        android:layout_alignParentEnd="true"
+        >
+
+    </View>
+    <ImageButton
+        android:id="@+id/expanded"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/video_list_thumbnail_height"
+        android:layout_alignParentBottom="true"
+        android:layout_toStartOf="@id/right_wrapper"
+        android:layout_alignParentTop="true"
+        android:paddingStart="30dip"
+        android:paddingEnd="@dimen/list_expanded_padding"
+        android:background="@drawable/list_selector_holo_dark"
+        app:srcCompat="@drawable/label_infoarrow"
+        android:contentDescription="@null" />
+
+    <!--
+         Bottom area = progressbar + info icons 
+         NOTE: negative right margin to be close to the (i) icon despite it's large left padding (see above)
+    -->
+
+    <LinearLayout
+        android:id="@+id/bottom_row"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_alignBottom="@id/left_area"
+        android:layout_alignParentBottom="false"
+        android:layout_marginEnd="-18dip"
+        android:paddingEnd="18dip"
+        android:layout_toStartOf="@id/expanded"
+
+        android:orientation="horizontal" >
+
+        <ProgressBar
+                   android:id="@+id/resume_notif"
+                    style="@style/BrowserResumeSlider"
+                    android:layout_width="@dimen/video_resume_slider_length_list"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                   android:layout_marginBottom="3dip"
+                    android:layout_marginEnd="10dip"
+                    android:clickable="false"
+                   android:indeterminate="false"
+                    android:paddingBottom="0dip"
+                    android:progress="50" />
+
+        <!-- resume_notif is only used in case we don't know the duration of the video -->
+
+        <com.archos.mediacenter.utils.ImageLabel
+            android:id="@+id/resume_notif_icon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginEnd="8dip"
+            android:clickable="false"
+            android:src="@drawable/label_resume"
+            android:visibility="gone" />
+
+        <com.archos.mediacenter.utils.ImageLabel
+            android:id="@+id/bookmark_notif"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginEnd="8dip"
+            android:clickable="false"
+            android:visibility="gone"
+            android:src="@drawable/label_bookmark" />
+
+        <com.archos.mediacenter.utils.ImageLabel
+            android:id="@+id/subtitle_notif"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginEnd="8dip"
+            android:clickable="false"
+            android:visibility="gone"
+            android:src="@drawable/label_subtitles" />
+
+        <com.archos.mediacenter.utils.ImageLabel
+            android:id="@+id/network_notif"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:clickable="false"
+            android:visibility="gone"
+            android:src="@drawable/label_network" />
+    </LinearLayout>
+
+    <!--
+         Middle area = text info
+	     NOTE: negative right margin to be go over the (i) icon despite it's large left padding
+    -->
+
+    <TextView
+        android:id="@+id/name"
+        style="@style/BrowserText.Name.Video"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:singleLine="false"
+        android:textSize="15sp"
         android:layout_alignParentTop="true"
-        android:layout_toEndOf="@+id/left_area" />
+        android:layout_alignWithParentIfMissing="true"
+        android:layout_marginEnd="18dip"
+        android:layout_toStartOf="@id/expanded"
+        android:layout_toEndOf="@id/left_area" />
+
+    <TextView
+        android:id="@+id/info"
+        style="@style/BrowserText.Info.Video"
+        android:layout_alignWithParentIfMissing="true"
+        android:layout_below="@id/name"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:paddingTop="2dip"
+        android:textSize="12sp"
+        android:layout_marginEnd="3dp"
+        android:layout_toEndOf="@id/left_area"
+        android:layout_toStartOf="@id/bottom_row" />
+
 
 </RelativeLayout>

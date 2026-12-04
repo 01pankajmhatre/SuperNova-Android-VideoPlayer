@@ -43,15 +43,12 @@
     <!--The fast scroll thumb will show one character from this string depending on the position in the list -->
     <string name="fast_scroll_alphabet">\u0020ABCDEFGHIJKLMNOPQRSTUVWXYZ</string>
     <!-- The string used in file/folder infos dialog. -->
-    <string name="video_sources">Bronnen</string>
     <!-- Infos dialog tabs -->
-    <string name="info_tab_file">Bestandsinformatie</string>
     <string name="info_menu_backdrop_select">Achtergrond</string>
     <string name="info_menu_series_backdrop_select">Serie achtergrond</string>
     <string name="info_menu_poster_select">Kies een andere poster</string>
     <string name="info_menu_series_poster_select">Kies een andere poster</string>
     <!-- COVER ROLL -->
-    <string name="watching_up_next">Kijken/Op volgend</string>
     <string name="recently_added">Onlangs toegevoegd</string>
     <string name="recently_added_videos">Onlangs toegevoegd</string>
     <string name="recently_played">Onlangs gespeeld</string>
@@ -59,8 +56,6 @@
     <string name="video_lists">Afspeellijsten</string>
     <!-- The string used in main storage list -->
     <string name="external_storage" tools:ignore="UnusedResources">Extern</string>
-    <string name="internal_storage">Intern</string>
-    <string name="network_storage">Netwerk</string>
     <string name="sd_card_storage">SD-kaart</string>
     <string name="usb_host_storage">Externe schijf</string>
     <string name="other_storage">Schijf</string>
@@ -72,38 +67,15 @@
     <string name="network_cling">UPNP (experimenteel)</string>
     <string name="root_storage">Interne opslag</string>
     <!-- VIDEO -->
-    <string name="videos">Video\'s</string>
     <string name="all_videos">Alle video\'s</string>
     <string name="not_played_yet_videos">Nog niet afgespeeld</string>
     <string name="video_folder">Mappen</string>
     <string name="movies">Films</string>
-    <string name="animes">Animaties</string>
     <string name="all_movies">Alle films</string>
-    <string name="all_movies_format">Alle films -  %d</string>
-    <string name="all_animes_format">Animatie films -  %d</string>
     <string name="all_collections" tools:ignore="UnusedResources">Alle collecties</string>
-    <string name="all_collections_format">Alle collecties -  %d</string>
-    <string name="not_watched_movies_format">Niet bekeken -  %d</string>
-    <string name="not_watched_animes_format">Niet bekeken -  %d</string>
-    <string name="movies_by_alpha">Films alfabetisch</string>
     <string name="movies_by_genre">Films op genre</string>
-    <string name="movies_by_rating">Films per rating</string>
-    <string name="movie_collections">Collecties</string>
-    <string name="anime_collections">Anime collecties</string>
     <string name="movies_by_year">Films per jaar</string>
     <string name="all_tv_shows">Tv-series</string>
-    <string name="all_tvshows">Alle TV-series</string>
-    <string name="all_animes">Alle animatiefilms</string>
-    <string name="all_tvshows_format">Alle TV-series  -  %d</string>
-    <string name="not_watched_tvshows_format">Niet bekeken -  %d</string>
-    <string name="all_seasons">Alle seizoenen</string>
-    <string name="tvshows_by_alpha">TV series alfabetisch</string>
-    <string name="tvshows_by_genre">TV-series op genre</string>
-    <string name="tvshows_by_rating">TV-series op rating</string>
-    <string name="episodes_by_date">Afleveringen op datum</string>
-    <string name="date_view_week">Week</string>
-    <string name="date_view_month">Maand</string>
-    <string name="date_view_year">Jaar</string>
     <string name="all_movies_and_tv_shows">Films en tv-series</string>
     <string name="non_scraped_videos">Videos zonder opgehaalde informatie</string>
     <string name="cannot_open_video">Kan deze video niet openen</string>
@@ -114,7 +86,6 @@
     <string name="remote_resume">Hervatten op afstand</string>
     <string name="bookmark">Bladwijzer</string>
     <string name="delete">Verwijderen</string>
-    <string name="confirm_delete_short">Bevestig verwijderen</string>
     <string name="delete_resume">Hervatten verwijderen</string>
     <string name="mark_as_watched">Markeer als bekeken</string>
     <string name="mark_as_not_watched">Markeer als niet bekeken</string>
@@ -122,13 +93,7 @@
     <string name="scrap_remove">Beschrijving verwijderen</string>
     <string name="scrap_remove_short">Verwijderen</string>
     <!-- for small screens -->
-    <string name="scrap_change">Informatie voor alle afleveringen wijzigen</string>
     <string name="scrap_series_change">Wijzig informatie series</string>
-    <string name="scrap_change_confirmation">Wijzig alle afleveringen van\n\t\"%1$s\"\nnaar\n\t\"%2$s\"?</string>
-    <string name="scrap_change_title">Alle afleveringen aanpassen</string>
-    <string name="scrap_change_initializing">Initialiseren&#8230;</string>
-    <string name="scrap_change_finalizing">Afronden…</string>
-    <string name="scrap_get_title">Informatie ophalen</string>
     <!-- Generic strings for Movies or TV shows -->
     <string name="scrap_director">Regisseur</string>
     <string name="scrap_director_format">Regisseur: %s</string>
@@ -137,27 +102,18 @@
     <string name="scrap_year">Jaar</string>
     <string name="scrap_year_format">Jaar: %d</string>
     <string name="scrap_studio">Studio</string>
-    <string name="scrap_plot">Plot</string>
-    <string name="scrap_trailer">Trailers</string>
     <string name="scrap_cast">Acteurs</string>
     <string name="scrap_cast_format">Acteurs: %s</string>
     <string name="scrap_genre">Genre</string>
-    <string name="scrap_genre_title">Genres</string>
     <string name="scrap_aired">Uitgezonden</string>
     <string name="scrap_aired_format">Uitgezonden: %s</string>
     <!-- Specific strings for TV shows -->
     <string name="episode_name">Aflevering</string>
     <string name="episode_season">Seizoen</string>
-    <string name="episode_specials">Specials</string>
     <string name="episode_identification" tools:ignore="PluralsCandidate">Seizoen %1$d aflevering %2$d</string>
     <string name="season_identification">Seizoen %1$d</string>
     <string name="next_episode">Volgende aflevering</string>
     <string name="list_episodes">Toon afleveringen</string>
-    <string name="how_to_mark_season_watched">Klik op een seizoen om alle afleveringen te markeren als bekeken of als niet bekeken</string>
-    <string name="how_to_unindex_season">Klik op een seizoen om al zijn afleveringen uit de bibliotheek te verwijderen</string>
-    <string name="how_to_delete_season">Klik op een seizoen om alle afleveringen te verwijderen</string>
-    <string name="no_episode_watched">Geen aflevering bekeken</string>
-    <string name="all_episodes_watched">Alle afleveringen bekeken</string>
     <plurals name="n_episodes_watched">
         <item quantity="one">%d aflevering bekeken</item>
         <item quantity="other">%d afleveringen bekeken</item>
@@ -209,7 +165,6 @@
     <string name="you_have_no_video">Geen video\'s</string>
     <string name="you_have_no_video_yet">Zoeken naar video\'s&#8230;</string>
     <string name="you_have_no_movies">Geen films</string>
-    <string name="you_have_no_anime_collections">Geen anime collecties</string>
     <string name="you_have_no_tv_shows">Geen tv-series</string>
     <string name="you_have_no_non_scraped_videos">Geen video\'s zonder opgehaalde informatie</string>
     <plurals name="Nmovies">
@@ -229,8 +184,6 @@
     <!-- Media Center -->
     <string name="mediacenterlabel">Mediacenter</string>
     <string name="view_mode">Weergavemodus</string>
-    <string name="switch_to_list">Lijst</string>
-    <string name="switch_to_grid">Raster</string>
     <!-- VideoPlayer -->
     <string name="player_loading_video">Video laden\u2026</string>
     <string name="player_audio_track_toast">Audiospoor:</string>
@@ -253,8 +206,6 @@
     <string name="pref_audio_filt_title">Audio versterken</string>
     <string name="pref_audio_filt_night_mode">Nachtmodus</string>
     <string name="ui_mode_auto">Automatisch</string>
-    <string name="ui_mode_tv">TV</string>
-    <string name="ui_mode_normal">Tablet/Telefoon</string>
     <string name="pref_s3d_mode_title">3D-modus</string>
     <string name="pref_s3d_mode_entry_sbs">Naast elkaar</string>
     <string name="pref_s3d_mode_entry_topbottom">Boven en onder</string>
@@ -315,7 +266,6 @@
     <string name="subtitles_wizard_add_files">U kunt meer ondertitelingsbestanden naar de map kopiëren en ze aan deze video te koppelen.</string>
     <string name="subtitles_wizard_help">Selecteer een van de beschikbare ondertitelingsbestanden om deze aan de video %s te koppelen. De naam van het bestand wordt gewijzigd, zodat deze overeenkomt met de naam van de video.</string>
     <string name="subtitles_wizard_empty_list_help">Geen ondertitelingsbestanden gevonden. U moet eerst een ondertitelingsbestand naar deze map kopiëren voordat u het bestand aan de video %s kunt koppelen.</string>
-    <string name="subtitles_wizard_cache">Cache</string>
     <!-- Subloader -->
     <string name="get_subtitles_online">Ondertitels online ophalen</string>
     <string name="toast_subloader_service_unreachable">uitval webservice ondertitelingen</string>
@@ -351,7 +301,6 @@
     <string name="ftp_shortcuts">FTP snelkoppelingen</string>
     <string name="add_to_indexed_folders">Indexeer map</string>
     <string name="add_to_library">Toevoegen aan bibliotheek</string>
-    <string name="add_all_items_to_library">Alle video\'s onmiddellijk toevoegen aan bibliotheek?</string>
     <string name="indexed_folder_added">Map %s toegevoegd aan bibliotheek</string>
     <string name="remove_from_indexed_folders">Verwijder uit bibliotheek</string>
     <string name="indexed_folder_removed">Map %s verwijderd uit bibliotheek</string>
@@ -359,9 +308,6 @@
     <string name="indexed_folders_list_empty_ftp">Er zijn momenteel geen ftp mappen geïndexeerd.</string>
     <string name="open_indexed_folder">"Open"</string>
     <string name="rescan_indexed_folders">Alle geïndexeerde mappen opnieuw scannen</string>
-    <string name="last_rescan_never">Nooit</string>
-    <string name="upnp_indexing_warning_title">UPnP indexeren</string>
-    <string name="upnp_indexing_warning_message">UPnP indexering staat niet zoveel functies toe als SMB indexering.\nHet wordt aanbevolen om een SMB map te indexeren als uw server of PC dit ondersteunt.\n</string>
     <string name="ssh_remote_address">Extern adres</string>
     <string name="ssh_port">Poort</string>
     <string name="ssh_password">Wachtwoord</string>
@@ -389,8 +335,6 @@
     <string name="summary_list_preference_primary">Selecteer uw talen voor het downloaden van ondertitels</string>
     <string name="favSubLang_title">Ondertitels leestaal</string>
     <string name="favSubLang_summary">Kies uw favoriete taal voor het lezen van ondertitels</string>
-    <string name="ui_mode_title">Gebruikersinterface modus</string>
-    <string name="ui_mode_summary">Kies tussen TV en Tablet/Telefoon UI</string>
     <string name="preferences_video_about">Over</string>
     <string name="preferences_video_os_text">Ondertitels verstrekt door</string>
     <string name="preferences_video_tmdb_text">Film/TV Show informatie verstrekt door</string>
@@ -439,23 +383,7 @@
     <string name="preferences_user_interface">Gebruikersinterface</string>
     <string name="preferences_display_resume_box_summary">Toon of verberg de knop om de laatste video opnieuw te starten in het hoofdscherm</string>
     
-    <string name="preferences_leanback_user_interface">TV gebruikersinterface</string>
-    <string name="preferences_show_watching_up_next_row_summary">Vink aan om een ​​rij weer te geven met je huidige video\'s en volgende video\'s</string>
-    <string name="preferences_show_watching_up_next_row">Toon kijken / volgende rij</string>
-    <string name="preferences_show_last_added_row_summary">Vink aan om een rij te tonen met uw laatste toegevoegde media</string>
-    <string name="preferences_show_last_added_row">Toon laatste toegevoegde rij</string>
-    <string name="preferences_show_last_played_row_summary">Vink aan om een rij te tonen met je laatste afgespeelde media</string>
-    <string name="preferences_show_last_played_row">Toon laatste afgespeelde rij</string>
-    <string name="preferences_reset_last_played_row">Reset laatste afgespeelde rij</string>
     <string name="reset_last_played_row_in_progress">Resetten van laatste afgespeelde rij</string>
-    <string name="preferences_show_all_movies_row_summary">Vink aan om een rij met al je films weer te geven in plaats van de film categorie</string>
-    <string name="preferences_show_all_movies_row">Toon alle films rij</string>
-    <string name="preferences_movie_sort_order_summary">Selecteer de sorteervolgorde van de alle films rij</string>
-    <string name="preferences_movie_sort_order_title">Alle films rij sortering volgorde</string>
-    <string name="preferences_show_all_tv_shows_row_summary">Vink aan voor een rij weergeven met al je TV-series in plaats van de TV-serie categorie</string>
-    <string name="preferences_show_all_tv_shows_row">Toon alle TV-serie rij</string>
-    <string name="preferences_tv_show_sort_order_summary">Selecteer de sorteervolgorde van alle TV-serie rij</string>
-    <string name="preferences_tv_show_sort_order_title">Alle TV-serie rij sortering volgorde</string>
     <string name="codepage_title">Ondertitels codering</string>
     <string name="codepage_summary">Stel de codering in die gebruikt wordt in tekst ondertitels</string>
     <string name="codepage_default">Taal apparaat %s</string>
@@ -478,39 +406,8 @@
     <!-- Combined sign-in summary: "Signed in · <sync status>" -->
     <string name="show_all">Alle video\'s</string>
     <string name="hide_seen">Niet bekeken</string>
-    <string name="search_results">Zoek resultaten</string>
-    <string name="no_results_found">Geen resultaten gevonden.</string>
-    <string name="no_results_found_show_helper">Voor TV-serie, geef seizoen en aflevering op, zoals \"S01E01\"</string>
-    <string name="leanback_video_info_custom_search_file_hint">"Film naam of Tv-serie naam S01E01"</string>
-    <string name="activate_private_mode">Activeer privé modus</string>
-    <string name="deactivate_private_mode">Deactiveer privé modus</string>
-    <string name="private_mode_is_on">Privé modus is AAN</string>
-    <string name="private_mode_is_off">Privé modus is UIT</string>
-    <string name="private_mode">Privé modus</string>
-    <string name="private_mode_description">In prive modus zijn de volgende functies uitgeschakeld:\n
-        - Auto-indexering en auto-scrapping van gespeelde video\'s\n
-        - Onlangs gespeeld\n
-        - Hervat punt\n
-        - Trakt synchronisatie</string>
-    <string name="dont_show_again">Niet meer weergeven</string>
     <string name="leanback_browsing" comment="header for network, internal, usb, sdcard">Netwerk &amp; bestanden</string>
-    <string name="leanback_subtitles_integrated">Geïntegreerd</string>
-    <string name="leanback_subtitles_external">Extern</string>
-    <string name="leanback_posters_header">Posters</string>
-    <string name="leanback_season_posters_header">Posters van het seizoen</string>
-    <string name="leanback_backdrops_header">Achtergronden</string>
-    <string name="leanback_tvshow_backdrops_header">Achtergronden van de TV-serie</string>
-    <string name="leanback_poster_changed">De poster is veranderd</string>
-    <string name="leanback_backdrop_changed">De achtergrond is veranderd</string>
-    <string name="leanback_weblinks_header">Koppelingen</string>
-    <string name="leanback_action_more_details">Meer details</string>
     <string name="leanback_scrap">Krijg info</string>
-    <string name="leanback_scrap_choose_the_description">Kies info</string>
-    <string name="leanback_scrap_choose_the_description_for">"Kies info voor \"%s\""</string>
-    <string name="leanback_scrap_searching_tvshow_hint">Naam van de TV-serie</string>
-    <string name="leanback_unscrap">@string/scrap_remove</string>
-    <string name="leanback_legacy_ui">Orginele interface</string>
-    <string name="leanback_hint_long_press_on_back">HINT: lang drukken op BACK-toets sluit de bestandsbrowser</string>
     <string name="leanback_archos_video_webview">Nova Video WebView</string>
     <string name="file_access_error">Kon het bestand niet openen</string>
     <!-- ===== Subtitle settings panel ===== -->

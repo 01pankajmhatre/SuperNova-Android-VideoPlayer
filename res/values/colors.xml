@@ -17,10 +17,8 @@
 <resources>
     <color name="black">#000000</color>
     <color name="white">#FFFFFF</color>
-    <color name="red">#b71c1c</color>
 
     <!-- Overlay progress indicators -->
-    <color name="scanner_progress_text">#888888</color>
 
     <!-- ===== Subtitle settings panel ===== -->
     <!-- The panel always sits on the video, so its surface is dark and its text white whatever the theme is.

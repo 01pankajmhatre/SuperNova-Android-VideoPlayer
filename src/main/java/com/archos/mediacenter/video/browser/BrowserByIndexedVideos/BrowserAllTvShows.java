@@ -25,6 +25,16 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.RelativeLayout;
+import com.archos.mediacenter.video.browser.PhoneMovieRowView;
+import com.archos.mediacenter.video.browser.adapters.CursorAdapterByVideo;
+import com.archos.mediacenter.video.browser.adapters.mappers.VideoCursorMapper;
+import com.archos.mediacenter.video.browser.adapters.object.Base;
+import com.archos.mediacenter.video.browser.adapters.object.Episode;
+import com.archos.mediacenter.video.browser.adapters.object.Video;
+import com.archos.mediacenter.video.player.PlayerActivity;
+import com.archos.mediacenter.video.utils.PlayUtils;
 import android.widget.AdapterView;
 
 import androidx.core.view.MenuProvider;
@@ -121,6 +131,141 @@ public class BrowserAllTvShows extends CursorBrowserByVideo {
         }
     }
 
+    private static final int MENU_ROW_VIEW = 0x5202;
+    private static final String PREF_ROW_VIEW = "phone_tvshow_row_view";
+    private PhoneMovieRowView mRowView;
+    private boolean mRowMode;
+
+    private void applyRowMode() {
+        if (mRowView == null || mArchosGridView == null) return;
+        final boolean has = mBrowserAdapter != null && mBrowserAdapter.getCount() > 0;
+        final boolean row = mRowMode && has;
+        mRowView.setVisibility(row ? View.VISIBLE : View.GONE);
+        mArchosGridView.setVisibility(row ? View.GONE : View.VISIBLE);
+    }
+
+    private void refreshRowView() {
+        if (mRowView == null) return;
+        mRowView.refresh();
+        applyRowMode();
+    }
+
+    @Override
+    protected void postBindAdapter() {
+        super.postBindAdapter();
+        refreshRowView();
+    }
+
+    @Override
+    public void onLoadFinished(Loader<Cursor> loader, Cursor cursor) {
+        super.onLoadFinished(loader, cursor);
+        refreshRowView();
+    }
+
+    @Override
+    public void onDestroyView() {
+        if (mRowView != null) {
+            mRowView.release();
+            mRowView = null;
+        }
+        super.onDestroyView();
+    }
+
+    private void createRowView() {
+        mRowMode = mPreferences.getBoolean(PREF_ROW_VIEW, false);
+        mRowView = new PhoneMovieRowView(requireContext(), new PhoneMovieRowView.Host() {
+            @Override public int getCount() {
+                return mBrowserAdapter == null ? 0 : mBrowserAdapter.getCount();
+            }
+            @Override public Base getItem(int position) {
+                if (mBrowserAdapter == null || position < 0 || position >= mBrowserAdapter.getCount()) return null;
+                final Object o = mBrowserAdapter.getItem(position);
+                return o instanceof Base ? (Base) o : null;
+            }
+            @Override public java.util.List<PhoneMovieRowView.Action> getActions(int position) {
+                final java.util.List<PhoneMovieRowView.Action> list = new java.util.ArrayList<>();
+                list.add(new PhoneMovieRowView.Action(getString(R.string.row_view_open_show),
+                        b -> onItemClick(null, null, position, 0)));
+                return list;
+            }
+            @Override public void loadEpisodes(int position, PhoneMovieRowView.EpisodesCallback callback) {
+                final Base item = getItem(position);
+                if (!(item instanceof Tvshow) || getContext() == null) return;
+                final Tvshow show = (Tvshow) item;
+                final android.content.Context app = requireContext().getApplicationContext();
+                final android.app.Activity activity = requireActivity();
+                new Thread(() -> {
+                    final java.util.List<Episode> episodes = queryEpisodes(app, show.getTvshowId());
+                    final java.util.List<PhoneMovieRowView.Action> primary = new java.util.ArrayList<>();
+                    final java.util.List<PhoneMovieRowView.Action> rows = new java.util.ArrayList<>();
+                    Episode next = null;
+                    final ArrayList<Uri> remote = new ArrayList<>();
+                    int season = Integer.MIN_VALUE;
+                    for (Episode e : episodes) {
+                        if (next == null && e.getResumeMs() != PlayerActivity.LAST_POSITION_END) next = e;
+                        if (e.getFileUri() != null && !FileUtils.isLocal(e.getFileUri())) remote.add(e.getFileUri());
+                        if (e.getSeasonNumber() != season) {
+                            season = e.getSeasonNumber();
+                            rows.add(PhoneMovieRowView.Action.header(app.getString(R.string.season_identification, season)));
+                        }
+                        final String name = e.getEpisodeName() != null && !e.getEpisodeName().isEmpty() ? e.getEpisodeName() : e.getName();
+                        final boolean resume = e.getResumeMs() > 0 && e.getResumeMs() != PlayerActivity.LAST_POSITION_END;
+                        final String detail = resume
+                                ? app.getString(R.string.resume) + " " + com.archos.mediacenter.utils.MediaUtils.formatTime(e.getResumeMs())
+                                : e.getDescriptionBody();
+                        final Episode ep = e;
+                        rows.add(new PhoneMovieRowView.Action(String.format(java.util.Locale.US, "E%02d  %s", e.getEpisodeNumber(), name),
+                                detail, false, e.getResumeMs() == PlayerActivity.LAST_POSITION_END,
+                                b -> PlayUtils.startVideo(activity, ep, PlayerActivity.RESUME_FROM_LAST_POS, true, -1, BrowserAllTvShows.this, -1)));
+                    }
+                    if (next == null && !episodes.isEmpty()) next = episodes.get(0);
+                    if (next != null) {
+                        final Episode ne = next;
+                        final boolean resume = ne.getResumeMs() > 0 && ne.getResumeMs() != PlayerActivity.LAST_POSITION_END;
+                        primary.add(new PhoneMovieRowView.Action(
+                                app.getString(resume ? R.string.resume : R.string.play_selection)
+                                        + String.format(java.util.Locale.US, " S%02dE%02d", ne.getSeasonNumber(), ne.getEpisodeNumber()),
+                                b -> PlayUtils.startVideo(activity, ne, PlayerActivity.RESUME_FROM_LAST_POS, true, -1, BrowserAllTvShows.this, -1)));
+                    }
+                    if (!remote.isEmpty()) {
+                        primary.add(new PhoneMovieRowView.Action(app.getString(R.string.copy_on_device_multi),
+                                b -> startDownloadingVideo(remote)));
+                    }
+                    activity.runOnUiThread(() -> {
+                        if (mRowView != null && !activity.isFinishing()) callback.done(primary, rows);
+                    });
+                }).start();
+            }
+        });
+        ((ViewGroup) mRootView).addView(mRowView,
+                new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        mRowView.setVisibility(View.GONE);
+    }
+
+    private static java.util.List<Episode> queryEpisodes(android.content.Context ctx, long showId) {
+        final java.util.List<Episode> out = new ArrayList<>();
+        Cursor c = null;
+        try {
+            c = ctx.getContentResolver().query(VideoStore.Video.Media.EXTERNAL_CONTENT_URI, VideoLoader.mProjection,
+                    VideoColumns.SCRAPER_SHOW_ID + " = ? AND " + LoaderUtils.HIDE_USER_HIDDEN_FILTER,
+                    new String[]{String.valueOf(showId)},
+                    VideoColumns.SCRAPER_E_SEASON + " ASC, " + VideoColumns.SCRAPER_E_EPISODE + " ASC");
+            if (c != null) {
+                final VideoCursorMapper mapper = new VideoCursorMapper();
+                mapper.publicBindColumns(c);
+                while (c.moveToNext()) {
+                    final Object o = mapper.publicBind(c);
+                    if (o instanceof Episode) out.add((Episode) o);
+                }
+            }
+        } catch (RuntimeException e) {
+            Log.w(TAG, "queryEpisodes failed", e);
+        } finally {
+            if (c != null) c.close();
+        }
+        return out;
+    }
+
     private boolean usesPhoneGrid() {
         return getActivity() != null && com.archos.mediacenter.video.utils.ThemeManager.getInstance(requireContext())
                 .isPhoneMode(requireContext());
@@ -139,10 +284,17 @@ public class BrowserAllTvShows extends CursorBrowserByVideo {
 	@Override
 	public void onViewCreated(View view, Bundle savedInstanceState) {
 		super.onViewCreated(view, savedInstanceState);
+		if (usesPhoneGrid() && mRootView instanceof ViewGroup) createRowView();
 		requireActivity().addMenuProvider(new MenuProvider() {
 			@Override
 			public void onCreateMenu(Menu menu, MenuInflater menuInflater) {
 				menu.removeItem(Browser.MENU_VIEW_MODE);
+				menu.removeItem(MENU_ROW_VIEW);
+				if (mRowView != null && mBrowserAdapter != null && !mBrowserAdapter.isEmpty()) {
+					MenuItem rowItem = menu.add(Browser.MENU_VIEW_MODE_GROUP, MENU_ROW_VIEW, Menu.NONE, R.string.row_view);
+					rowItem.setIcon(mRowMode ? R.drawable.ic_menu_grid_view : R.drawable.ic_menu_row_view);
+					rowItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+				}
 				if (mBrowserAdapter != null && !mBrowserAdapter.isEmpty() && mSortModeSubmenu != null) {
 					MenuItem sortMenuItem = menu.add(Browser.MENU_VIEW_MODE_GROUP, Browser.MENU_VIEW_MODE, Menu.NONE, R.string.sort_mode);
 					sortMenuItem.setIcon(R.drawable.ic_menu_sort);
@@ -171,6 +323,13 @@ public class BrowserAllTvShows extends CursorBrowserByVideo {
 			}
 			@Override
 			public boolean onMenuItemSelected(MenuItem item) {
+				if (item.getItemId() == MENU_ROW_VIEW && mRowView != null) {
+					mRowMode = !mRowMode;
+					mPreferences.edit().putBoolean(PREF_ROW_VIEW, mRowMode).apply();
+					applyRowMode();
+					item.setIcon(mRowMode ? R.drawable.ic_menu_grid_view : R.drawable.ic_menu_row_view);
+					return true;
+				}
 				return false;
 			}
 		}, getViewLifecycleOwner());

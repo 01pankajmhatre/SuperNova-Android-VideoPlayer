@@ -4,4 +4,7 @@
     <string name="phone_card_duration">Duration</string>
     <string name="phone_card_seasons">Seasons</string>
     <string name="phone_card_episodes">Episodes</string>
+    <string name="row_view">Row view</string>
+    <string name="row_view_details">Details</string>
+    <string name="row_view_open_show">Seasons / episodes</string>
 </resources>

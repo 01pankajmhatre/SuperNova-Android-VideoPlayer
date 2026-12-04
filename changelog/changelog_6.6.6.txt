@@ -1,0 +1,8 @@
+SuperNova 6.6.6 - Home page order
+
+Home page rows order: Recently added, Recently played, Sources, then Movies / TV shows.
+Removed setting "Keep Select Source visible" (preference, code and strings).
+Home rows picker lists Recently added before Recently played.
+Version: 6.6.5 -> 6.6.6 (versionCode 6060006).
+
+MANUAL DELETE: none

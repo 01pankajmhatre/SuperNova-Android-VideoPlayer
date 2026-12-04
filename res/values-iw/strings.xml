@@ -43,15 +43,12 @@
     <!--The fast scroll thumb will show one character from this string depending on the position in the list -->
     <string name="fast_scroll_alphabet">\u0020ABCDEFGHIJKLMNOPQRSTUVWXYZ</string>
     <!-- The string used in file/folder infos dialog. -->
-    <string name="video_sources">מקורות</string>
     <!-- Infos dialog tabs -->
-    <string name="info_tab_file">מידע על הקובץ</string>
     <string name="info_menu_backdrop_select">רקע</string>
     <string name="info_menu_series_backdrop_select">רקע סדרה</string>
     <string name="info_menu_poster_select">בחר פוסטר נוסף</string>
     <string name="info_menu_series_poster_select">בחר פוסטר נוסף</string>
     <!-- COVER ROLL -->
-    <string name="watching_up_next">בצפייה/הבא</string>
     <string name="recently_added">נוספו לאחרונה</string>
     <string name="recently_added_videos">נוספו לאחרונה</string>
     <string name="recently_played">הופעלו לאחרונה</string>
@@ -59,8 +56,6 @@
     <string name="video_lists">רשימות ניגון</string>
     <!-- The string used in main storage list -->
     <string name="external_storage" tools:ignore="UnusedResources">חיצוני</string>
-    <string name="internal_storage">פנימי</string>
-    <string name="network_storage">רשת</string>
     <string name="sd_card_storage">כרטיס SD</string>
     <string name="usb_host_storage">כונן חיצוני</string>
     <string name="other_storage">כונן</string>
@@ -72,47 +67,15 @@
     <string name="network_cling">UPNP (ניסיוני)</string>
     <string name="root_storage">אחסון פנימי</string>
     <!-- VIDEO -->
-    <string name="videos">וידאו</string>
     <string name="all_videos">כל הוידאו</string>
     <string name="not_played_yet_videos">לא הופעל עדיין</string>
     <string name="video_folder">תיקיות</string>
     <string name="movies">סרטים</string>
-    <string name="animes">אנימציות</string>
     <string name="all_movies">כל הסרטים</string>
-    <string name="all_movies_format">כל הסרטים - %d</string>
-    <string name="all_animes_format">סרטי אנימציה - %d</string>
     <string name="all_collections" tools:ignore="UnusedResources">כל האוספים</string>
-    <string name="all_collections_format">כל האוספים - %d</string>
-    <string name="not_watched_movies_format">לא נצפו - %d</string>
-    <string name="not_watched_animes_format">לא נצפו - %d</string>
-    <string name="movies_by_alpha">סרטים לפי א\"ב</string>
     <string name="movies_by_genre">סרטים לפי ז\'אנר</string>
-    <string name="movies_by_rating">סרטים לפי דרוג</string>
-    <string name="movie_collections">אוספים</string>
-    <string name="anime_collections">אוספי אנימה</string>
     <string name="movies_by_year">סרטים לפי שנה</string>
     <string name="all_tv_shows">סדרות</string>
-    <string name="all_tvshows">כל הסדרות</string>
-    <string name="all_animes">כל סרטי האנימציה</string>
-    <string name="all_animes_row">כל האנימציות</string>
-    <string name="all_animeshows">כל סדרות האנימציה</string>
-    <string name="animes_by_alpha">סרטי אנימציה לפי א\"ב</string>
-    <string name="animes_by_genre">סרטי אנימציה לפי ז\'אנר</string>
-    <string name="animes_by_rating">סרטי אנימציה לפי דרוג</string>
-    <string name="animes_by_year">סרטי אנימציה לפי שנה</string>
-    <string name="all_tvshows_format">כל הסדרות - %d</string>
-    <string name="not_watched_tvshows_format">לא נצפו - %d</string>
-    <string name="all_animeshows_format">סדרות אנימציה - %d</string>
-    <string name="not_watched_animeshows_format">לא נצפו - %d</string>
-    <string name="all_seasons">כל העונות</string>
-    <string name="tvshows_by_alpha">סדרות לפי א\"ב</string>
-    <string name="tvshows_by_genre">סדרות לפי ז\'אנר</string>
-    <string name="tvshows_by_rating">סדרות לפי דירוג</string>
-    <string name="animation_shows_by_alpha">סדרות אנימציה לפי א\"ב</string>
-    <string name="episodes_by_date">פרקים לפי תאריך</string>
-    <string name="date_view_week">שבוע</string>
-    <string name="date_view_month">חודש</string>
-    <string name="date_view_year">שנה</string>
     <string name="all_movies_and_tv_shows">סרטים וסדרות</string>
     <string name="non_scraped_videos">קבצי וידאו ללא מידע מדיה</string>
     <string name="cannot_open_video">לא ניתן לפתוח וידאו זה</string>
@@ -123,7 +86,6 @@
     <string name="remote_resume">המשך מרוחק</string>
     <string name="bookmark">סימניה</string>
     <string name="delete">מחק</string>
-    <string name="confirm_delete_short">אשר מחיקה</string>
     <string name="delete_resume">מחק המשך</string>
     <string name="mark_as_watched">סמן כנצפה</string>
     <string name="mark_as_not_watched">סמן כלא נצפה</string>
@@ -131,13 +93,7 @@
     <string name="scrap_remove">הסר מידע זה</string>
     <string name="scrap_remove_short">הסר</string>
     <!-- for small screens -->
-    <string name="scrap_change">שנה תיאור לכל הפרקים</string>
     <string name="scrap_series_change">שנה מידע סדרה</string>
-    <string name="scrap_change_confirmation">לשנות את כל הפרקים מ-\n\"%1$s\"\nל-\n\"%2$s\"?</string>
-    <string name="scrap_change_title">מעדכן את כל הפרקים</string>
-    <string name="scrap_change_initializing">מאתחל…</string>
-    <string name="scrap_change_finalizing">מסיים…</string>
-    <string name="scrap_get_title">מקבל מידע</string>
     <!-- Generic strings for Movies or TV shows -->
     <string name="scrap_director">במאי</string>
     <string name="scrap_writer">כותב</string>
@@ -148,27 +104,18 @@
     <string name="scrap_year">שנה</string>
     <string name="scrap_year_format">שנה: %d</string>
     <string name="scrap_studio">אולפן</string>
-    <string name="scrap_plot">עלילה</string>
-    <string name="scrap_trailer">קדימונים</string>
     <string name="scrap_cast">שחקנים</string>
     <string name="scrap_cast_format">שחקנים: %s</string>
     <string name="scrap_genre">ז\'אנר</string>
-    <string name="scrap_genre_title">ז\'אנרים</string>
     <string name="scrap_aired">שודר</string>
     <string name="scrap_aired_format">שודר: %s</string>
     <!-- Specific strings for TV shows -->
     <string name="episode_name">פרק</string>
     <string name="episode_season">עונה</string>
-    <string name="episode_specials">מיוחדים</string>
     <string name="episode_identification" tools:ignore="PluralsCandidate">עונה %1$d פרק %2$d</string>
     <string name="season_identification">עונה %1$d</string>
     <string name="next_episode">הפרק הבא</string>
     <string name="list_episodes">רשימת פרקים</string>
-    <string name="how_to_mark_season_watched">הקלק על עונה כדי לסמן את כל הפרקים שלה כנצפו או לא נצפו</string>
-    <string name="how_to_unindex_season">הקלק על עונה כדי להסיר את כל הפרקים שלה מהספרייה</string>
-    <string name="how_to_delete_season">הקלק על עונה כדי למחוק את כל הפרקים שלה</string>
-    <string name="no_episode_watched">אין פרקים שנצפו</string>
-    <string name="all_episodes_watched">כל הפרקים נצפו</string>
     <plurals name="n_episodes_watched">
         <item quantity="one">פרק אחד נצפה</item>
         <item quantity="two">%d פרקים נצפו</item>
@@ -221,11 +168,7 @@
     <string name="you_have_no_video">אין וידאו</string>
     <string name="you_have_no_video_yet">מחפש וידאו&#8230;</string>
     <string name="you_have_no_movies">אין סרטים</string>
-    <string name="you_have_no_animes">אין סרטי אנימציה</string>
-    <string name="you_have_no_movie_collections">אין אוספים</string>
-    <string name="you_have_no_anime_collections">אין אוספי אנימה</string>
     <string name="you_have_no_tv_shows">אין סדרות</string>
-    <string name="you_have_no_anime_shows">אין סדרות אנימציה</string>
     <string name="you_have_no_non_scraped_videos">אין קבצי וידאו ללא מידע מדיה</string>
     <plurals name="Nmovies">
         <item quantity="one">סרט אחד</item>
@@ -247,8 +190,6 @@
     <!-- Media Center -->
     <string name="mediacenterlabel">מרכז המדיה</string>
     <string name="view_mode">מצב תצוגה</string>
-    <string name="switch_to_list">רשימה</string>
-    <string name="switch_to_grid">רשת</string>
     <!-- VideoPlayer -->
     <string name="player_track">רצועה</string>
     <string name="player_loading_video">טוען וידאו\u2026</string>
@@ -274,8 +215,6 @@
     <string name="pref_audio_filt_title">הגברת אודיו</string>
     <string name="pref_audio_filt_night_mode">מצב לילה</string>
     <string name="ui_mode_auto">אוטומטי</string>
-    <string name="ui_mode_tv">טלוויזיה</string>
-    <string name="ui_mode_normal">טבלט/טלפון</string>
     <string name="pref_s3d_mode_title">מצב תלת-ממד</string>
     <string name="pref_s3d_mode_entry_sbs">אחד ליד השני</string>
     <string name="pref_s3d_mode_entry_topbottom">אחד מעל השני</string>
@@ -353,7 +292,6 @@
     <string name="subtitles_wizard_add_files">באפשרותך להעתיק עוד קבצי כתוביות לתיקייה זו בכדי לשייך אותם לוידאו זה.</string>
     <string name="subtitles_wizard_help">בחר כל אחד מקבצי הכתוביות הזמינות בכדי לשייך אותם לוידאו %s. הקובץ ישנה את שמו בכדי להתאים את שם הוידאו.</string>
     <string name="subtitles_wizard_empty_list_help">לא נמצאו קבצי כתוביות. עליך להעתיק קודם קובץ כתוביות אחד או יותר לתיקייה זו בכדי לשייך אותם עם הוידאו %s.</string>
-    <string name="subtitles_wizard_cache">מטמון</string>
     <!-- Subloader -->
     <string name="get_subtitles_online">קבל כתוביות באופן מקוון</string>
     <string name="toast_subloader_service_unreachable">הופסק שירות חיפוש כתוביות</string>
@@ -402,11 +340,9 @@
     <string name="ftp_shortcuts">קיצורי דרך של FTP</string>
     <string name="add_to_indexed_folders">הוסף לקטלוג התיקיות</string>
     <string name="add_to_library">הוסף לספרייה</string>
-    <string name="add_all_items_to_library">להוסיף מייד את כל קבצי הוידאו לסיפרייה?</string>
     <string name="invalid_host">מבנה לא תקין של כתובת שרת</string>
     <string name="invalid_port">מבנה לא תקין של ערוץ</string>
     <string name="invalid_path">מבנה לא תקין של נתיב</string>
-    <string name="shortcut_folder_added">תיקייה %s נוספה כקיצור דרך</string>
     <string name="indexed_folder_added">התיקייה %s התווספה לקטלוג התיקיות</string>
     <string name="remove_from_indexed_folders">הסר מקטלוג התיקיות</string>
     <string name="indexed_folder_removed">התיקייה %s הוסרה מקטלוג התיקיות</string>
@@ -415,9 +351,6 @@
     <string name="indexed_folders_list_empty_network">אין כרגע תיקיות רשת מקוטלגות.</string>
     <string name="open_indexed_folder">"פתח"</string>
     <string name="rescan_indexed_folders">סרוק מחדש את כל התיקיות המקוטלגות</string>
-    <string name="last_rescan_never">אף פעם</string>
-    <string name="upnp_indexing_warning_title">קיטלוג UPnP</string>
-    <string name="upnp_indexing_warning_message">קיטלוג UPnP לא מאפשר תכונות רבות כמו קיטלוג SMB.\nמומלץ לבצע במקום זה קיטלוג של תיקיית SMB אם השרת או המחשב שלך מאפשרים זאת.\n</string>
     <string name="ssh_remote_address">כתובת מרוחקת</string>
     <string name="ssh_port">פורט</string>
     <string name="ssh_password">סיסמה</string>
@@ -470,8 +403,6 @@
     <string name="favSubLang_summary">בחר את השפה המועדפת לקריאת כתוביות</string>
     <string name="favAudioLang_title">שפת שמע מועדפת</string>
     <string name="favAudioLang_summary">בחר את שפת השמע המועדפת</string>
-    <string name="ui_mode_title">מצב ממשק משתמש</string>
-    <string name="ui_mode_summary">בחר בין ממשק טלוויזיה וטבלט/טלפון</string>
     <string name="preferences_video_about">אודות</string>
     <string name="preferences_video_os_text">כתוביות מסופקות ע\"י</string>
     <string name="preferences_video_tmdb_text">מידע סרט/סדרה מסופק ע\"י</string>
@@ -518,7 +449,6 @@
     <string name="help_overlay_network_indexing_text1">לחץ על תפריט זה כדי לשלב את תוכן תיקייה זו ותת-התיקיות שלה לספרית הוידאו.</string>
     <string name="help_overlay_network_indexing_text2">יאפשר לך להשיג פוסטרים ותיאורים לסרטים וסדרות.</string>
     <string name="help_overlay_scraper_text">לחץ על תפריט זה כדי לחפש פוסטרים ותיאורים לוידאו שלך ברשת.</string>
-    <string name="help_overlay_network_shortcut_text1_lb">השתמש בכפתור + כדי להוסיף תיקייה זו כקיצור דרך לרשת, כך שתהיה אפשרות להוסיף את התוכן שלה ושל תת-התיקיות שלה לספרית הוידאו.</string>
     <string name="new_videos_count">וידאו חדש: %d</string>
     <string name="new_videos_scrape_message">יש לך קבצי וידאו חדשים ללא תיאורים ופוסטרים.</string>
     <string name="network_bookmarks">נקודות המשך וסימניות מיקום ברשת</string>
@@ -565,10 +495,8 @@
     <string name="sort_by_rating_asc">מיין לפי דירוג (גבוה קודם)</string>
     <string name="sort_by_date_added_desc">מיין לפי תאריך הוספה (חדש קודם)</string>
     <string name="sort_by_date_added_asc">מיין לפי תאריך הוספה (ישן קודם)</string>
-    <string name="sort_by_date_played_desc">מיין לפי תאריך ניגון (חדש קודם)</string>
     <string name="sort_by_date_premiered_desc">מיין לפי תאריך בכורה (חדש קודם)</string>
     <string name="sort_by_date_premiered_asc">מיין לפי תאריך בכורה (ישן קודם)</string>
-    <string name="sort_by_date_aired_desc">מיין לפי תאריך שידור (חדש קודם)</string>
     <string name="sort_by_recently_added_episode_desc">פרקים שנוספו לאחרונה קודם</string>
     <string name="sort_by_size_asc">מיין לפי גודל (קטן קודם)</string>
     <string name="sort_by_size_desc">מיין לפי גודל (גדול קודם)</string>
@@ -591,29 +519,7 @@
     <string name="preferences_user_interface">ממשק משתמש</string>
     <string name="preferences_display_resume_box_summary">הצג או הסתר את הכפתור של המשך הווידאו האחרון במסך הראשי</string>
     
-    <string name="preferences_leanback_user_interface">ממשק משמתש לטלוויזיה</string>
-    <string name="preferences_separate_animation_from_movies_summary">סמן כדי להפריד את האנימציות מהסרטים והסדרות, ולהוסיף שורת אנימציות</string>
-    <string name="preferences_separate_animation_from_movies">הפרד אנימציות מסרטים וסדרות</string>
-    <string name="preferences_show_watching_up_next_row_summary">סמן כדי להציג שורה עם קבצים בצפייה הבאים בתור</string>
-    <string name="preferences_show_watching_up_next_row">הצג שורת בצפייה/הבא</string>
-    <string name="preferences_show_last_added_row_summary">סמן כדי להציג שורה עם המדיה שנוספה לאחרונה</string>
-    <string name="preferences_show_last_added_row">הצג שורת נוספו לאחרונה</string>
-    <string name="preferences_show_last_played_row_summary">סמן כדי להציג שורה עם המדיה שנוגנה לאחרונה</string>
-    <string name="preferences_show_last_played_row">הצג שורת נוגנו לאחרונה</string>
-    <string name="preferences_reset_last_played_row">אתחל שורת נוגנו לאחרונה</string>
     <string name="reset_last_played_row_in_progress">מאתחל שורת נוגנו לאחרונה</string>
-    <string name="preferences_show_all_movies_row_summary">סמן כדי להציג שורה עם כל הסרטים במקום שורת קטגוריות הסרטים</string>
-    <string name="preferences_show_all_movies_row">הצג שורת כל הסרטים</string>
-    <string name="preferences_movie_sort_order_summary">בחר את סדר המיון של שורת כל הסרטים</string>
-    <string name="preferences_movie_sort_order_title">סדר המיון של שורת כל הסרטים</string>
-    <string name="preferences_show_all_tv_shows_row_summary">סמן כדי להציג שורה עם כל הסדרות במקום שורת קטגוריות הסדרות</string>
-    <string name="preferences_show_all_tv_shows_row">הצג שורת כל הסדרות</string>
-    <string name="preferences_tv_show_sort_order_summary">בחר את סדר המיון של שורת כל הסדרות</string>
-    <string name="preferences_tv_show_sort_order_title">סדר המיון של שורת כל הסדרות</string>
-    <string name="preferences_show_all_animes_row_summary">סמן כדי להציג שורה עם כל האנימציות במקום שורת קטגוריות האנימציות</string>
-    <string name="preferences_show_all_animes_row">הצג שורת כל האנימציות</string>
-    <string name="preferences_anime_sort_order_summary">בחר את סדר המיון של שורת כל האנימציות</string>
-    <string name="preferences_anime_sort_order_title">סדר המיון של שורת כל האנימציות</string>
     <string name="codepage_title">קידוד כתוביות</string>
     <string name="codepage_summary">הגדר את הקידוד עבור כתוביות טקסט</string>
     <string name="codepage_default">שפת המכשיר %s</string>
@@ -671,69 +577,16 @@
     <!-- Combined sign-in summary: "Signed in · <sync status>" -->
     <string name="show_all">כל הוידאו</string>
     <string name="hide_seen">לא נצפו</string>
-    <string name="search_results">תוצאות החיפוש</string>
-    <string name="no_results_found">לא נמצאו תוצאות.</string>
-    <string name="no_results_found_show_helper">עבור סדרה, ציין עונה ופרק בצורה \"S01E01\"</string>
-    <string name="leanback_video_info_custom_search_file_hint">"סרט או סדרה S01E01"</string>
-    <string name="activate_private_mode">הפעל מצב פרטי</string>
-    <string name="deactivate_private_mode">הפסק מצב פרטי</string>
-    <string name="private_mode_is_on">מצב פרטי מופעל</string>
-    <string name="private_mode_is_off">מצב פרטי מופסק</string>
-    <string name="private_mode">מצב פרטי</string>
-    <string name="private_mode_description">במצב פרטי, התכונות הבאות מושבתות:\n
-        - קיטלוג אוטומטי ואיסוף מידע אוטומטי של קבצים מנוגנים\n
-        - נוגנו לאחרונה\n
-        - נקודת חזרה\n
-        - סנכרון עם Trakt</string>
-    <string name="dont_show_again">אל תציג שוב</string>
     <string name="leanback_browsing" comment="header for network, internal, usb, sdcard">רשת וקבצים</string>
-    <string name="leanback_subtitles_integrated">מובנות</string>
-    <string name="leanback_subtitles_external">חיצוניות</string>
-    <string name="leanback_posters_header">פוסטרים</string>
-    <string name="leanback_season_posters_header">פוסטרים של העונה</string>
-    <string name="leanback_backdrops_header">רקעים</string>
-    <string name="leanback_tvshow_backdrops_header">רקעים של הסדרה</string>
-    <string name="leanback_poster_changed">הפוסטר שונה</string>
-    <string name="leanback_backdrop_changed">הרקע שונה</string>
-    <string name="leanback_weblinks_header">קישורים</string>
-    <string name="leanback_action_more_details">פרטים נוספים</string>
     <string name="leanback_scrap">קבל מידע</string>
-    <string name="leanback_scrap_choose_the_description">בחר מידע</string>
-    <string name="leanback_scrap_choose_the_description_for">"בחר מידע עבור \"%s\""</string>
-    <string name="leanback_scrap_searching_tvshow_hint">שם של סדרה</string>
-    <string name="leanback_unscrap">@string/scrap_remove</string>
-    <string name="leanback_legacy_ui">ממשק מקורי</string>
-    <string name="leanback_hint_long_press_on_back">רמז: לחיצה ארוכה על מקש חזור תסגור את סייר הקבצים</string>
     <string name="leanback_archos_video_webview">Nova Video WebView</string>
     <string name="file_access_error">לא ניתן לגשת לקובץ</string>
     <string name="interface_size">גודל ממשק</string>
-    <string name="interface_size_summary">שנה זאת במקרה שממשק המשתמש קטן מידי או גדול מידי</string>
     <string name="interface_size_very_small">מאד קטן (mdpi)</string>
     <string name="interface_size_small">קטן (hdpi)</string>
     <string name="interface_size_standard">רגיל (xhdpi)</string>
     <string name="interface_size_large">גדול (xxhdpi)</string>
     <string name="rescan">סריקה מחדש</string>
-    <string name="rescan_description">סרוק מחדש תיקיות מקוטלגות כדי להוסיף תוכן חדש לסיפרייה</string>
-    <string name="rescan_now">סרוק מחדש עכשיו</string>
-    <string name="rescan_now_description">סריקה מחדש ידנית</string>
-    <string name="rescan_select_shares">בחר קיצורי דרך</string>
-    <string name="rescan_select_shares_description">בחר קיצורי דרך רשת שייסרקו מחדש אוטומטית</string>
-    <string name="rescan_error_wifi_info_standby">נראה ש-WiFi מושבת במצב שינה. כדי להבטיח הצלחה של סריקה מחדש אוטומטית, אנא הגדר ש-WiFi זמין במצב שינה.</string>
-    <string name="rescan_error_wifi">שגיאה: WiFi היה מכובה בזמן סריקה מחדש</string>
-    <string name="rescan_error_wifi_click_for_more_info">הקלק למידע נוסף</string>
-    <string name="rescan_error_server">שגיאה: לא ניתן לגשת לשרת</string>
-    <string name="scan_running">סריקה מתבצעת</string>
-    <string name="scheduled_rescan">תזמון סריקה מחדש</string>
-    <string name="scheduled_rescan_period">מחזור סריקה מחדש</string>
-    <string name="scheduled_rescan_period_no">ללא</string>
-    <string name="scheduled_rescan_period_once_a_day">פעם ביום</string>
-    <string name="scheduled_rescan_period_twice_a_day">פעמיים ביום</string>
-    <string name="scheduled_rescan_period_every_six_hours">כל 6 שעות</string>
-    <string name="scheduled_rescan_period_every_two_hours">כל שעתיים</string>
-    <string name="scheduled_rescan_period_every_hour">כל שעה</string>
-    <string name="scheduled_rescan_time">מועד סריקה מחדש</string>
-    <string name="rescan_when_opening_application">סריקה מחדש בפתיחת היישום</string>
-    <string name="last_rescan_occured">סריקה אחרונה ב:</string>
     <string name="error_permission_display_over_apps">מצב חלון צריך הרשאה מיוחדת לצורך הצגה מעל יישומים אחרים. אנא הענק הרשאה זו ל-Nova Video Player כדי לעבור למצב חלון.</string>
     <string name="drawer_open">draweropen</string>
     <string name="drawer_close">drawer_close</string>

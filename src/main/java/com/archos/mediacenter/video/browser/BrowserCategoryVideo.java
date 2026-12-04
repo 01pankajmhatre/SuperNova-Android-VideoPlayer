@@ -38,8 +38,6 @@ import com.archos.mediacenter.video.browser.BrowserByIndexedVideos.BrowserLastAd
 import com.archos.mediacenter.video.browser.BrowserByIndexedVideos.BrowserLastPlayed;
 import com.archos.mediacenter.video.browser.BrowserByIndexedVideos.BrowserMoviesByGenre2;
 import com.archos.mediacenter.video.browser.BrowserByIndexedVideos.BrowserMoviesByYear;
-import com.archos.mediacenter.video.browser.BrowserByIndexedVideos.BrowserNeverPlayed;
-import com.archos.mediacenter.video.browser.BrowserByIndexedVideos.BrowserPlaylists;
 import com.archos.mediacenter.video.browser.filebrowsing.BrowserByExtStorage;
 import com.archos.mediacenter.video.browser.filebrowsing.BrowserByVideoFolder;
 import com.archos.mediacenter.video.browser.BrowserByIndexedVideos.BrowserNonScraped;
@@ -82,8 +80,6 @@ public class BrowserCategoryVideo extends BrowserCategory implements androidx.ap
     public static final int ITEM_ID_RECENTLY_ADDED = ITEM_ID_OFFSET + 4;
     private static final int ITEM_ID_RECENTLY_PLAYED = ITEM_ID_OFFSET +5;
     private static final int ITEM_ID_NON_SCRAPED= ITEM_ID_OFFSET +6;
-    private static final int ITEM_ID_LISTS = ITEM_ID_OFFSET +7;
-    private static final int ITEM_ID_NON_PLAYED_YET = ITEM_ID_OFFSET +8;
 
     public void setNavigationMode(int navigationMode){
         ((MainActivity)getActivity()).setNavigationMode(navigationMode);
@@ -203,21 +199,10 @@ public class BrowserCategoryVideo extends BrowserCategory implements androidx.ap
         categoryList.add(itemData);
 
         itemData = new ItemData();
-        itemData.icon = R.drawable.category_video_played;
-        itemData.text = R.string.video_lists;
-        itemData.id = ITEM_ID_LISTS;
-        categoryList.add(itemData);
-
-        itemData = new ItemData();
         itemData.icon = R.drawable.category_non_scraped_videos;
         itemData.text = R.string.non_scraped_videos;
         itemData.id = ITEM_ID_NON_SCRAPED;
         categoryList.add(itemData);
-
-        /*itemData = new ItemData();
-        itemData.icon = R.drawable.category_video_not_played;
-        itemData.text = R.string.not_played_yet_videos;
-        categoryList.add(itemData);*/
 
     }
 
@@ -305,6 +290,10 @@ public class BrowserCategoryVideo extends BrowserCategory implements androidx.ap
                 fragmentClass = BrowserByVideoFolder.class;
                 struc.title = R.string.video_folder;
                 break;
+            case ITEM_ID_VIDEO_FOLDERS:
+                fragmentClass = com.archos.mediacenter.video.browser.filebrowsing.BrowserVideoFolders.class;
+                struc.title = R.string.video_folders;
+                break;
             case ITEM_ID_SMB:
                 fragmentClass = SmbRootFragment.class;
                 struc.title = R.string.network_shared_folders;
@@ -328,14 +317,6 @@ public class BrowserCategoryVideo extends BrowserCategory implements androidx.ap
             case ITEM_ID_RECENTLY_PLAYED:
                 fragmentClass = BrowserLastPlayed.class;
                 struc.title = LoaderUtils.isSmartRecentlyRows() ? R.string.keep_watching_videos : R.string.recently_played_videos;
-                break;
-            case ITEM_ID_LISTS:
-                fragmentClass = BrowserPlaylists.class;
-                struc.title = R.string.video_lists;
-                break;
-            case ITEM_ID_NON_PLAYED_YET:
-                fragmentClass = BrowserNeverPlayed.class;
-                struc.title = R.string.not_played_yet_videos;
                 break;
             case ITEM_ID_MOVIES:
                 fragmentClass = BrowserAllMovies.class;

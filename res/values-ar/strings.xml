@@ -43,15 +43,12 @@
     <!--The fast scroll thumb will show one character from this string depending on the position in the list -->
     <string name="fast_scroll_alphabet">أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي</string>
     <!-- The string used in file/folder infos dialog. -->
-    <string name="video_sources">المصدر</string>
     <!-- Infos dialog tabs -->
-    <string name="info_tab_file">معلومات الملف</string>
     <string name="info_menu_backdrop_select">الخلفية</string>
     <string name="info_menu_series_backdrop_select">الخلفيات</string>
     <string name="info_menu_poster_select">اختار ملصقة اخرى</string>
     <string name="info_menu_series_poster_select">اختار ملصقات اخرى</string>
     <!-- COVER ROLL -->
-    <string name="watching_up_next">مشاهدة التالي</string>
     <string name="recently_added">تمت اضافتة حديثا</string>
     <string name="recently_added_videos">تمت اضافتة حديثا</string>
     <string name="recently_played">تم تشغيله حديثا</string>
@@ -59,8 +56,6 @@
     <string name="video_lists">قائمة التشغيل</string>
     <!-- The string used in main storage list -->
     <string name="external_storage" tools:ignore="UnusedResources">خارجي</string>
-    <string name="internal_storage">داخلي</string>
-    <string name="network_storage">شبكة</string>
     <string name="sd_card_storage">SD بطاقة</string>
     <string name="usb_host_storage">مشغل خارجي</string>
     <string name="other_storage">القرص</string>
@@ -72,34 +67,15 @@
     <string name="network_cling">بروتوكول نقل الملفات UPNP (تجريبي)</string>
     <string name="root_storage">وحدة تخزين داخلية</string>
     <!-- VIDEO -->
-    <string name="videos">الفيديوهات</string>
     <string name="all_videos">كل الفيديوهات</string>
     <string name="not_played_yet_videos">لم يتم التشغيل حتى الان</string>
     <string name="video_folder">المجلدات</string>
     <string name="movies">أفلام</string>
-    <string name="animes">رسوم متحركة</string>
     <string name="all_movies">كل الأفلام</string>
-    <string name="all_movies_format">جميع الأفلام -  %d</string>
-    <string name="all_animes_format">أفلام الرسوم المتحركة  -  %d</string>
     <string name="all_collections" tools:ignore="UnusedResources">كافة المجموعات</string>
-    <string name="all_collections_format">كافة المجموعات  -  %d</string>
-    <string name="not_watched_movies_format">الأفلام التي لم يتم مشاهدتها  -  %d</string>
-    <string name="movies_by_alpha">الأفلام بالترتيب الأبجدي</string>
     <string name="movies_by_genre">الأفلام بالنوع</string>
-    <string name="movies_by_rating">الأفلام بالتقييم</string>
     <string name="movies_by_year">الأفلام بالسنة</string>
     <string name="all_tv_shows">برامج تلفزيونية</string>
-    <string name="all_tvshows">كل المسلسلات</string>
-    <string name="all_tvshows_format">كل المسلسلات بالنوع  -  %d</string>
-    <string name="not_watched_tvshows_format">الأفلام التي لم يتم مشاهدتها  -  %d</string>
-    <string name="all_seasons">جميع المواسم</string>
-    <string name="tvshows_by_alpha">المسلسلات بالترتيب الأبجدي</string>
-    <string name="tvshows_by_genre">المسلسلات بالنوع</string>
-    <string name="tvshows_by_rating">المسلسلات بالتقييم</string>
-    <string name="episodes_by_date">المسلسلات بالتاريخ</string>
-    <string name="date_view_week">أسبوع</string>
-    <string name="date_view_month">الشهر</string>
-    <string name="date_view_year">السنة</string>
     <string name="all_movies_and_tv_shows">افلام و برامج تلفزيونية</string>
     <string name="non_scraped_videos">فيديوهات لم يتم تجميع معلوماتها</string>
     <string name="cannot_open_video">لا استطيع فتح الفيديو</string>
@@ -110,7 +86,6 @@
     <string name="remote_resume">المتابعة من اخر مشاهدة</string>
     <string name="bookmark">المؤشر</string>
     <string name="delete">حذف</string>
-    <string name="confirm_delete_short">تأكيد الحذف</string>
     <string name="delete_resume">حذف الإعادة</string>
     <string name="mark_as_watched">تحديد ك تم مشاهدته</string>
     <string name="mark_as_not_watched">تحديد ك لم يتم مشاهدته</string>
@@ -118,7 +93,6 @@
     <string name="scrap_remove">حذف المعلومات</string>
     <string name="scrap_remove_short">حذف</string>
     <!-- for small screens -->
-    <string name="scrap_change">Change info of all episodes</string>
     <!-- Generic strings for Movies or TV shows -->
     <string name="scrap_director">مخرج</string>
     <string name="scrap_director_format">مخرج: %s</string>
@@ -127,7 +101,6 @@
     <string name="scrap_year">عام</string>
     <string name="scrap_year_format">عام: %d</string>
     <string name="scrap_studio">ستوديو</string>
-    <string name="scrap_plot">تحديد</string>
     <string name="scrap_cast">ممثلين</string>
     <string name="scrap_cast_format">ممثلين: %s</string>
     <string name="scrap_genre">نوع:</string>
@@ -172,8 +145,6 @@
     <!-- Media Center -->
     <string name="mediacenterlabel">مركز الوسائط</string>
     <string name="view_mode">وضع العرض</string>
-    <string name="switch_to_list">قائمة</string>
-    <string name="switch_to_grid">شبكة</string>
     <!-- VideoPlayer -->
     <string name="player_loading_video">تحميل الفيديو\u2026</string>
     <string name="player_audio_track_toast">مسارات الصوت:</string>
@@ -196,8 +167,6 @@
     <string name="pref_audio_filt_title">تقوية الصوت</string>
     <string name="pref_audio_filt_night_mode">وضع ليلي</string>
     <string name="ui_mode_auto">تلقائي</string>
-    <string name="ui_mode_tv">التليفزيون</string>
-    <string name="ui_mode_normal">هاتف / جهاز محمول</string>
     <string name="pref_s3d_mode_title">وضع ثلاثي الأبعاد</string>
     <string name="pref_s3d_mode_entry_sbs">جنبا إلى جنب</string>
     <string name="pref_s3d_mode_entry_topbottom">ﺃﻋﻠﻰ / ﺃﺳﻔﻞ</string>
@@ -258,7 +227,6 @@
     <string name="subtitles_wizard_add_files">يمكنك نسخأى من ملفات الترجمة إلى هذة الحافظة وذلك لربطها على الفيديو.</string>
     <string name="subtitles_wizard_help">حدد أيا من ملفات الترجمة المتاحة لربطه بالفيديو %s. سيتم إعادة تسمية الملف من أجل مطابقة اسم الفيديو.</string>
     <string name="subtitles_wizard_empty_list_help">لم يتم العثور على ملفات الترجمة. يجب عليك أولا نسخ واحد أو أكثر من ملفات الترجمة إلى هذة الحافظة وذلك لتواصلها مع الفيديو %s.</string>
-    <string name="subtitles_wizard_cache">ذاكرة التخزين المؤقت</string>
     <!-- Subloader -->
     <string name="get_subtitles_online">الحصول على الترجمة من على الإنترنت</string>
     <string name="toast_subloader_service_unreachable">انقطاع خدمة الترجمة</string>

@@ -92,11 +92,9 @@ import com.archos.mediacenter.video.browser.dialogs.Paste;
 import com.archos.mediacenter.video.browser.filebrowsing.BrowserByFolder;
 import com.archos.mediacenter.video.browser.loader.NextEpisodeLoader;
 import com.archos.mediacenter.video.browser.subtitlesmanager.SubtitleManager;
-import com.archos.mediacenter.video.leanback.CompatibleCursorMapperConverter;
 import com.archos.mediacenter.video.picasso.ThumbnailRequestHandler;
 import com.archos.mediacenter.video.player.Player;
 import com.archos.mediacenter.video.player.PlayerService;
-import com.archos.mediacenter.video.player.PrivateMode;
 import com.archos.mediacenter.video.utils.DbUtils;
 import com.archos.mediacenter.video.utils.DelayedBackgroundLoader;
 import com.archos.mediacenter.video.utils.CodecDiscovery;
@@ -154,7 +152,7 @@ public class VideoInfoActivityFragment extends Fragment implements LoaderManager
 
     private static final Logger log = LoggerFactory.getLogger(VideoInfoActivityFragment.class);
 
-    /** A serialized com.archos.mediacenter.video.leanback.adapter.object.Video */
+    /** A serialized com.archos.mediacenter.video.browser.adapters.object.Video */
     public static final String EXTRA_VIDEO = "VIDEO";
     public static final String EXTRA_FORCE_VIDEO_SELECTION = VideoInfoActivity.EXTRA_FORCE_VIDEO_SELECTION;
     /** The id of the video in the MediaDB (long) */
@@ -434,14 +432,6 @@ public class VideoInfoActivityFragment extends Fragment implements LoaderManager
         mRoot = inflater.inflate(page3 ? R.layout.phone_movie_details3_fragment
                 : mPhoneMovieDetails ? R.layout.phone_movie_details_fragment
                 : R.layout.video_info2_fragment, container, false);
-        if (requireActivity().getIntent().getBooleanExtra(VideoInfoActivity.EXTRA_TV_LAYOUT, false)) {
-            // TV layout on the phone: square cards (some cards are added a little later, so repeat)
-            final View root = mRoot;
-            squareCards(root);
-            root.post(() -> squareCards(root));
-            root.postDelayed(() -> squareCards(root), 700);
-            root.postDelayed(() -> squareCards(root), 2000);
-        }
         mScrollView = (ObservableScrollView) mRoot.findViewById(R.id.scrollView);
         mIsPortraitMode = mPhoneMovieDetails || getResources().getConfiguration().orientation == Configuration.ORIENTATION_PORTRAIT;
         mGenericPlayButton = (FloatingActionButton)mRoot.findViewById(R.id.play_toolbar);
@@ -567,9 +557,12 @@ public class VideoInfoActivityFragment extends Fragment implements LoaderManager
         mCastTextViewTitle = (TextView) mRoot.findViewById(R.id.scrap_cast_title);
         mScrapButton = (Button) mRoot.findViewById(R.id.scrap_button);
         mScrapButton.setOnClickListener(this);
+        final boolean metaOff = com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(requireContext());
+        if (metaOff) mScrapButton.setVisibility(View.GONE);
         View refresh = mRoot.findViewById(R.id.phone_refresh_metadata);
+        if (refresh != null && metaOff) refresh.setVisibility(View.GONE);
         if (refresh != null) refresh.setOnClickListener(v -> {
-            if (mCurrentVideo == null) return;
+            if (mCurrentVideo == null || metaOff) return;
             if (!mCurrentVideo.hasScraperData()) { mScrapButton.performClick(); return; }
             com.archos.mediacenter.video.utils.PhoneMetadataRefresh.start(requireActivity(), mCurrentVideo, v);
         });
@@ -1195,8 +1188,7 @@ public class VideoInfoActivityFragment extends Fragment implements LoaderManager
 
     public void requestIndexAndScrap(){
         if (log.isDebugEnabled()) log.debug("requestIndexAndScrap");
-        if (!PrivateMode.isActive()) {
-
+        {
             if (mCurrentVideo.getId() == -1&&mCurrentVideo.getFileUri()!=null&&!mCurrentVideo.getFileUri().equals(mLastIndexed)) {
                 mLastIndexed = mCurrentVideo.getFileUri();
                 if(UriUtils.isIndexable(mCurrentVideo.getFileUri())) {
@@ -1408,6 +1400,7 @@ public class VideoInfoActivityFragment extends Fragment implements LoaderManager
             VideoStore.requestIndexing(mCurrentVideo.getFileUri(), getActivity());
 
         }else if(view == mScrapButton) {
+            if (com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(requireContext())) return;
             if (log.isDebugEnabled()) log.debug("onClick: mScrapButton {}", mCurrentVideo.getFileUri());
             Intent intent = new Intent(getActivity(), VideoInfoScraperActivity.class);
             intent.putExtra(VideoInfoScraperActivity.EXTRA_VIDEO, mCurrentVideo);
@@ -2094,8 +2087,9 @@ public class VideoInfoActivityFragment extends Fragment implements LoaderManager
                         Cursor cursor = loader.loadInBackground();
                         if (cursor != null) {
                             if (cursor.moveToFirst()) {
-                                mNextEpisodeResult = (Episode) new CompatibleCursorMapperConverter(
-                                        new VideoCursorMapper()).convert(cursor);
+                                VideoCursorMapper nextEpisodeMapper = new VideoCursorMapper();
+                                nextEpisodeMapper.bindColumns(cursor);
+                                mNextEpisodeResult = (Episode) nextEpisodeMapper.bind(cursor);
                             }
                             cursor.close();
                         }
@@ -2158,7 +2152,9 @@ public class VideoInfoActivityFragment extends Fragment implements LoaderManager
                         if (finalTags instanceof EpisodeTags) {
                             mIsVideoMovie = false;
                             mTVDBIcon.setVisibility(View.GONE);
-                            DateFormat df = DateFormat.getDateInstance(DateFormat.LONG);
+                            // page 3 shows only the year of a TV show episode, the other pages the full date
+                            DateFormat df = mPage3 ? new java.text.SimpleDateFormat("yyyy", java.util.Locale.getDefault())
+                                    : DateFormat.getDateInstance(DateFormat.LONG);
                             if (((EpisodeTags) finalTags).getAired() != null && ((EpisodeTags) finalTags).getAired().getTime() > 0) {
                                 // Display the aired date of the current episode
                                 date = df.format(((EpisodeTags) finalTags).getAired());
@@ -2377,10 +2373,11 @@ public class VideoInfoActivityFragment extends Fragment implements LoaderManager
     private Video findPlayedVideoInCursor(Cursor cursor, long playerVideoId, Uri playerVideoUri) {
         if (cursor == null || !cursor.moveToFirst())
             return null;
-        CompatibleCursorMapperConverter mapper = new CompatibleCursorMapperConverter(new VideoCursorMapper());
+        VideoCursorMapper mapper = new VideoCursorMapper();
+        mapper.bindColumns(cursor);
         Video fallback = null;
         do {
-            Video video = (Video) mapper.convert(cursor);
+            Video video = (Video) mapper.bind(cursor);
             if (fallback == null)
                 fallback = video;
             if (isPlayedVideo(video, playerVideoId, playerVideoUri))

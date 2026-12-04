@@ -21,4 +21,16 @@
   layout, preferences and dimensions.
 - Resume launcher/media-key actions and playback history remain.
 
+## Leanback / Android TV UI (6.6.5)
+- Removed the whole Leanback interface: com.archos.mediacenter.video.leanback, androidx.leanback
+  overrides, com.archos.customizedleanback, leanback layouts/themes/dimens/drawables and tests.
+- Removed the Android TV launcher entry, leanback activities, TV search provider, TV banner,
+  TV channel/recommendation services, EPG permissions, leanback uses-feature and the
+  leanback, leanback-preference and tvprovider dependencies.
+- Removed UiChoiceDialog, the TV/tablet UI mode preferences, the Leanback preference category
+  and the "TV layout" movie details style. The app always runs the phone/tablet UI.
+- NetworkServerCredentialsDialog moved to browser.filebrowsing.network (used by the phone UI).
+- Kept: the player's TVMenu/TVUtils widgets and D-pad handling (shared with the phone player),
+  FEATURE_LEANBACK hardware checks, and string names containing "leanback" still used by phone screens.
+
 Only project files were changed. No Gradle build, compilation or packaging was run.

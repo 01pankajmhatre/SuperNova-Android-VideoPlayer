@@ -14,7 +14,6 @@ Bester Player:
 - Unterstützte Untertitel-Dateitypen: SRT, SUB, ASS, SMI etc.
 
 TV freundlich:
-- Dedizierte "Leanback"-Benutzeroberfläche für Android TV
 - AC3 / DTS-Passthrough (HDMI oder S / PDIF) auf unterstützter Hardware: Nexus Player, NVidia SHIELD TV, Rockchip und AmLogic-basierte TV-Boxen
 - 3D-Unterstützung mit Side-by-Side- und Top-Bottom-Format-Wiedergabe für 3D-TVs
 - Audio-Boost-Modus zur Erhöhung der Lautstärke
@@ -29,7 +28,6 @@ Browsen Sie, wie Sie möchten:
 Und noch mehr: 
 - Wiederaufnahme von Netzwerk-Video mit mehreren Geräten
 - NFO-Metadatenverarbeitung für Beschreibungen und Poster
-- Geplanter Rescan Ihres Netzwerkinhalts (nur Leanback-UI)
 - Privater Modus: Temporäre Deaktivierung der Aufzeichnung der Wiedergabehistorie
 - Manuelles Anpassen der Untertitelsynchronisation
 - Manuelles Anpassen der Audio-/Videosynchronisation

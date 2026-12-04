@@ -43,15 +43,12 @@
     <!--The fast scroll thumb will show one character from this string depending on the position in the list -->
     <string name="fast_scroll_alphabet">\u0020ABCÇDEÊFGHIÎJKLMNOPQRSŞTUÛVWXYZ</string>
     <!-- The string used in file/folder infos dialog. -->
-    <string name="video_sources">Çavkaniyên</string>
     <!-- Infos dialog tabs -->
-    <string name="info_tab_file">Agahdariya pelê</string>
     <string name="info_menu_backdrop_select">Erd</string>
     <string name="info_menu_series_backdrop_select">Serpêhatiya Paşve</string>
     <string name="info_menu_poster_select">Posterekî din hilbijêre</string>
     <string name="info_menu_series_poster_select">Posterekî din hilbijêre</string>
     <!-- COVER ROLL -->
-    <string name="watching_up_next">Temaşekirin/A pêş</string>
     <string name="recently_added">Vê dawiyê lê zêde kir</string>
     <string name="recently_added_videos">Vê dawiyê lê zêde kir</string>
     <string name="recently_played">Di van demên dawî de lîstin</string>
@@ -59,8 +56,6 @@
     <string name="video_lists">Lîsteya lêdanan</string>
     <!-- The string used in main storage list -->
     <string name="external_storage" tools:ignore="UnusedResources">Derveyî</string>
-    <string name="internal_storage">Hundirî</string>
-    <string name="network_storage">Tor</string>
     <string name="sd_card_storage">Karta SD</string>
     <string name="usb_host_storage">Ajokera derve</string>
     <string name="other_storage">Ajokar</string>
@@ -72,45 +67,15 @@
     <string name="network_cling">UPNP (Ezmûnî)</string>
     <string name="root_storage">Depoya hundirî</string>
     <!-- VIDEO -->
-    <string name="videos">Vîdyoyên</string>
     <string name="all_videos">Hemû vîdyo</string>
     <string name="not_played_yet_videos">Hîn nehatiye lîstin</string>
     <string name="video_folder">Peldankan</string>
     <string name="movies">Fîlman</string>
-    <string name="animes">Anîmasyonan</string>
     <string name="all_movies">Hemû fîlm</string>
-    <string name="all_movies_format">Hemû fîlm - %d</string>
-    <string name="all_animes_format">Fîlmên anîmasyonê - %d</string>
     <string name="all_collections" tools:ignore="UnusedResources">Hemû berhevok</string>
-    <string name="all_collections_format">Hemû berhevokan - %d</string>
-    <string name="not_watched_movies_format">Nehatiye temaşekirin - %d</string>
-    <string name="not_watched_animes_format">Nehatiye temaşekirin - %d</string>
-    <string name="movies_by_alpha">Fîlimên alfabetî</string>
     <string name="movies_by_genre">Fîlimên li gorî celebê</string>
-    <string name="movies_by_rating">Fîlimên bi nirxandinê</string>
-    <string name="movie_collections">Berhevkirin</string>
     <string name="movies_by_year">Fîlimên bi salê</string>
     <string name="all_tv_shows">Pêşandanên TVyê</string>
-    <string name="all_tvshows">Hemî pêşandanên TVyê</string>
-    <string name="all_animes">Hemî fîlimên anîmasyonê</string>
-    <string name="all_animes_row">Hemî anîmasyon</string>
-    <string name="all_animeshows">Hemû pêşandanên TVyên anîmasyon</string>
-    <string name="animes_by_alpha">Fîlimên anîmasyonê bi alfabetî</string>
-    <string name="animes_by_genre">Fîlimên anîmasyonê li gorî celebê</string>
-    <string name="animes_by_rating">Fîlimên anîmasyonê bi rêjeyê</string>
-    <string name="animes_by_year">Fîlimên anîmasyonê bi salê</string>
-    <string name="all_tvshows_format">Hemî pêşandanên TV  -  %d</string>
-    <string name="not_watched_tvshows_format">Nehatiye temaşekirin  -  %d</string>
-    <string name="all_animeshows_format">Pêşandanên TV-yên anîmasyon  -  %d</string>
-    <string name="not_watched_animeshows_format">Nehatiye temaşekirin  -  %d</string>
-    <string name="all_seasons">Hemû demsal</string>
-    <string name="tvshows_by_alpha">TV bi alfabetî nîşan dide</string>
-    <string name="tvshows_by_genre">Televizyonan li gorî celebê nîşan dide</string>
-    <string name="tvshows_by_rating">TV bi rêjeyê pêşan dide</string>
-    <string name="episodes_by_date">Serpêhatî li gorî tarîxê</string>
-    <string name="date_view_week">Hefte</string>
-    <string name="date_view_month">Meh</string>
-    <string name="date_view_year">Sal</string>
     <string name="all_movies_and_tv_shows">Fîlim û pêşandanên TVyê</string>
     <string name="non_scraped_videos">Vîdyoyên nevekirî</string>
     <string name="cannot_open_video">Nikare vê vîdyoyê veke</string>
@@ -121,7 +86,6 @@
     <string name="remote_resume">Ji nû ve destpêkirin</string>
     <string name="bookmark">Bijmer</string>
     <string name="delete">Jêbirin</string>
-    <string name="confirm_delete_short">Jêbirinê piştrast bike</string>
     <string name="delete_resume">Ji nû ve jê birin</string>
     <string name="mark_as_watched">Lê temaşe kirin</string>
     <string name="mark_as_not_watched">Nişankirî nehatiye temaşekirin</string>
@@ -129,13 +93,7 @@
     <string name="scrap_remove">Agahdariyê hilînin</string>
     <string name="scrap_remove_short">Rakirin</string>
     <!-- for small screens -->
-    <string name="scrap_change">Agahdariya hemî beşan biguherînin</string>
     <string name="scrap_series_change">Agahdariya rêzeyan biguherîne</string>
-    <string name="scrap_change_confirmation">Hemû xelekan biguherîne ji\n\t\"%1$s\"\nto\n\t\"%2$s\"?</string>
-    <string name="scrap_change_title">Hemû xelekan diguhezin</string>
-    <string name="scrap_change_initializing">Dest pê dike…</string>
-    <string name="scrap_change_finalizing">Diqede…</string>
-    <string name="scrap_get_title">Agahî tê wergirtin</string>
     <!-- Generic strings for Movies or TV shows -->
     <string name="scrap_director">Derhêner</string>
     <string name="scrap_director_format">Derhêner: %s</string>
@@ -144,12 +102,9 @@
     <string name="scrap_year">Sal</string>
     <string name="scrap_year_format">Sal: %d</string>
     <string name="scrap_studio">Stûdyo</string>
-    <string name="scrap_plot">Komplo</string>
-    <string name="scrap_trailer">Rakêşekan</string>
     <string name="scrap_cast">Kast</string>
     <string name="scrap_cast_format">Kast: %s</string>
     <string name="scrap_genre">Cure</string>
-    <string name="scrap_genre_title">Cureyên</string>
     <string name="scrap_aired">Weşandin</string>
     <string name="scrap_aired_format">Hat weşandin: %s</string>
     <!-- Specific strings for TV shows -->
@@ -167,10 +122,7 @@
     <string name="you_have_no_video">Vîdyoyên tune</string>
     <string name="you_have_no_video_yet">Li vîdyoyan digerin&#8230;</string>
     <string name="you_have_no_movies">Fîlim tune</string>
-    <string name="you_have_no_animes">Fîlimên anîmasyonê tune</string>
-    <string name="you_have_no_movie_collections">Bê berhevkirin</string>
     <string name="you_have_no_tv_shows">Nîşan dide TVyê</string>
-    <string name="you_have_no_anime_shows">Tu pêşandanên televîzyonê yên anîmasyonê tune</string>
     <string name="you_have_no_non_scraped_videos">Vîdyoyên nexandî tune</string>
     <plurals name="Nmovies">
         <item quantity="one">1 fîlim</item>
@@ -189,8 +141,6 @@
     <!-- Media Center -->
     <string name="mediacenterlabel">Navenda Ragihandinê</string>
     <string name="view_mode">Modeya nîşandanê</string>
-    <string name="switch_to_list">Rêzok</string>
-    <string name="switch_to_grid">Qefes</string>
     <!-- VideoPlayer -->
     <string name="player_loading_video">Vîdeo tê barkirin\u2026</string>
     <string name="player_audio_track_toast">Strana Deng:</string>

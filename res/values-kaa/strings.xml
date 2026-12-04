@@ -39,29 +39,16 @@
     <!-- Dialog box button -->
     <!--The fast scroll thumb will show one character from this string depending on the position in the list -->
     <!-- The string used in file/folder infos dialog. -->
-    <string name="video_sources">Derekler</string>
     <!-- Infos dialog tabs -->
-    <string name="info_tab_file">Fayl haqqında maǵlıwmat</string>
     <!-- COVER ROLL -->
     <!-- The string used in main storage list -->
-    <string name="network_storage">Tarmaq</string>
     <!-- VIDEO -->
-    <string name="videos">Videolar</string>
     <string name="all_videos">Barlıq videolar</string>
     <string name="video_folder">Papkalar</string>
     <string name="all_collections" tools:ignore="UnusedResources">Barlıq toplamlar</string>
-    <string name="all_collections_format">Barlıq toplamlar - %d</string>
-    <string name="not_watched_movies_format">Kórilmedi - %d</string>
-    <string name="not_watched_animes_format">Kórilmedi - %d</string>
-    <string name="movie_collections">Toplamlar</string>
-    <string name="not_watched_tvshows_format">Kórilmedi - %d</string>
-    <string name="date_view_week">Hápte</string>
-    <string name="date_view_month">Ay</string>
-    <string name="date_view_year">Jıl</string>
     <string name="resume">Dawam etiw</string>
     <string name="bookmark">Saylandı</string>
     <string name="delete">Óshiriw</string>
-    <string name="confirm_delete_short">Óshiriw tastıyıqlaw</string>
     <string name="delete_resume">Óshiriw biykarlaw</string>
     <string name="scrap_remove">Maǵlıwmattı óshiriw</string>
     <string name="scrap_remove_short">Óshiriw</string>
@@ -83,7 +70,6 @@
     <!-- VIDEO COVER ROLL -->
     <string name="you_have_no_video">Videolar joq</string>
     <!-- Media Center -->
-    <string name="switch_to_list">Dizim</string>
     <!-- VideoPlayer -->
     <string name="floating_player_play" tools:ignore="UnusedResources">Qoyıw</string>
     <string name="floating_player_pause" tools:ignore="UnusedResources">Pauza</string>
@@ -96,7 +82,6 @@
     <!-- Skip prompt button labels, shown over the video; keep them short. -->
     <string name="pref_audio_parameters_title">Dawıs</string>
     <string name="pref_audio_filt_night_mode">Túngi rejim</string>
-    <string name="ui_mode_tv">TV</string>
     <string name="pref_s3d_mode_title">3D rejim</string>
     <string name="menu_info">Maǵlıwmat</string>
     <string name="menu_player_settings">Sazlawlar</string>
@@ -125,7 +110,6 @@
     <string name="add_to_library">Kitapxanaǵa qosıw</string>
     <string name="remove_from_indexed_folders">Kitapxanadan alıp taslaw</string>
     <string name="open_indexed_folder">"Ashıw"</string>
-    <string name="last_rescan_never">Heshqashan</string>
     <string name="ssh_password">Parol</string>
     <string name="ssh_username">Paydalanıwshı atı</string>
     <!-- Preferences -->
@@ -160,10 +144,7 @@
     
     
     <!-- Combined sign-in summary: "Signed in · <sync status>" -->
-    <string name="leanback_weblinks_header">Siltemeler</string>
-    <string name="leanback_action_more_details">Kóbirek maǵlıwmat</string>
     <string name="leanback_scrap">Maǵlıwmattı alıw</string>
-    <string name="leanback_scrap_choose_the_description">Maǵlıwmattı tańlaw</string>
     <string name="view_more">Kóbirek kóriw</string>
     <string name="rate_us_title">☆ Bizdi qollap-quwatlań</string>
     <string name="create_new_list">Jańa dizim jaratıw</string>

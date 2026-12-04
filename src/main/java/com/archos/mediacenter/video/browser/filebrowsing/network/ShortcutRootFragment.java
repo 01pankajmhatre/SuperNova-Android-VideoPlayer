@@ -36,7 +36,6 @@ import com.archos.mediacenter.video.browser.filebrowsing.network.FtpBrowser.Brow
 import com.archos.mediacenter.video.browser.ShortcutDb;
 import com.archos.mediacenter.video.browser.filebrowsing.network.SmbBrowser.BrowserBySmb;
 import com.archos.mediacenter.video.browser.filebrowsing.network.UpnpBrowser.BrowserByUpnp;
-import com.archos.mediacenter.video.leanback.network.NetworkServerCredentialsDialog;
 import com.archos.mediaprovider.NetworkScanner;
 
 import org.slf4j.Logger;

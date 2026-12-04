@@ -21,7 +21,6 @@ import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.archos.mediacenter.video.browser.MainActivity;
-import com.archos.mediacenter.video.leanback.MainActivityLeanback;
 import com.archos.mediacenter.video.utils.ThemeManager;
 import com.archos.mediacenter.video.utils.VideoPreferencesCommon;
 
@@ -29,8 +28,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Hub activity to launch either the leanback activity or the regular tablet/phone activity
- * depending on the user preferences
+ * Hub activity that launches the phone/tablet main activity
  * Created by vapillon on 08/06/15.
  */
 public class EntryActivity extends AppCompatActivity {
@@ -43,7 +41,7 @@ public class EntryActivity extends AppCompatActivity {
         // Apply theme before super.onCreate() to avoid visual flash
         ThemeManager themeManager = ThemeManager.getInstance(this);
         // EntryActivity uses launcher theme which is already neutral black
-        // The actual theme will be set in the launched activity (MainActivity or MainActivityLeanback)
+        // The actual theme will be set in the launched activity (MainActivity)
         ((CustomApplication) getApplication()).loadLocale();
         super.onCreate(savedInstanceState);
         
@@ -52,12 +50,7 @@ public class EntryActivity extends AppCompatActivity {
 
         if (log.isDebugEnabled()) log.debug("onCreate");
 
-        Class activityToLaunch = null;
-        if (UiChoiceDialog.applicationIsInLeanbackMode(this)) {
-            activityToLaunch = MainActivityLeanback.class;
-        } else {
-            activityToLaunch = MainActivity.class;
-        }
+        Class activityToLaunch = MainActivity.class;
 
         final Intent originIntent = getIntent();
         // Launcher icon tapped while a video is playing in the background: just return to the player

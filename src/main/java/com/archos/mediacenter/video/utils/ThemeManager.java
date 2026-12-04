@@ -28,7 +28,6 @@ import androidx.core.content.ContextCompat;
 import androidx.preference.PreferenceManager;
 
 import com.archos.mediacenter.video.R;
-import com.archos.mediacenter.video.UiChoiceDialog;
 
 /**
  * ThemeManager handles programmatic theme switching between Blue and Black themes.
@@ -47,9 +46,7 @@ public class ThemeManager {
     
     // Theme color resource IDs - resolved at runtime via getThemeColor()
     private static final int[] GRID_ITEM_BACKGROUND = {R.color.theme_grid_item_blue, R.color.theme_grid_item_black};
-    private static final int[] LEANBACK_BACKGROUND = {R.color.theme_background_blue, R.color.theme_background_black};
-    private static final int[] LEANBACK_TRANSPARENT = {R.color.leanback_background_transparent, R.color.leanback_background_transparent};
-    private static final int[] LEANBACK_HEADER = {R.color.theme_header_blue, R.color.theme_header_black};
+    private static final int[] BACKGROUND = {R.color.theme_background_blue, R.color.theme_background_black};
     private static final int[] TOOLBAR_BACKGROUND = {R.color.theme_toolbar_blue, R.color.theme_toolbar_black};
     private static final int[] DETAILS_PRIMARY = {R.color.theme_details_primary_blue, R.color.theme_details_primary_black};
     private static final int[] DETAILS_SECONDARY = {R.color.theme_details_secondary_blue, R.color.theme_details_secondary_black};
@@ -102,24 +99,10 @@ public class ThemeManager {
     }
 
     /**
-     * Get color for leanback background (main content area)
+     * Get color for the main content area background
      */
-    public int getLeanbackBackgroundColor() {
-        return getThemeColor(LEANBACK_BACKGROUND);
-    }
-
-    /**
-     * Get color for leanback headers (left sidebar)
-     */
-    public int getLeanbackHeaderColor() {
-        return getThemeColor(LEANBACK_HEADER);
-    }
-
-    /**
-     * Get color for leanback transparent background
-     */
-    public int getLeanbackTransparentColor() {
-        return getThemeColor(LEANBACK_TRANSPARENT);
+    public int getBackgroundColor() {
+        return getThemeColor(BACKGROUND);
     }
 
     /**
@@ -200,19 +183,10 @@ public class ThemeManager {
     }
 
     /**
-     * Get private mode background color
-     * Blue theme: dark navy blue
-     * Black theme: dark charcoal grey
-     */
-    public int getPrivateModeColor() {
-        return ContextCompat.getColor(mContext, isBlackTheme() ? R.color.theme_private_mode_black : R.color.theme_private_mode_blue);
-    }
-
-    /**
-     * Check if running in phone/tablet mode (not leanback/TV)
+     * The application always runs the phone/tablet interface (the TV interface has been removed)
      */
     public boolean isPhoneMode(Context context) {
-        return !UiChoiceDialog.applicationIsInLeanbackMode(context);
+        return true;
     }
 
     /**
@@ -314,24 +288,6 @@ public class ThemeManager {
     }
     
     /**
-     * Apply theme to leanback details row presenter
-     */
-    public void applyDetailsRowTheme(Object detailsRowPresenter, Context context) {
-        // This is used in NetworkShortcutDetailsFragment and similar
-        // Reflection or interface needed for leanback components
-        try {
-            Class<?> clazz = detailsRowPresenter.getClass();
-            java.lang.reflect.Method setBg = clazz.getMethod("setBackgroundColor", int.class);
-            java.lang.reflect.Method setActionsBg = clazz.getMethod("setActionsBackgroundColor", int.class);
-            
-            setBg.invoke(detailsRowPresenter, getDetailsPrimaryColor());
-            setActionsBg.invoke(detailsRowPresenter, getDarkerColor(getDetailsPrimaryColor()));
-        } catch (Exception e) {
-            // Fallback - ignore if methods don't exist
-        }
-    }
-    
-    /**
      * Apply theme to window status/navigation bars and background
      */
     @SuppressWarnings("deprecation")
@@ -341,21 +297,16 @@ public class ThemeManager {
         Window window = activity.getWindow();
         if (window == null) return;
 
-        // Check if this is a leanback activity (TV mode)
-        boolean isLeanback = UiChoiceDialog.applicationIsInLeanbackMode(activity);
-        
-        if (!isLeanback) {
-            // Phone mode: Set window background gradient
-            android.graphics.drawable.GradientDrawable gradient = new android.graphics.drawable.GradientDrawable(
-                android.graphics.drawable.GradientDrawable.Orientation.BOTTOM_TOP,
-                new int[] { getGradientStartColor(), getGradientEndColor() }
-            );
-            window.setBackgroundDrawable(gradient);
+        // Set window background gradient
+        android.graphics.drawable.GradientDrawable gradient = new android.graphics.drawable.GradientDrawable(
+            android.graphics.drawable.GradientDrawable.Orientation.BOTTOM_TOP,
+            new int[] { getGradientStartColor(), getGradientEndColor() }
+        );
+        window.setBackgroundDrawable(gradient);
 
-            // Also apply to decor view to ensure cutout area is covered
-            if (activity.getWindow().getDecorView() != null) {
-                activity.getWindow().getDecorView().setBackground(gradient);
-            }
+        // Also apply to decor view to ensure cutout area is covered
+        if (activity.getWindow().getDecorView() != null) {
+            activity.getWindow().getDecorView().setBackground(gradient);
         }
 
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
@@ -365,15 +316,15 @@ public class ThemeManager {
         // decor view background set above (phone mode) or the theme background (TV) already
         // shows through in that case.
         if (Build.VERSION.SDK_INT < 35) {
-            // Check if phone mode with black theme for special status bar handling
+            // Check if black theme for special status bar handling
             if (isBlackTheme() && isPhoneMode(activity)) {
                 // Phone + Black theme: status bar = black (gradient start), nav bar = grey (gradient end)
                 window.setStatusBarColor(getGradientStartColor());
                 window.setNavigationBarColor(getGradientEndColor());
             } else {
                 // TV or Blue theme: use standard theme colors
-                window.setStatusBarColor(getLeanbackBackgroundColor());
-                window.setNavigationBarColor(getLeanbackBackgroundColor());
+                window.setStatusBarColor(getBackgroundColor());
+                window.setNavigationBarColor(getBackgroundColor());
             }
         }
 
@@ -390,7 +341,7 @@ public class ThemeManager {
      */
     public void applyViewBackground(View view) {
         if (view != null) {
-            view.setBackgroundColor(getLeanbackBackgroundColor());
+            view.setBackgroundColor(getBackgroundColor());
         }
     }
     

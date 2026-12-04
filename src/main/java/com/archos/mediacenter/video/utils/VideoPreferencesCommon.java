@@ -60,20 +60,6 @@ import com.archos.filecorelibrary.samba.SambaDiscovery;
 import com.archos.mediacenter.video.BuildConfig;
 import com.archos.mediacenter.video.CustomApplication;
 import com.archos.mediacenter.video.R;
-import com.archos.mediacenter.video.UiChoiceDialog;
-import com.archos.mediacenter.video.browser.loader.MoviesLoader;
-import com.archos.mediacenter.video.leanback.LeanbackActivity;
-import com.archos.mediacenter.video.leanback.MainFragment;
-import com.archos.mediacenter.video.leanback.animes.AllAnimesGridFragment;
-import com.archos.mediacenter.video.leanback.animes.AnimesSortOrderEntry;
-import com.archos.mediacenter.video.leanback.movies.AllMoviesGridFragment;
-import com.archos.mediacenter.video.leanback.movies.MoviesSortOrderEntry;
-import com.archos.mediacenter.video.leanback.settings.VideoSettingsLicencesActivity;
-import com.archos.mediacenter.video.leanback.settings.VideoSettingsMoreLeanbackActivity;
-import com.archos.mediacenter.video.leanback.tvshow.AllTvshowsGridFragment;
-import com.archos.mediacenter.video.leanback.tvshow.TvshowsSortOrderEntry;
-import com.archos.mediacenter.video.tvshow.AnimeShowSortOrderEntries;
-import com.archos.mediacenter.video.tvshow.TvshowSortOrderEntries;
 import com.archos.mediacenter.video.utils.credentialsmanager.CredentialsManagerPreferenceActivity;
 import com.archos.medialib.MediaFactory;
 import com.archos.mediaprovider.video.VideoProvider;
@@ -242,8 +228,6 @@ public class VideoPreferencesCommon implements OnSharedPreferenceChangeListener 
     private long mAdvancedPrefsClickLastTime = 0;
     private int mEmailMediaDBPrefsClickCount = 0;
     private long mEmailMediaDBPrefsClickLastTime = 0;
-    private int mMoreLeanbackPrefsClickCount = 0;
-    private long mMoreLeanbackPrefsClickLastTime = 0;
     private ListPreference mDecChoicePreferences = null;
     private ListPreference mParserSyncMode = null;
     private ListPreference mAudioInterfaceChoicePreferences = null;
@@ -268,7 +252,6 @@ public class VideoPreferencesCommon implements OnSharedPreferenceChangeListener 
     private ListPreference mTMDbScraperLanguagePreferences = null;
     private ListPreference mAudioTrackFavoriteLanguage = null;
     private CheckBoxPreference mEnableSponsor = null;
-    private CheckBoxPreference mWatchingUpNext = null;
     private PreferenceCategory mAboutPreferences = null;
     private Preference mVersionPreference = null;
     private CheckBoxPreference mAdultScrape = null;
@@ -280,9 +263,6 @@ public class VideoPreferencesCommon implements OnSharedPreferenceChangeListener 
     private SharedPreferences mOsPreferences = null;
     private SharedPreferences.OnSharedPreferenceChangeListener mOsPrefsListener = null;
 
-    private CheckBoxPreference mSeparateAnimeMoviePreference = null;
-    private CheckBoxPreference mShowAllAnimesRowPreference = null;
-    private ListPreference mAnimesSortOrderPreference = null;
     private ListPreference mDefaultVideoSortOrderPreference = null;
 
     private Handler mHanlder = null;
@@ -671,7 +651,7 @@ public class VideoPreferencesCommon implements OnSharedPreferenceChangeListener 
      * Mirrors PlayerActivity.isSpatializationToggleAvailable(): the toggle is only
      * meaningful when the platform supports it and audio passthrough is not forced.
      * Selectable is kept in sync with enabled so the preference is skipped by dpad
-     * navigation (leanback) when greyed out.
+     * navigation when greyed out.
      *
      * @param platformSupported true if the device/platform supports the Spatializer
      * @param passthroughEnabled true if audio passthrough is currently forced
@@ -847,10 +827,7 @@ public class VideoPreferencesCommon implements OnSharedPreferenceChangeListener 
             return false;
         });
         findPreference(KEY_LICENCES).setOnPreferenceClickListener(preference -> {
-            if (!UiChoiceDialog.applicationIsInLeanbackMode(getActivity()))
-                startActivity(new Intent(getActivity(), VideoPreferencesLicencesActivity.class));
-            else
-                startActivity(new Intent(getActivity(), VideoSettingsLicencesActivity.class));
+            startActivity(new Intent(getActivity(), VideoPreferencesLicencesActivity.class));
             return false;
         });
 
@@ -860,7 +837,6 @@ public class VideoPreferencesCommon implements OnSharedPreferenceChangeListener 
         mParserSyncMode = (ListPreference) findPreference(KEY_PARSER_SYNC_MODE);
         mForceSwDecPreferences = (CheckBoxPreference) findPreference(KEY_FORCE_SW);
         mEnableSponsor = (CheckBoxPreference) findPreference(KEY_ENABLE_SPONSOR);
-        mWatchingUpNext = (CheckBoxPreference) findPreference(KEY_SHOW_WATCHING_UP_NEXT_ROW);
         mForceAudioPassthrough = (CheckBoxPreference) findPreference(KEY_FORCE_AUDIO_PASSTHROUGH);
         mAudioSpeedMode = (ListPreference) findPreference(KEY_AUDIO_SPEED_MODE);
         mEnableDynamicAudioDelay = (CheckBoxPreference) findPreference(KEY_ENABLE_DYNAMIC_AUDIO_DELAY);
@@ -972,16 +948,6 @@ public class VideoPreferencesCommon implements OnSharedPreferenceChangeListener 
 
         mAdultScrape = (CheckBoxPreference) findPreference(KEY_ADULT_SCRAPE);
         mAdvancedPreferences = (PreferenceCategory) findPreference(KEY_ADVANCED_VIDEO_CATEGORY);
-        mSeparateAnimeMoviePreference = (CheckBoxPreference) findPreference(KEY_SEPARATE_ANIME_MOVIE_SHOW);
-        mShowAllAnimesRowPreference = (CheckBoxPreference) findPreference(KEY_SHOW_ALL_ANIMES_ROW);
-        mAnimesSortOrderPreference = (ListPreference) findPreference(KEY_ANIMES_SORT_ORDER);
-
-        boolean separateAnime = mSharedPreferences.getBoolean(KEY_SEPARATE_ANIME_MOVIE_SHOW, SEPARATE_ANIME_MOVIE_SHOW_DEFAULT);
-        PreferenceCategory leanbackCategory = (PreferenceCategory) findPreference("category_leanback_user_interface");
-        if (!separateAnime && leanbackCategory != null) {
-            if (mShowAllAnimesRowPreference != null) leanbackCategory.removePreference(mShowAllAnimesRowPreference);
-            if (mAnimesSortOrderPreference != null) leanbackCategory.removePreference(mAnimesSortOrderPreference);
-        }
         mAboutPreferences = (PreferenceCategory) findPreference(KEY_ABOUT_PREFERENCES);
         mVersionPreference = (Preference) findPreference("preferences_version");
         mVersionPreference.setTitle(mSharedPreferences.getString("nova_version", "@string/APP_INFO"));
@@ -1036,6 +1002,7 @@ public class VideoPreferencesCommon implements OnSharedPreferenceChangeListener 
         });
 
         findPreference(getString(R.string.rescrap_all_collections_prefkey)).setOnPreferenceClickListener(preference -> {
+            if (com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(getContext())) return true;   // metadata disabled: nothing is downloaded
             Intent intent = new Intent(AllCollectionScrapeService.INTENT_RESCRAPE_ALL_COLLECTIONS, null, getActivity(), AllCollectionScrapeService.class);
             getContext().startService(intent);
             Toast.makeText(getActivity(), R.string.rescrap_collections_in_progress, Toast.LENGTH_SHORT).show();
@@ -1208,21 +1175,6 @@ public class VideoPreferencesCommon implements OnSharedPreferenceChangeListener 
             return false;
         });
 
-        mSeparateAnimeMoviePreference.setOnPreferenceChangeListener((preference, newValue) -> {
-            boolean separate = (Boolean) newValue;
-            PreferenceCategory prefCategory = (PreferenceCategory) findPreference("category_leanback_user_interface");
-            if (prefCategory != null) {
-                if (separate) {
-                    if (mShowAllAnimesRowPreference != null) prefCategory.addPreference(mShowAllAnimesRowPreference);
-                    if (mAnimesSortOrderPreference != null) prefCategory.addPreference(mAnimesSortOrderPreference);
-                } else {
-                    if (mShowAllAnimesRowPreference != null) prefCategory.removePreference(mShowAllAnimesRowPreference);
-                    if (mAnimesSortOrderPreference != null) prefCategory.removePreference(mAnimesSortOrderPreference);
-                }
-            }
-            return true;
-        });
-
         Preference p = findPreference(KEY_ADVANCED_VIDEO_QUIT);
         p.setOnPreferenceClickListener(preference -> {
             Editor editor = mSharedPreferences.edit();
@@ -1382,188 +1334,16 @@ public class VideoPreferencesCommon implements OnSharedPreferenceChangeListener 
             });
         }
 
-        PreferenceCategory userInterfaceCategory = (PreferenceCategory)findPreference("category_user_interface");
-        if (userInterfaceCategory!=null) {
-            // Leanback device case: keep category but remove phone-specific UI preferences
-            if (getActivity().getPackageManager().hasSystemFeature(PackageManager.FEATURE_LEANBACK)) {
-                // Remove phone-specific preferences on leanback devices
-                Preference uimodePref = findPreference("uimode");
-                if (uimodePref != null) userInterfaceCategory.removePreference(uimodePref);
-
-                // Show uimode_leanback selector ONLY when in Classic mode (so user can switch to TV mode)
-                // Hide it when in Leanback mode (user is already in TV mode)
-                Preference uimodeLeanbackPref = findPreference("uimode_leanback");
-                if (uimodeLeanbackPref != null) {
-                    if (UiChoiceDialog.applicationIsInLeanbackMode(getActivity())) {
-                        // In TV mode: hide the selector, user can use "Always Start in TV Interface" instead
-                        userInterfaceCategory.removePreference(uimodeLeanbackPref);
-                    } else {
-                        // In Classic mode: show selector so user can switch back to TV mode
-                        uimodeLeanbackPref.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener() {
-                            public boolean onPreferenceChange(Preference preference, Object newValue) {
-                                // Sync with always_leanback_on_tv_key and uimode on Android TV devices
-                                String uiMode = (String) newValue;
-                                boolean isLeanbackMode = UiChoiceDialog.UI_CHOICE_LEANBACK_TV_VALUE.equals(uiMode);
-                                String uimodeValue = isLeanbackMode ? "2" : "1";
-                                getPreferenceManager().getSharedPreferences().edit()
-                                    .putBoolean("always_leanback_on_tv_key", isLeanbackMode)
-                                    .putString("uimode", uimodeValue)
-                                    .apply();
-                                getActivity().setResult(ACTIVITY_RESULT_UI_MODE_CHANGED);
-                                getActivity().finish();
-                                return true;
-                            }
-                        });
-                    }
-                }
-
-                Preference uiZoomPref = findPreference("ui_zoom");
-                if (uiZoomPref != null) userInterfaceCategory.removePreference(uiZoomPref);
-                Preference resetBrightnessPref = findPreference(getString(R.string.reset_brightness_on_start_key));
-                if (resetBrightnessPref != null) userInterfaceCategory.removePreference(resetBrightnessPref);
-                // Note: smart_recently_rows is kept visible as it applies to both phone and leanback
-            }
-            // Not a leanback device, but if the APK integrates leanback the user can choose to use it
-            else {
-                Preference uimodePref = findPreference("uimode");
-                if (uimodePref != null) userInterfaceCategory.removePreference(uimodePref); // remove the old uimode settings
-                Preference uimodeLeanbackPref = findPreference("uimode_leanback");
-                if (uimodeLeanbackPref != null) {
-                    uimodeLeanbackPref.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener() {
-                        public boolean onPreferenceChange(Preference preference, Object newValue) {
-                            // Sync with uimode preference (phones/tablets don't use always_leanback_on_tv_key)
-                            String uiMode = (String) newValue;
-                            boolean isLeanbackMode = UiChoiceDialog.UI_CHOICE_LEANBACK_TV_VALUE.equals(uiMode);
-                            String uimodeValue = isLeanbackMode ? "2" : "1";
-                            getPreferenceManager().getSharedPreferences().edit()
-                                .putString("uimode", uimodeValue)
-                                .apply();
-                            getActivity().setResult(ACTIVITY_RESULT_UI_MODE_CHANGED);
-                            getActivity().finish();
-                            return true;
-                        }
-                    });
-                }
-                Preference uiZoomPref = findPreference("ui_zoom");
-                if (uiZoomPref != null) {
-                    uiZoomPref.setOnPreferenceClickListener(preference -> {
-                        getActivity().setResult(ACTIVITY_RESULT_UI_ZOOM_CHANGED); // way to tell the MainActivity that an important preference has been changed
-                        getActivity().finish(); // close the preference activity right away
-                        return true;
-                    });
-                    // Do not show the zoom preference if user is not in TV more UI
-                    String currentUiMode = getPreferenceManager().getSharedPreferences().getString(UiChoiceDialog.UI_CHOICE_LEANBACK_KEY, "-");
-                    if (!currentUiMode.equals(UiChoiceDialog.UI_CHOICE_LEANBACK_TV_VALUE)) {
-                        userInterfaceCategory.removePreference(uiZoomPref);
-                    }
-                }
-
-                 //Last Played Section on Phone UI
-                Preference resetLastPlayedPref = findPreference("reset_last_played_section");
-                if (resetLastPlayedPref != null) {
-                    resetLastPlayedPref.setOnPreferenceClickListener(preference -> {
-                        //Show the toast BEFORE starting the actions!
-                        Toast.makeText(getActivity(), R.string.reset_last_played_row_in_progress, Toast.LENGTH_SHORT).show();
-                        DbUtils.markAsNotRead(getActivity());
-                        return true;
-                    });
-                }
-            }
+        // Last Played section on the phone UI
+        Preference resetLastPlayedPref = findPreference("reset_last_played_section");
+        if (resetLastPlayedPref != null) {
+            resetLastPlayedPref.setOnPreferenceClickListener(preference -> {
+                //Show the toast BEFORE starting the actions!
+                Toast.makeText(getActivity(), R.string.reset_last_played_row_in_progress, Toast.LENGTH_SHORT).show();
+                DbUtils.markAsNotRead(getActivity());
+                return true;
+            });
         }
-        
-        PreferenceCategory leanbackUserInterfaceCategory = (PreferenceCategory)findPreference("category_leanback_user_interface");
-
-        if (leanbackUserInterfaceCategory != null) {
-            if (!UiChoiceDialog.applicationIsInLeanbackMode(getActivity())) {
-                getPreferenceScreen().removePreference(leanbackUserInterfaceCategory);
-            }
-            else {
-                // Hide "Always Start in TV Interface" on non-TV devices (it's only relevant on Android TV)
-                if (!getActivity().getPackageManager().hasSystemFeature(PackageManager.FEATURE_LEANBACK)) {
-                    Preference alwaysLeanbackPref = findPreference("always_leanback_on_tv_key");
-                    if (alwaysLeanbackPref != null) leanbackUserInterfaceCategory.removePreference(alwaysLeanbackPref);
-                } else {
-                    // On Android TV: sync "Always Start in TV Interface" with uimode/uimode_leanback
-                    Preference alwaysLeanbackPref = findPreference("always_leanback_on_tv_key");
-                    if (alwaysLeanbackPref != null) {
-                        alwaysLeanbackPref.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener() {
-                            public boolean onPreferenceChange(Preference preference, Object newValue) {
-                                boolean enabled = (Boolean) newValue;
-                                // Sync with uimode_leanback and uimode preferences
-                                String modeValue = enabled ? UiChoiceDialog.UI_CHOICE_LEANBACK_TV_VALUE : UiChoiceDialog.UI_CHOICE_LEANBACK_TABLET_VALUE;
-                                String uimodeValue = enabled ? "2" : "1";
-                                getPreferenceManager().getSharedPreferences().edit()
-                                    .putString(UiChoiceDialog.UI_CHOICE_LEANBACK_KEY, modeValue)
-                                    .putString("uimode", uimodeValue)
-                                    .apply();
-                                // Don't restart - let change take effect on next app launch
-                                return true;
-                            }
-                        });
-                    }
-                }
-
-                //Last Played section on Leanback.
-                findPreference("reset_last_played_row").setOnPreferenceClickListener(preference -> {
-                    //Show the toast BEFORE starting the actions!
-                    Toast.makeText(getActivity(), R.string.reset_last_played_row_in_progress, Toast.LENGTH_SHORT).show();
-                    DbUtils.markAsNotRead(getActivity());
-                    return true;
-                });
-
-                // FIXME: for now feature watch up next is disabled because makes the interface crash
-                if (! MainFragment.FEATURE_WATCH_UP_NEXT)
-                    leanbackUserInterfaceCategory.removePreference(mWatchingUpNext);
-
-                ListPreference movieSortOrderPref = (ListPreference)findPreference(KEY_MOVIE_SORT_ORDER);
-                
-                movieSortOrderPref.setEntries(MoviesSortOrderEntry.getSortOrderEntries(getActivity(), AllMoviesGridFragment.sortOrderIndexer));
-                movieSortOrderPref.setEntryValues(MoviesSortOrderEntry.getSortOrderEntryValues(getActivity(), AllMoviesGridFragment.sortOrderIndexer));
-                
-                if (movieSortOrderPref.getValue() == null)
-                    movieSortOrderPref.setValue(MoviesLoader.DEFAULT_SORT);
-
-                ListPreference tvshowSortOrderPref = (ListPreference)findPreference(KEY_TV_SHOW_SORT_ORDER);
-
-                tvshowSortOrderPref.setEntries(TvshowsSortOrderEntry.getSortOrderEntries(getActivity(), AllTvshowsGridFragment.sortOrderIndexer));
-                tvshowSortOrderPref.setEntryValues(TvshowsSortOrderEntry.getSortOrderEntryValues(getActivity(), AllTvshowsGridFragment.sortOrderIndexer));
-                
-                if (tvshowSortOrderPref.getValue() == null)
-                    tvshowSortOrderPref.setValue(TvshowSortOrderEntries.DEFAULT_SORT);
-
-                ListPreference animesSortOrderPref = (ListPreference)findPreference(KEY_ANIMES_SORT_ORDER);
-
-                // animesSortOrderPref can be null when "separate anime/movie/show" is disabled
-                // since it gets removed from the leanback category earlier
-                if (animesSortOrderPref != null) {
-                    animesSortOrderPref.setEntries(AnimesSortOrderEntry.getSortOrderEntries(getActivity(), AllAnimesGridFragment.sortOrderIndexer));
-                    animesSortOrderPref.setEntryValues(AnimesSortOrderEntry.getSortOrderEntryValues(getActivity(), AllAnimesGridFragment.sortOrderIndexer));
-
-                    if (animesSortOrderPref.getValue() == null)
-                        animesSortOrderPref.setValue(AnimeShowSortOrderEntries.DEFAULT_SORT);
-                }
-
-                findPreference(KEY_SHOW_ALL_TV_SHOWS_ROW).setOnPreferenceClickListener(preference -> {
-                    // Check click speed
-                    long currentTime = System.currentTimeMillis();
-                    if (currentTime - mMoreLeanbackPrefsClickLastTime < 1000) {
-                        mMoreLeanbackPrefsClickCount++;
-                    } else {
-                        mMoreLeanbackPrefsClickCount = 0;
-                    }
-                    mMoreLeanbackPrefsClickLastTime = currentTime;
-
-                    if (mMoreLeanbackPrefsClickCount > 4) {
-                        if (UiChoiceDialog.applicationIsInLeanbackMode(getActivity()))
-                            startActivity(new Intent(getActivity(), VideoSettingsMoreLeanbackActivity.class));
-                        mMoreLeanbackPrefsClickCount = 0; // reset
-                    }
-                    return false;
-                });
-            }
-        }
-
-
     }
 
     @SuppressLint("DiscouragedApi")
@@ -1850,18 +1630,8 @@ public class VideoPreferencesCommon implements OnSharedPreferenceChangeListener 
             if (activity != null) {
                 activity.setResult(ACTIVITY_RESULT_THEME_CHANGED);
 
-                // Check if this is a leanback settings activity
-                boolean isLeanbackSettings = (activity instanceof com.archos.mediacenter.video.leanback.settings.VideoSettingsActivity) ||
-                                              (activity instanceof com.archos.mediacenter.video.leanback.settings.VideoSettingsMoreLeanbackActivity) ||
-                                              (activity instanceof com.archos.mediacenter.video.leanback.settings.VideoSettingsLicencesActivity);
-
-                if (isLeanbackSettings) {
-                    // Recreate settings activity so theme changes immediately
-                    activity.recreate();
-                } else if (!(activity instanceof LeanbackActivity)) {
-                    // Phone mode: recreate to apply theme
-                    activity.recreate();
-                }
+                // recreate to apply theme
+                activity.recreate();
             }
         } else if (key.equals("force_audio_passthrough_multiple") || key.equals(KEY_FORCE_AUDIO_PASSTHROUGH)) {
             boolean passthroughEnabled = !"0".equals(sharedPreferences.getString("force_audio_passthrough_multiple", "0"));

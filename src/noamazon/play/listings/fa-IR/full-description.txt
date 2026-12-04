@@ -14,7 +14,6 @@ Nova is an opeN sOurce Video plAyer designed for tablets, phones and AndroidTV d
 - انواع فایل های زیرنویس پشتیبانی شده: SRT، SUB، ASS، SMI و غیره.
 
 تلویزیون پسند:
-- رابط کاربری اختصاصی "leanback" برای Android TV
 - AC3/DTS passthrough (HDMI or S/PDIF) on supported hardware: Nexus Player, NVidia SHIELD TV, Rockchip and AmLogic based TV-boxes
 - پشتیبانی از سه بعدی با پخش فرمت های کنار هم و از بالا برای تلویزیون های سه بعدی
 - حالت تقویت صدا برای افزایش سطح صدا
@@ -29,7 +28,6 @@ Nova is an opeN sOurce Video plAyer designed for tablets, phones and AndroidTV d
 و حتی بیشتر: 
 - ادامه پخش ویدئو از شبکه
 - پردازش فراداده NFO برای توضیحات و پوسترها
-- اسکن مجدد برنامه ریزی شده محتوای شبکه شما (فقط رابط کاربری Leanback)
 - حالت خصوصی: ضبط سابقه پخش را به طور موقت غیرفعال کنید
 - تنظیم دستی همگام سازی زیرنویس ها
 - تنظیم دستی همگام سازی صوتی/تصویری

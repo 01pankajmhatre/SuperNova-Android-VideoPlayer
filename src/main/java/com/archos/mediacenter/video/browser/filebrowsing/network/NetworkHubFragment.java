@@ -53,6 +53,9 @@ public class NetworkHubFragment extends Fragment {
     private static final int TYPE_HEADER = 1;
     private static final int TYPE_SOURCE = 2;
     private static final int TYPE_NOW = 3;
+    private static final int TYPE_DISCOVER = 4;
+    /** Marker entry: the "Discover network sources" button. */
+    private static final Object DISCOVER = new Object();
 
     /** Entry (fixed cards), a String (section heading), BrowserCategory.ItemData (a discovered source) or a DlnaNowPlaying.Stream. */
     private final List<Object> mEntries = new ArrayList<>();
@@ -73,7 +76,7 @@ public class NetworkHubFragment extends Fragment {
             @Override
             public int getSpanSize(int position) {
                 Object o = mEntries.get(position);
-                return o instanceof String || o instanceof DlnaNowPlaying.Stream ? mSpan : 1;
+                return o instanceof String || o == DISCOVER || o instanceof DlnaNowPlaying.Stream ? mSpan : 1;
             }
         });
         mList.setLayoutManager(layout);
@@ -84,7 +87,7 @@ public class NetworkHubFragment extends Fragment {
             @Override
             public int getItemViewType(int position) {
                 Object o = mEntries.get(position);
-                return o instanceof DlnaNowPlaying.Stream ? TYPE_NOW : o instanceof String ? TYPE_HEADER
+                return o == DISCOVER ? TYPE_DISCOVER : o instanceof DlnaNowPlaying.Stream ? TYPE_NOW : o instanceof String ? TYPE_HEADER
                         : o instanceof BrowserCategory.ItemData ? TYPE_SOURCE : TYPE_CARD;
             }
 
@@ -92,6 +95,7 @@ public class NetworkHubFragment extends Fragment {
             @Override
             public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
                 if (viewType == TYPE_HEADER) return new RecyclerView.ViewHolder(createHeader(parent)) { };
+                if (viewType == TYPE_DISCOVER) return new RecyclerView.ViewHolder(createDiscoverButton(parent)) { };
                 if (viewType == TYPE_NOW) return createNowCard(parent);
                 View card = LayoutInflater.from(parent.getContext()).inflate(R.layout.browser_source_card_phone, parent, false);
                 return new RecyclerView.ViewHolder(card) { };
@@ -101,6 +105,7 @@ public class NetworkHubFragment extends Fragment {
             public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
                 Object entry = mEntries.get(position);
                 View card = holder.itemView;
+                if (entry == DISCOVER) return;   // static button
                 if (entry instanceof DlnaNowPlaying.Stream) {
                     bindNow((NowHolder) holder, (DlnaNowPlaying.Stream) entry);
                     return;
@@ -443,7 +448,24 @@ public class NetworkHubFragment extends Fragment {
                 ? new ArrayList<>() : category.getDiscoveredNetworkSources();
         // divider + the sources found on the network (they used to be cards of the Select Source row)
         mEntries.add(getString(found.isEmpty() ? R.string.home_available_sources_none : R.string.home_available_sources));
+        mEntries.add(DISCOVER);   // manual search, useful when the automatic discovery is disabled in Settings > Backend
         mEntries.addAll(found);
+    }
+
+    private View createDiscoverButton(ViewGroup parent) {
+        float density = parent.getResources().getDisplayMetrics().density;
+        android.widget.Button button = new android.widget.Button(parent.getContext());
+        button.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        button.setText(R.string.network_discover_sources);
+        button.setAllCaps(false);
+        button.setPadding(Math.round(12 * density), 0, Math.round(12 * density), 0);
+        button.setOnClickListener(v -> {
+            BrowserCategory c = category();
+            if (c == null) return;
+            c.discoverNetworkSourcesNow();
+            android.widget.Toast.makeText(v.getContext(), R.string.network_discovering, android.widget.Toast.LENGTH_SHORT).show();
+        });
+        return button;
     }
 
     private View createHeader(ViewGroup parent) {
@@ -567,6 +589,11 @@ public class NetworkHubFragment extends Fragment {
         }
         BrowserCategory category = category();
         if (category != null) category.setNetworkSourcesListener(this::refreshSources);
+        // automatic discovery disabled in Settings > Backend, but wanted while this page is open
+        if (category != null && com.archos.mediacenter.video.utils.BackendSettings.isNetworkDiscoveryDisabled(getContext())
+                && com.archos.mediacenter.video.utils.BackendSettings.discoverOnNetworkPage(getContext())) {
+            category.discoverNetworkSourcesNow();
+        }
         refreshSources();   // also refreshes the DLNA status
     }
 

@@ -59,7 +59,7 @@ public final class PlayerPopup {
     private PlayerPopup() {}
 
     /** Panel that turns the remote's BACK key into the popup's Back action (the previous popup) when it has one. */
-    private static final class BackPanel extends LinearLayout {
+    static final class BackPanel extends LinearLayout {
         Runnable onBack;
 
         BackPanel(Context context) {
@@ -76,12 +76,12 @@ public final class PlayerPopup {
         }
     }
 
-    private static int dp(Context c, int v) {
+    static int dp(Context c, int v) {
         return (int) (v * c.getResources().getDisplayMetrics().density + 0.5f);
     }
 
     /** Row background: nothing normally, light highlight when pressed or focused (D-pad). */
-    private static StateListDrawable rowBackground() {
+    static StateListDrawable rowBackground() {
         StateListDrawable d = new StateListDrawable();
         d.addState(new int[]{android.R.attr.state_pressed}, new ColorDrawable(0x55FFFFFF));
         d.addState(new int[]{android.R.attr.state_focused}, new ColorDrawable(0x55FFFFFF));
@@ -89,7 +89,7 @@ public final class PlayerPopup {
         return d;
     }
 
-    private static class MaxHeightScroll extends ScrollView {
+    static class MaxHeightScroll extends ScrollView {
         private final int mMaxHeight;
         MaxHeightScroll(Context c, int maxHeight) {
             super(c);

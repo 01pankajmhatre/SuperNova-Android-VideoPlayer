@@ -47,6 +47,7 @@ public class BrowserNonScraped extends CursorBrowserByVideo {
             @Override
             public boolean onMenuItemSelected(MenuItem item) {
                 if (item.getItemId() == R.string.rescrap_not_found) {
+ if (com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(getActivity())) { Toast.makeText(getActivity(), R.string.rescan_meta_disabled, Toast.LENGTH_SHORT).show(); return true; }
                     Intent intent = new Intent(getActivity(), AutoScrapeService.class);
                     intent.putExtra(AutoScrapeService.RESCAN_EVERYTHING, true);
                     intent.putExtra(AutoScrapeService.RESCAN_ONLY_DESC_NOT_FOUND, true);

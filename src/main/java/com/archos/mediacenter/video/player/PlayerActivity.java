@@ -114,13 +114,11 @@ import com.archos.mediacenter.utils.videodb.VideoDbInfo;
 import com.archos.mediacenter.video.CustomApplication;
 import com.archos.mediacenter.video.player.SurfaceController.VideoFormat;
 import com.archos.mediacenter.video.R;
-import com.archos.mediacenter.video.UiChoiceDialog;
 import com.archos.mediacenter.video.browser.MainActivity;
 import com.archos.mediacenter.video.browser.PermissionChecker;
 import com.archos.mediacenter.video.info.VideoInfoActivity;
 import com.archos.mediacenter.video.info.VideoInfoCommonClass;
-import com.archos.mediacenter.video.leanback.settings.VideoSettingsActivity;
-import com.archos.mediacenter.video.leanback.wizard.SubtitlesWizardActivity;
+import com.archos.mediacenter.video.utils.SubtitlesWizardActivity;
 import com.archos.mediacenter.video.player.TrackInfoController.TrackInfoListener;
 import com.archos.mediacenter.video.player.tvmenu.AudioDelayTVPicker;
 import com.archos.mediacenter.video.player.tvmenu.AudioSpeedTVPicker;
@@ -967,7 +965,7 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
         mPlayerController.setUIMode(mPlayer.getUIMode());
         if(mSubtitleManager!=null)
             mSubtitleManager.setUIMode(mPlayer.getUIMode());
-        if(type!=VideoEffect.EFFECT_NONE){
+        if(type!=VideoEffect.EFFECT_NONE && type!=VideoEffect.EFFECT_ADJUST){
             if (log.isDebugEnabled()) log.debug("setEffect: setLockRotation true");
             setLockRotation(true);
         }
@@ -2888,7 +2886,7 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
                 public void onClick(View v) {
                     // TODO Auto-generated method stub
                     Intent p = new Intent(Intent.ACTION_MAIN);
-                    p.setComponent(new ComponentName(mActivity, VideoSettingsActivity.class));
+                    p.setComponent(new ComponentName(mActivity, VideoPreferencesActivity.class));
                     startActivity(p.addFlags(Intent.FLAG_ACTIVITY_NO_USER_ACTION));
                 }
             });
@@ -2933,7 +2931,7 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
     }
 
     private void persistVideoInfo() {
-        if (PrivateMode.isHistoryOff()) return;   // videos opened from other apps leave no history
+        if (PlaybackHistory.isHistoryOff()) return;   // videos opened from other apps leave no history
         if (PlayerService.sPlayerService != null) {
             PlayerService.sPlayerService.persistVideoInfoFromFrontend(mVideoInfo);
         } else if (mIndexHelper != null && mVideoInfo != null) {
@@ -2976,7 +2974,7 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
                 if (mBrightnessMenuItem != null) {
                     mBrightnessMenuItem.setIcon(R.drawable.ic_menu_brightness).setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
                 }
-                if (mPlayer!=null&&mPlayer.getEffectType()==VideoEffect.EFFECT_NONE) {
+                if (mPlayer!=null&&(mPlayer.getEffectType()==VideoEffect.EFFECT_NONE||mPlayer.getEffectType()==VideoEffect.EFFECT_ADJUST)) {
                     menuItem = menu.add(MENU_GLOBAL_ACTIONS_GROUP, MENU_LOCK_ROTATION_ID,
                             Menu.NONE,R.string.rotation_unlock);
                     if (menuItem != null) {
@@ -3194,13 +3192,52 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
         final boolean mini = mPlayerController.isMiniUi();
         openMiniVideoPopupState(mini);
         int[] titles = {R.string.phone_video_fit, R.string.phone_video_zoom,
-                R.string.phone_video_aspect_ratio, R.string.decoder_engine};
+                R.string.phone_video_aspect_ratio, R.string.video_adjust, R.string.decoder_engine};
         java.util.ArrayList<PlayerPopup.Entry> entries = new java.util.ArrayList<>();
         for (int title : titles) entries.add(new PlayerPopup.Entry(getText(title), true, false, false));
         PlayerPopup.videoList(this, getText(R.string.phone_video_menu), entries,
-                index -> showVideoChoices(titles[index]), false, this::popupClosed,
+                index -> {
+                    if (titles[index] == R.string.video_adjust) showVideoAdjust();
+                    else showVideoChoices(titles[index]);
+                }, false, this::popupClosed,
                 mini ? this::miniPopupClosed : null);
     }
+
+    /** Video > Adjust: brightness, contrast, saturation, exposure, gamma and HDR to SDR. */
+    private void showVideoAdjust() {
+        final boolean mini = mPlayerController.isMiniUi();
+        openMiniVideoPopupState(mini);
+        PlayerAdjustPanel.show(this, this::showVideoOptions, () -> {
+            applyVideoAdjust(true);
+            if (mini) miniPopupClosed();
+        }, () -> applyVideoAdjust(false));
+    }
+
+    /**
+     * The picture goes through the adjust shader as soon as one value differs from the default. The plain player
+     * path comes back when everything is default again (only when the panel closes or is reset, so dragging a
+     * slider across its default does not restart the video each time).
+     */
+    private void applyVideoAdjust(boolean allowSwitchOff) {
+        if (mPlayer == null || mAdjustRestarting) return;
+        final int type = mPlayer.getEffectType();
+        final boolean active = VideoAdjust.isActive();
+        if ((active && type == VideoEffect.EFFECT_NONE)
+                || (!active && allowSwitchOff && type == VideoEffect.EFFECT_ADJUST)) {
+            // the output (plain surface <-> shader) is chosen when a video is opened: reopen the current one
+            // the same way a new video is started, instead of swapping the surface under a running player
+            if (PlayerService.sPlayerService != null) {
+                mAdjustRestarting = true;
+                PlayerService.sPlayerService.stopAndSaveVideoState();
+                postOnPlayerServiceBind();
+            }
+        } else if (type == VideoEffect.EFFECT_ADJUST && mPlayer.getEffectRenderer() != null) {
+            mPlayer.getEffectRenderer().wakeDrawLoop();   // repaint the frame, also while paused
+        }
+    }
+
+    /** True while the video is being reopened to switch the adjust shader on or off. */
+    private boolean mAdjustRestarting;
 
     private void showVideoChoices(int title) {
         final boolean mini = mPlayerController.isMiniUi();
@@ -3937,30 +3974,7 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
     void showVideoInfos() {
         mPlayerController.hideKeepingButtonsRow();
 
-        Class infoActivity = null;
-
-        try {
-            // When on an actual leanback device (Android TV, etc.) we give no choice -> Leanback!
-            if (getPackageManager().hasSystemFeature(PackageManager.FEATURE_LEANBACK) || isChromeOS(mContext)) {
-                infoActivity = getClassLoader().loadClass("com.archos.mediacenter.video.leanback.details.VideoDetailsOverlayActivity");
-            }
-            else {
-                // string definitions are in preference_video.xml and in @array/ui_mode_leanback_entryvalues
-                final String uiMode = PreferenceManager.getDefaultSharedPreferences(this)
-                        .getString(UiChoiceDialog.UI_CHOICE_LEANBACK_KEY, "-");
-
-                if (uiMode.equals(UiChoiceDialog.UI_CHOICE_LEANBACK_TV_VALUE)) {
-                    // User explicitly choose TV mode
-                    infoActivity = getClassLoader().loadClass("com.archos.mediacenter.video.leanback.details.VideoDetailsOverlayActivity");
-                } else { // user did not choose or user explicitly choose tablet mode
-                    infoActivity = VideoInfoActivity.class;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            infoActivity = VideoInfoActivity.class; // fallback to dialog
-        }
-
-        Intent intent = new Intent(this, infoActivity);
+        Intent intent = new Intent(this, VideoInfoActivity.class);
 
         if (mPlayer.getType() == IMediaPlayer.TYPE_AVOS && fileExists()) {
             intent.setData(Uri.fromFile(mPlayer.getVideoMetadata().getFile()));
@@ -4276,8 +4290,11 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
             viewType = VideoEffect.EFFECT_STEREO_MERGE;
         }
 
-        if (viewMode == VideoEffect.NORMAL_2D_MODE)
-            viewType = VideoEffect.EFFECT_NONE;
+        if (viewMode == VideoEffect.NORMAL_2D_MODE) {
+            VideoAdjust.load(this);
+            viewType = VideoAdjust.isActive() ? VideoEffect.EFFECT_ADJUST : VideoEffect.EFFECT_NONE;
+            mAdjustRestarting = false;
+        }
 
         if (log.isDebugEnabled()) log.debug("setVideoInfo: setEffect");
         setEffect(viewType, viewMode);
@@ -5144,7 +5161,7 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
             }
         }
         // a video opened from another app leaves no history (no resume point, no "recently played")
-        PrivateMode.setExternalSession(mIsExternalPlayer);
+        PlaybackHistory.setExternalSession(mIsExternalPlayer);
         log.info("detectExternalPlayerMode: external={} callingPackage={} internalMarker={} hasVideoExtra={}", mIsExternalPlayer, mCallingPackage,
                 intent != null && intent.getBooleanExtra(EXTRA_INTERNAL_LAUNCH, false), intent != null && intent.hasExtra(PlayerService.VIDEO));
     }

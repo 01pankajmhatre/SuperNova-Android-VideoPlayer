@@ -28,7 +28,6 @@ import com.archos.environment.ArchosUtils;
 import com.archos.mediacenter.utils.videodb.IndexHelper;
 import com.archos.mediacenter.utils.videodb.VideoDbInfo;
 import com.archos.mediacenter.video.player.ExternalPlayerService;
-import com.archos.mediacenter.video.player.PrivateMode;
 import com.archos.mediaprovider.video.VideoStore;
 import com.archos.mediascraper.ScrapeDetailResult;
 
@@ -125,7 +124,7 @@ public class ExternalPlayerResultListener implements ExternalPlayerWithResultSta
             // do nothing
             return;
         }
-        if (!PrivateMode.isActive() && resultCode == Activity.RESULT_OK && mVideoDbInfo != null) {
+        if (resultCode == Activity.RESULT_OK && mVideoDbInfo != null) {
             int position = 0;
             boolean isFinished = false;
             if (data != null) {
@@ -178,7 +177,7 @@ public class ExternalPlayerResultListener implements ExternalPlayerWithResultSta
     }
 
     private void markWatchedIfComplete(int percentProgress) {
-        if (mVideoDbInfo == null || mVideoDbInfo.id < 0 || PrivateMode.isActive()
+        if (mVideoDbInfo == null || mVideoDbInfo.id < 0
                 || !LocalWatchState.shouldMarkWatched(percentProgress)) return;
         ContentValues values = new ContentValues(1);
         values.put(VideoStore.Video.VideoColumns.ARCHOS_TRAKT_SEEN, LocalWatchState.WATCHED);

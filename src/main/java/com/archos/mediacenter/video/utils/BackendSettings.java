@@ -1,5 +1,6 @@
 package com.archos.mediacenter.video.utils;
 
+import com.archos.mediacenter.video.R;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
@@ -32,6 +33,13 @@ public final class BackendSettings {
     public static final String KEY_BACKDROP_QUALITY = "backend_backdrop_quality";
     public static final String KEY_BACKDROP_WIFI = "backend_backdrop_wifi_only";
     public static final String KEY_START_DELAY = "backend_start_delay_s";
+    // network
+    public static final String KEY_DISABLE_NET_DISCOVERY = "backend_disable_net_discovery";
+    public static final String KEY_NET_DISCOVERY_ON_PAGE = "backend_net_discovery_on_page";
+
+    // phone re-scan popup
+    public static final String KEY_DISABLE_META = "phone_disable_meta";
+    public static final String KEY_PLAY_DIRECT = "phone_play_direct";
 
     private static final String LAST_RESCAN = "backend_last_rescan";
     private static final String LAST_REFRESH = "backend_last_refresh";
@@ -41,6 +49,33 @@ public final class BackendSettings {
 
     private static android.content.SharedPreferences p(Context c) {
         return PreferenceManager.getDefaultSharedPreferences(c);
+    }
+
+    /** "Disable meta" in the re-scan popup: no metadata is loaded for any video. */
+    public static boolean isMetaDisabled(Context c) { return c != null && p(c).getBoolean(KEY_DISABLE_META, false); }
+
+    /** No automatic search for SMB computers / DLNA servers: only the "Discover network sources" button on the Network page. */
+    public static boolean isNetworkDiscoveryDisabled(Context c) { return c != null && p(c).getBoolean(KEY_DISABLE_NET_DISCOVERY, false); }
+
+    /** With the automatic discovery disabled: still search on its own while the Network page is open. */
+    public static boolean discoverOnNetworkPage(Context c) { return c != null && p(c).getBoolean(KEY_NET_DISCOVERY_ON_PAGE, false); }
+
+    /** "Play videos directly" in the re-scan popup: tapping a video starts it, no detail page. */
+    public static boolean playDirectly(Context c) { return c != null && p(c).getBoolean(KEY_PLAY_DIRECT, false); }
+
+    public static void setMetaDisabled(Context c, boolean disabled) {
+        Context app = c.getApplicationContext();
+        p(app).edit().putBoolean(KEY_DISABLE_META, disabled)
+                .putBoolean(AutoScrapeService.KEY_ENABLE_AUTO_SCRAP, !disabled).apply();   // the scraper library follows this key
+        if (disabled) {
+            app.stopService(new Intent(app, AutoScrapeService.class));
+            // existing metadata is erased; the videos show with their file names and thumbnails taken from the videos
+            com.archos.mediacenter.video.browser.PlayerMode.clearAllMeta(app, R.string.backend_disable_meta_done);
+        } else if (!com.archos.mediacenter.video.browser.PlayerMode.isSimple(app)) {
+            com.archos.mediacenter.video.browser.PlayerMode.leaveSimple(app);   // fetching on again, earlier failures retried
+        } else {
+            p(app).edit().putBoolean(AutoScrapeService.KEY_ENABLE_AUTO_SCRAP, false).apply();   // Simple compact stays without meta
+        }
     }
 
     public static boolean loadPosters(Context c) { return p(c).getBoolean(KEY_SHOW_POSTERS, true); }
@@ -126,7 +161,7 @@ public final class BackendSettings {
     }
 
     private static void runNow(Context c) {
-        if (!AutoScrapeService.isEnable(c) || !canRunBackground(c)) return;
+        if (isMetaDisabled(c) || !AutoScrapeService.isEnable(c) || !canRunBackground(c)) return;
         long now = System.currentTimeMillis();
         android.content.SharedPreferences prefs = p(c);
         if (prefs.getBoolean(KEY_START_META, false)) c.startService(scrapeIntent(c, true));
@@ -156,7 +191,7 @@ public final class BackendSettings {
     public static void onPlaybackEnd(Context c) {
         if (!p(c).getBoolean(PAUSED_FOR_PLAYBACK, false)) return;
         p(c).edit().putBoolean(PAUSED_FOR_PLAYBACK, false).apply();
-        if (AutoScrapeService.isEnable(c) && canRunBackground(c)) c.startService(scrapeIntent(c, true));
+        if (!isMetaDisabled(c) && AutoScrapeService.isEnable(c) && canRunBackground(c)) c.startService(scrapeIntent(c, true));
     }
 
     private static final class LoaderUtilsBridge {

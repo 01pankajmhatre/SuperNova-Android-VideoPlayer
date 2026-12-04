@@ -14,7 +14,6 @@ Le meilleur lecteur:
 - Formats de sous-titres compatibles : SRT, SUB, ASS, SMI, etc.
 
 Parfait pour la TV :
-- Interface “leanback” spécialement pour Android TV
 - AC3/DTS passthrough (HDMI ou S/PDIF) pour les appareils compatibles: Nexus Player, NVidia SHIELD TV, boitiers TV à base Rockchip et AmLogic
 - Gestion de la 3D avec support des modes side-by-side et top-bottom sur les TV compatibles
 - “Audio Boost” pour augmenter le niveau sonore des fichiers mal encodés
@@ -29,7 +28,6 @@ Naviguer comme vous voulez:
 Et encore plus: 
 - Partage du point de reprise entre différents appareils pour les fichiers sur votre réseau local
 - Récupération des descriptions et des posters à partir des fichiers NFO
-- Actualisation programmée des contenus réseau (sur interface TV leanback uniquement)
 - “Mode privé” pour désactiver temporairement l’historique de lecture
 - Ajustement manuel de la synchronisation des sous-titres
 - Ajustement manuel de la synchronisation audio/video

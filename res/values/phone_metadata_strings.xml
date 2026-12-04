@@ -18,12 +18,9 @@
     <string name="phone_poster_tap">Poster tap action</string>
     <string name="phone_poster_details">Open details</string>
     <string name="phone_poster_resume">Resume playback directly</string>
-    <string name="phone_pin_sources">Keep Select Source visible</string>
-    <string name="phone_sources_scroll">Scroll with page</string>
     <string name="phone_sources_bottom">Select Source at bottom</string>
     <string name="phone_sources_bottom_on">Fixed above the bottom pill, uses the home background</string>
     <string name="phone_sources_bottom_off">Off</string>
-    <string name="phone_sources_pinned">Pin to top</string>
     <string name="phone_settings_appearance">Appearance</string>
     <string name="phone_settings_playback">Playback</string>
     <string name="phone_settings_library">Library</string>
@@ -42,6 +39,8 @@
     <string name="rescan_option_clear_meta">Clear meta for all files</string>
     <string name="rescan_option_on_startup_rescan">Re-scan files on startup</string>
     <string name="rescan_option_on_startup_fetch">Fetch meta for missing files on startup</string>
+    <string name="rescan_option_disable_meta">Disable meta</string>
+    <string name="rescan_option_play_direct">Play videos directly without showing detail page</string>
     <string name="rescan_clear_meta_confirm">Remove the fetched meta (posters, titles, descriptions) of all files?</string>
     <string name="rescan_clear_meta_done">Meta cleared</string>
     <string name="rescan_meta_disabled">Fetching meta is turned off in the settings</string>
@@ -73,4 +72,18 @@
     <string name="phone_skip_forward_seconds">Forward %1$d seconds</string>
     <string name="phone_show_skip_buttons">Show Rewind and Forward buttons</string>
     <string name="phone_fit_width">Fit to width</string>
+    <string name="video_folders">Video Folders</string>
+    <string name="video_folders_summary">Only folders that contain videos</string>
+    <string name="video_folders_empty">No folders with videos found</string>
+    <string name="video_folders_count">%1$d videos</string>
+    <string name="phone_side_pill">Vertical pill</string>
+    <string name="phone_side_pill_summary">Play / pause, forward, backward and the buttons pill buttons in a vertical pill</string>
+    <string name="phone_side_pill_off">Off</string>
+    <string name="phone_side_pill_top_left">Top left</string>
+    <string name="phone_side_pill_top_right">Top right</string>
+    <string name="backend_cat_meta_off">Metadata</string>
+    <string name="backend_disable_meta">Disable metadata</string>
+    <string name="backend_disable_meta_sum">Clears the existing metadata and does not load new metadata. Videos show their file names with thumbnails taken from the videos.</string>
+    <string name="backend_disable_meta_confirm">Remove the fetched metadata (posters, titles, descriptions) of all videos and stop loading new metadata? The video files are not touched.</string>
+    <string name="backend_disable_meta_done">Metadata disabled and cleared</string>
 </resources>

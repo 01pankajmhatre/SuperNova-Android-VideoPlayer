@@ -124,6 +124,9 @@ public class VideoEffectRenderer extends TextureSurfaceRenderer implements Surfa
                 case VideoEffect.EFFECT_STEREO_SPLIT:
                     mEffect = new StereoDiveEffect(mContext);
                     break;
+                case VideoEffect.EFFECT_ADJUST:
+                    mEffect = new AdjustEffect(mContext);
+                    break;
                 case VideoEffect.EFFECT_STEREO_MERGE_ARCHOS:
                     mEffect = new StereoMergeArchosEffect(mContext);
                     break;

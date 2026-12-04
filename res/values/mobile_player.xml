@@ -74,6 +74,13 @@
     <string name="phone_home_rows">Home: sources to include</string>
     <string name="home_available_sources">Available sources</string>
     <string name="home_available_sources_none">Available sources: none found yet</string>
+    <string name="network_discover_sources">Discover network sources</string>
+    <string name="network_discovering">Searching for network sources…</string>
+    <string name="backend_cat_network">Network</string>
+    <string name="backend_net_discovery_on_page">Discover automatically on the Network page</string>
+    <string name="backend_net_discovery_on_page_sum">While automatic discovery is disabled, still search for network sources whenever the Network page is open.</string>
+    <string name="backend_disable_net_discovery">Disable automatic network discovery</string>
+    <string name="backend_disable_net_discovery_sum">Do not search for SMB computers and DLNA servers on its own. Use \"Discover network sources\" on the Network page instead.</string>
     <string name="phone_home_network_sources">Network sources in Select Source</string>
     <string name="phone_home_network_sources_on">Computers and media servers found on the network are cards in the Select Source row</string>
     <string name="phone_home_network_sources_off">They are listed on the Network page, under Available sources</string>

@@ -43,15 +43,12 @@
     <!--The fast scroll thumb will show one character from this string depending on the position in the list -->
     <string name="fast_scroll_alphabet">\u0020ABCDEFGHIJKLMNOPQRSTUVWXYZ</string>
     <!-- The string used in file/folder infos dialog. -->
-    <string name="video_sources">ஆதாரங்கள்</string>
     <!-- Infos dialog tabs -->
-    <string name="info_tab_file">கோப்பு விவரம்</string>
     <string name="info_menu_backdrop_select">பின்னணி</string>
     <string name="info_menu_series_backdrop_select">தொடர் பின்னணி</string>
     <string name="info_menu_poster_select">மற்றொரு சுவரொட்டியைத் தேர்ந்தெடுக்கவும்</string>
     <string name="info_menu_series_poster_select">மற்றொரு சுவரொட்டியைத் தேர்ந்தெடுக்கவும்</string>
     <!-- COVER ROLL -->
-    <string name="watching_up_next">அடுத்து/பார்க்கிறேன்</string>
     <string name="recently_added">சமீபத்தில் சேர்க்கப்பட்டது</string>
     <string name="recently_added_videos">சமீபத்தில் சேர்க்கப்பட்டது</string>
     <string name="recently_played">சமீபத்தில் விளையாடியது</string>
@@ -59,8 +56,6 @@
     <string name="video_lists">இசைப்பட்டியல்கள்</string>
     <!-- The string used in main storage list -->
     <string name="external_storage" tools:ignore="UnusedResources">வெளி</string>
-    <string name="internal_storage">உள்</string>
-    <string name="network_storage">பிணையம்</string>
     <string name="sd_card_storage">SD கார்டு</string>
     <string name="usb_host_storage">வெளிப்புற இயக்கி</string>
     <string name="other_storage">ஓட்டு</string>
@@ -72,26 +67,19 @@
     <string name="network_cling">UPNP (பரிசோதனை)</string>
     <string name="root_storage">அகச் சேமிப்பகம்</string>
     <!-- VIDEO -->
-    <string name="videos">காணொளிகள்</string>
     <string name="all_videos">அனைத்து காணொளிகள்</string>
     <string name="not_played_yet_videos">பார்க்காத காணொளிகள்</string>
     <string name="video_folder">கோப்புரைகள்</string>
     <string name="movies">திரைப்படம்</string>
-    <string name="animes">அனிமேஷன்</string>
     <string name="all_movies">அனைத்து திரைப்படங்கள்</string>
-    <string name="movie_collections">குழுமங்கள்</string>
     <string name="movies_by_year">வருட வாரியான படங்கள்</string>
     <string name="all_tv_shows">டிவி நிகழ்ச்சிகள்</string>
-    <string name="all_tvshows">அனைத்து டிவி நிகழ்ச்சிகள்</string>
     <string name="resume">தொடரவும்</string>
     <string name="bookmark">புத்தகக்குறிகள்</string>
     <string name="delete">நீக்கு</string>
-    <string name="confirm_delete_short">அழித்தலை உறுதிசெய்</string>
     <string name="scrap_remove">தகவலை நீக்கு</string>
     <string name="scrap_remove_short">நீக்கு</string>
     <!-- for small screens -->
-    <string name="scrap_change">எல்லா அத்தியாயங்களின் தகவலை மாற்று</string>
-    <string name="scrap_change_title">எல்லா அத்தியாயங்களின் தகவல் மாற்றம்</string>
     <!-- Generic strings for Movies or TV shows -->
     <string name="scrap_director">இயக்குனர்</string>
     <string name="scrap_writer">எழுத்தாளர்</string>
@@ -102,12 +90,9 @@
     <string name="scrap_year">வருடம்</string>
     <string name="scrap_year_format">ஆண்டு %d</string>
     <string name="scrap_studio">ஸ்டுடியோ</string>
-    <string name="scrap_plot">கதைக்களம்</string>
-    <string name="scrap_trailer">முன்னோட்டம்</string>
     <string name="scrap_cast">நடிகர்கள்</string>
     <string name="scrap_cast_format">நடிகர்கள்: %s</string>
     <string name="scrap_genre">வகை</string>
-    <string name="scrap_genre_title">வகைகள்</string>
     <!-- Specific strings for TV shows -->
     <string name="episode_name">அத்தியாயம்</string>
     <string name="next_episode">அடுத்த அத்தியாயம்</string>
@@ -127,15 +112,11 @@
     <!-- VIDEO COVER ROLL -->
     <string name="you_have_no_video">வீடியோக்கள் இல்லை</string>
     <!-- Media Center -->
-    <string name="switch_to_list">பட்டியல்</string>
-    <string name="switch_to_grid">கட்டம்</string>
     <!-- VideoPlayer -->
     <string name="player_audio_track_toast">ஆடியோ டிராக்:</string>
     <!-- Skip prompt button labels, shown over the video; keep them short. -->
     <string name="pref_audio_parameters_title">ஒலி</string>
     <string name="ui_mode_auto">தானியங்கு</string>
-    <string name="ui_mode_tv">தொலைக்காட்சி</string>
-    <string name="ui_mode_normal">கைப்பேசி</string>
     <string name="menu_player_settings">அமைப்புகள்</string>
     <string name="menu_change_folder">கோப்புறையை மாற்று</string>
     <!-- Subtitles/Audio languages -->

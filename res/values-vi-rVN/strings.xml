@@ -43,15 +43,12 @@
     <!--The fast scroll thumb will show one character from this string depending on the position in the list -->
     <string name="fast_scroll_alphabet">\u0020ABCDEFGHIJKLMNOPQRSTUVWXYZ</string>
     <!-- The string used in file/folder infos dialog. -->
-    <string name="video_sources">Nguồn</string>
     <!-- Infos dialog tabs -->
-    <string name="info_tab_file">Thông tin tệp</string>
     <string name="info_menu_backdrop_select">Phông nền</string>
     <string name="info_menu_series_backdrop_select">Phông nền loạt phim</string>
     <string name="info_menu_poster_select">Chọn một áp phích khác</string>
     <string name="info_menu_series_poster_select">Chọn một áp phích khác</string>
     <!-- COVER ROLL -->
-    <string name="watching_up_next">Đang xem/Tiếp theo</string>
     <string name="recently_added">Đã thêm gần đây</string>
     <string name="recently_added_videos">Đã thêm gần đây</string>
     <string name="recently_played">Đã phát gần đây</string>
@@ -59,8 +56,6 @@
     <string name="video_lists">Danh sách phát</string>
     <!-- The string used in main storage list -->
     <string name="external_storage" tools:ignore="UnusedResources">Bộ nhớ ngoài</string>
-    <string name="internal_storage">Bộ nhớ trong</string>
-    <string name="network_storage">Mạng</string>
     <string name="sd_card_storage">Thẻ SD</string>
     <string name="usb_host_storage">Ổ đĩa ngoài</string>
     <string name="other_storage">Bộ Nhớ Khác</string>
@@ -72,47 +67,15 @@
     <string name="network_cling">UPNP (Thử nghiệm)</string>
     <string name="root_storage">Bộ nhớ trong</string>
     <!-- VIDEO -->
-    <string name="videos">Các video</string>
     <string name="all_videos">Tất cả băng hình</string>
     <string name="not_played_yet_videos">Chưa phát</string>
     <string name="video_folder">Thư mục</string>
     <string name="movies">Phim</string>
-    <string name="animes">Hoạt hình</string>
     <string name="all_movies">Tất cả phim</string>
-    <string name="all_movies_format">Tất cả phim  -  %d</string>
-    <string name="all_animes_format">Phim hoạt hình -  %d</string>
     <string name="all_collections" tools:ignore="UnusedResources">Tất cả bộ sưu tập</string>
-    <string name="all_collections_format">Tất cả bộ sưu tập  -  %d</string>
-    <string name="not_watched_movies_format">Chưa xem  -  %d</string>
-    <string name="not_watched_animes_format">Chưa xem  -  %d</string>
-    <string name="movies_by_alpha">Phim theo bảng chữ cái</string>
     <string name="movies_by_genre">Phim theo thể loại</string>
-    <string name="movies_by_rating">Phim theo xếp hạng</string>
-    <string name="movie_collections">Bộ sưu tập</string>
-    <string name="anime_collections">Bộ sưu tập hoạt hình Nhật Bản</string>
     <string name="movies_by_year">Phim theo năm</string>
     <string name="all_tv_shows">Chương trình TV</string>
-    <string name="all_tvshows">Tất cả chương trình TV</string>
-    <string name="all_animes">Tất cả phim hoạt hình</string>
-    <string name="all_animes_row">Tất cả phim hoạt hình</string>
-    <string name="all_animeshows">Tất cả chương trình TV hoạt hình</string>
-    <string name="animes_by_alpha">Phim hoạt hình theo thứ tự abc</string>
-    <string name="animes_by_genre">Phim hoạt hình theo thể loại</string>
-    <string name="animes_by_rating">Phim hoạt hình theo xếp hạng</string>
-    <string name="animes_by_year">Phim hoạt hình theo năm</string>
-    <string name="all_tvshows_format">Tất cả chương trình TV  -  %d</string>
-    <string name="not_watched_tvshows_format">Chưa xem  -  %d</string>
-    <string name="all_animeshows_format">Chương trình TV hoạt hình  -  %d</string>
-    <string name="not_watched_animeshows_format">Chưa xem  -  %d</string>
-    <string name="all_seasons">Tất cả mùa</string>
-    <string name="tvshows_by_alpha">Chương trình TV theo thứ tự bảng chữ cái</string>
-    <string name="tvshows_by_genre">Chương trình TV theo thể loại</string>
-    <string name="tvshows_by_rating">Chương trình TV theo xếp hạng</string>
-    <string name="animation_shows_by_alpha">Các chương trình hoạt hình theo thứ tự abc</string>
-    <string name="episodes_by_date">Các tập theo ngày</string>
-    <string name="date_view_week">Tuần</string>
-    <string name="date_view_month">Tháng</string>
-    <string name="date_view_year">Năm</string>
     <string name="all_movies_and_tv_shows">Phim và Chương trình TV</string>
     <string name="non_scraped_videos">Các video chưa được thu thập</string>
     <string name="cannot_open_video">Không thể mở video này</string>
@@ -123,7 +86,6 @@
     <string name="remote_resume">Tiếp tục từ xa</string>
     <string name="bookmark">Đánh dấu</string>
     <string name="delete">Xóa</string>
-    <string name="confirm_delete_short">Xác nhận xóa</string>
     <string name="delete_resume">Xóa tiếp tục xem</string>
     <string name="mark_as_watched">Đánh dấu đã xem</string>
     <string name="mark_as_not_watched">Đánh dấu chưa xem</string>
@@ -131,13 +93,7 @@
     <string name="scrap_remove">Loại bỏ thông tin</string>
     <string name="scrap_remove_short">Xóa</string>
     <!-- for small screens -->
-    <string name="scrap_change">Thay đổi thông tin của tất cả các tập</string>
     <string name="scrap_series_change">Thay đổi thông tin loạt phim</string>
-    <string name="scrap_change_confirmation">Thay đổi tất cả tập từ\n\t\"%1$s\"\nđến\n\t\"%2$s\"?</string>
-    <string name="scrap_change_title">Đang sửa mọi tập</string>
-    <string name="scrap_change_initializing">Đang khởi tạo…</string>
-    <string name="scrap_change_finalizing">Đang hoàn thiện…</string>
-    <string name="scrap_get_title">Đang nhận thông tin</string>
     <!-- Generic strings for Movies or TV shows -->
     <string name="scrap_director">Đạo diễn</string>
     <string name="scrap_writer">Biên kịch</string>
@@ -148,27 +104,18 @@
     <string name="scrap_year">Năm</string>
     <string name="scrap_year_format">Năm: %d</string>
     <string name="scrap_studio">Xưởng phim</string>
-    <string name="scrap_plot">Kịch bản</string>
-    <string name="scrap_trailer">Trailer</string>
     <string name="scrap_cast">Dàn diễn viên</string>
     <string name="scrap_cast_format">Diễn viên: %s</string>
     <string name="scrap_genre">Thể loại</string>
-    <string name="scrap_genre_title">Thể loại</string>
     <string name="scrap_aired">Đã phát sóng</string>
     <string name="scrap_aired_format">Đã phát sóng: %s</string>
     <!-- Specific strings for TV shows -->
     <string name="episode_name">Tập</string>
     <string name="episode_season">Mùa</string>
-    <string name="episode_specials">Đặc biệt</string>
     <string name="episode_identification" tools:ignore="PluralsCandidate">Mùa %1$d Tập %2$d</string>
     <string name="season_identification">Mùa %1$d</string>
     <string name="next_episode">Tập tiếp theo</string>
     <string name="list_episodes">Danh sách tập</string>
-    <string name="how_to_mark_season_watched">Nhấp vào một mùa để đánh dấu tất cả các tập đã xem hoặc chưa xem</string>
-    <string name="how_to_unindex_season">Nhấp vào một mùa để loại bỏ tất cả các tập của nó khỏi thư viện</string>
-    <string name="how_to_delete_season">Nhấp vào một mùa để xóa tất cả các tập của nó</string>
-    <string name="no_episode_watched">Chưa xem tập nào</string>
-    <string name="all_episodes_watched">Tất cả các tập đã xem</string>
     <plurals name="n_episodes_watched">
         <item quantity="other">%d tập đã xem</item>
     </plurals>
@@ -219,11 +166,7 @@
     <string name="you_have_no_video">Không có băng hình</string>
     <string name="you_have_no_video_yet">Đang tìm kiếm băng hình&#8230;</string>
     <string name="you_have_no_movies">Không có phim</string>
-    <string name="you_have_no_animes">Không có phim hoạt hình</string>
-    <string name="you_have_no_movie_collections">Không có bộ sưu tập</string>
-    <string name="you_have_no_anime_collections">Không có bộ sưu tập hoạt hình Nhật Bản</string>
     <string name="you_have_no_tv_shows">Không có chương trình TV</string>
-    <string name="you_have_no_anime_shows">Không có chương trình TV hoạt hình</string>
     <string name="you_have_no_non_scraped_videos">Không có các băng hình chưa được thu thập</string>
     <plurals name="Nmovies">
         <item quantity="other"><xliff:g id="count">%d</xliff:g> phim</item>
@@ -239,8 +182,6 @@
     <!-- Media Center -->
     <string name="mediacenterlabel">Trung tâm đa phương tiện</string>
     <string name="view_mode">Chế độ hiển thị</string>
-    <string name="switch_to_list">Danh sách</string>
-    <string name="switch_to_grid">Lưới</string>
     <!-- VideoPlayer -->
     <string name="player_loading_video">Đang tải băng hình\u2026</string>
     <string name="player_audio_track_toast">Luồng âm thanh:</string>
@@ -265,8 +206,6 @@
     <string name="pref_audio_filt_title">Tăng cường âm thanh</string>
     <string name="pref_audio_filt_night_mode">Chế độ đêm</string>
     <string name="ui_mode_auto">Tự động</string>
-    <string name="ui_mode_tv">TV</string>
-    <string name="ui_mode_normal">Máy tính bảng/Điện thoại</string>
     <string name="pref_s3d_mode_title">Chế độ 3D</string>
     <string name="pref_s3d_mode_entry_sbs">Sát cánh</string>
     <string name="pref_s3d_mode_entry_topbottom">Trên và dưới</string>
@@ -345,7 +284,6 @@
     <string name="subtitles_wizard_add_files">Bạn có thể sao chép thêm tệp phụ đề vào thư mục này để liên kết chúng với băng hình này.</string>
     <string name="subtitles_wizard_help">Chọn bất kỳ tệp phụ đề có sẵn nào để liên kết nó với băng hình %s. Tệp sẽ được đổi tên để khớp với tên của băng hình.</string>
     <string name="subtitles_wizard_empty_list_help">Không tìm thấy tệp phụ đề. Bạn phải sao chép cái đầu tiên hoặc nhiều tệp phụ đề vào thư mục này để liên kết chúng với băng hình %s.</string>
-    <string name="subtitles_wizard_cache">Bộ đệm</string>
     <!-- Subloader -->
     <string name="get_subtitles_online">Nhận phụ đề trực tuyến</string>
     <string name="toast_subloader_service_unreachable">dịch vụ web phụ đề ngừng hoạt động</string>
@@ -394,11 +332,9 @@
     <string name="ftp_shortcuts">Các lối tắt FTP</string>
     <string name="add_to_indexed_folders">Thư mục chỉ mục</string>
     <string name="add_to_library">Thêm vào thư viện</string>
-    <string name="add_all_items_to_library">Thêm tất cả cuộn băng vào thư viện ngay lập tức?</string>
     <string name="invalid_host">Không phải là định dạng địa chỉ máy chủ hợp lệ</string>
     <string name="invalid_port">Không phải là định dạng cổng hợp lệ</string>
     <string name="invalid_path">Không phải là định dạng đường dẫn hợp lệ</string>
-    <string name="shortcut_folder_added">Thư mục %s được thêm dưới dạng lối tắt</string>
     <string name="indexed_folder_added">Thư mục %s được thêm vào thư viện</string>
     <string name="remove_from_indexed_folders">Loại bỏ khỏi thư viện</string>
     <string name="indexed_folder_removed">Thư mục %s bị loại ra khỏi thư viện</string>
@@ -407,9 +343,6 @@
     <string name="indexed_folders_list_empty_network">Không có thư mục mạng nào hiện được lập chỉ mục.</string>
     <string name="open_indexed_folder">"Mở"</string>
     <string name="rescan_indexed_folders">Quét lại mọi thư mục đã lập chỉ mục</string>
-    <string name="last_rescan_never">Chưa bao giờ</string>
-    <string name="upnp_indexing_warning_title">UPnP đang lập chỉ mục</string>
-    <string name="upnp_indexing_warning_message">Lập chỉ mục UPnP không cho phép nhiều tính năng như lập chỉ mục SMB.\nNên lập chỉ mục thư mục SMB thay thế nếu máy chủ hoặc PC của bạn hỗ trợ nó.\n</string>
     <string name="ssh_remote_address">Địa chỉ từ xa</string>
     <string name="ssh_port">Cổng</string>
     <string name="ssh_password">Mật khẩu</string>
@@ -467,8 +400,6 @@
     <string name="ui_language_title">Chọn ngôn ngữ giao diện người dùng</string>
     <string name="UiLang_title">Ngôn ngữ giao diện người dùng</string>
     <string name="UiLang_summary">Đặt ngôn ngữ giao diện người dùng nova, chọn hệ thống để sử dụng mặc định của hệ thống</string>
-    <string name="ui_mode_title">Chế độ giao diện người dùng</string>
-    <string name="ui_mode_summary">Chọn giữa UI TV và Máy tính bảng/Điện thoại</string>
     <string name="preferences_video_about">Thông tin</string>
     <string name="preferences_video_os_text">Phụ đề được cung cấp bởi</string>
     <string name="preferences_video_tmdb_text">Thông tin phim/chương trình TV được cung cấp bởi</string>
@@ -515,7 +446,6 @@
     <string name="help_overlay_network_indexing_text1">Nhấn mục thực đơn này để tích hợp nội dung của thư mục này và các thư mục con của nó vào Thư viện băng hình.</string>
     <string name="help_overlay_network_indexing_text2">Nó sẽ cho phép bạn nhận áp phích và mô tả cho các bộ phim và chương trình TV.</string>
     <string name="help_overlay_scraper_text">Nhấn mục menu này để tìm kiếm áp phích và mô tả trực tuyến cho băng hình của bạn. </string>
-    <string name="help_overlay_network_shortcut_text1_lb">Sử dụng nút + để thêm thư mục này làm lối tắt mạng và có tùy chọn thêm nội dung của nó và các thư mục con của nó vào Thư viện băng hình.</string>
     <string name="new_videos_count">Băng hình mới: %d</string>
     <string name="new_videos_scrape_message">Bạn có băng hình mới chưa có thông tin và áp phích.</string>
     <string name="network_bookmarks">Các điểm tiếp tục và vị trí đánh dấu trên mạng</string>
@@ -562,10 +492,8 @@
     <string name="sort_by_rating_asc">Sắp xếp theo xếp hạng (tốt nhất trước)</string>
     <string name="sort_by_date_added_desc">Sắp xếp theo ngày thêm (mới nhất trước)</string>
     <string name="sort_by_date_added_asc">Sắp xếp theo ngày thêm (cũ nhất trước)</string>
-    <string name="sort_by_date_played_desc">Sắp xếp theo ngày phát (mới nhất trước)</string>
     <string name="sort_by_date_premiered_desc">Sắp xếp theo ngày công chiếu (mới nhất trước)</string>
     <string name="sort_by_date_premiered_asc">Sắp xếp theo ngày công chiếu (cũ nhất trước)</string>
-    <string name="sort_by_date_aired_desc">Sắp xếp theo ngày phát sóng (mới nhất trước)</string>
     <string name="sort_by_recently_added_episode_desc">Các tập được thêm gần đây trước tiên</string>
     <string name="sort_by_size_asc">Sắp xếp theo kích thước (nhỏ nhất trước)</string>
     <string name="sort_by_size_desc">Sắp xếp theo kích thước (lớn nhất trước)</string>
@@ -588,29 +516,7 @@
     <string name="preferences_user_interface">Giao diện người dùng</string>
     <string name="preferences_display_resume_box_summary">Hiển thị hoặc ẩn nút phát tiếp băng hình mới nhất trên màn hình chính</string>
     
-    <string name="preferences_leanback_user_interface">Giao diện người dùng TV</string>
-    <string name="preferences_separate_animation_from_movies_summary">Kiểm tra để tách băng hình hoạt hình khỏi phim và chương trình tv bằng cách thêm hàng hoạt hình</string>
-    <string name="preferences_separate_animation_from_movies">Tách hoạt hình khỏi phim và chương trình TV</string>
-    <string name="preferences_show_watching_up_next_row_summary">Chọn để hiển thị một hàng với các băng hình bạn đang xem và các băng hình tiếp theo</string>
-    <string name="preferences_show_watching_up_next_row">Hiển thị hàng đang xem/tiếp theo</string>
-    <string name="preferences_show_last_added_row_summary">Chọn để hiển thị một hàng có phương tiện của bạn được thêm cuối cùng</string>
-    <string name="preferences_show_last_added_row">Hiển thị hàng được thêm cuối cùng</string>
-    <string name="preferences_show_last_played_row_summary">Chọn để hiển thị một hàng có phương tiện được phát lần cuối của bạn</string>
-    <string name="preferences_show_last_played_row">Hiển thị hàng đã phát cuối cùng</string>
-    <string name="preferences_reset_last_played_row">Đặt lại hàng đã phát cuối cùng</string>
     <string name="reset_last_played_row_in_progress">Đang đặt lại hàng đã phát cuối cùng</string>
-    <string name="preferences_show_all_movies_row_summary">Chọn để hiển thị một hàng với tất cả các phim của bạn thay vì hàng danh mục phim</string>
-    <string name="preferences_show_all_movies_row">Hiển thị tất cả hàng phim</string>
-    <string name="preferences_movie_sort_order_summary">Chọn thứ tự sắp xếp của tất cả hàng phim</string>
-    <string name="preferences_movie_sort_order_title">Thứ tự sắp xếp tất cả hàng phim</string>
-    <string name="preferences_show_all_tv_shows_row_summary">Chọn để hiển thị một hàng có tất cả các chương trình TV của bạn thay vì hàng danh mục chương trình TV</string>
-    <string name="preferences_show_all_tv_shows_row">Hiển thị tất cả hàng chương trình TV</string>
-    <string name="preferences_tv_show_sort_order_summary">Chọn thứ tự sắp xếp của tất cả hàng chương trình TV</string>
-    <string name="preferences_tv_show_sort_order_title">Thứ tự sắp xếp tất cả hàng chương trình TV</string>
-    <string name="preferences_show_all_animes_row_summary">Chọn để hiển thị một hàng có tất cả các phim hoạt hình của bạn thay vì hàng danh mục hoạt hình</string>
-    <string name="preferences_show_all_animes_row">Hiển thị tất cả hàng hoạt hình</string>
-    <string name="preferences_anime_sort_order_summary">Chọn thứ tự sắp xếp của tất cả hàng hoạt hình</string>
-    <string name="preferences_anime_sort_order_title">Thứ tự sắp xếp tất cả hàng phim hoạt hình</string>
     <string name="codepage_title">Mã hóa phụ đề</string>
     <string name="codepage_summary">Đặt mã hóa được sử dụng trong phụ đề văn bản</string>
     <string name="codepage_default">Ngôn ngữ thiết bị %s</string>
@@ -668,69 +574,16 @@
     <!-- Combined sign-in summary: "Signed in · <sync status>" -->
     <string name="show_all">Tất cả băng hình</string>
     <string name="hide_seen">Chưa xem</string>
-    <string name="search_results">Kết quả tìm kiếm</string>
-    <string name="no_results_found">Không tìm thấy kết quả.</string>
-    <string name="no_results_found_show_helper">Đối với chương trình TV, hãy chỉ định mùa và tập, như \"S01E01\"</string>
-    <string name="leanback_video_info_custom_search_file_hint">"Tên phim hoặc Tên chương trình S01E01"</string>
-    <string name="activate_private_mode">Kích hoạt chế độ riêng tư</string>
-    <string name="deactivate_private_mode">Hủy kích hoạt chế độ riêng tư</string>
-    <string name="private_mode_is_on">Chế độ riêng tư đang BẬT</string>
-    <string name="private_mode_is_off">Chế độ riêng tư đang TẮT</string>
-    <string name="private_mode">Chế độ riêng tư</string>
-    <string name="private_mode_description">Khi ở chế độ riêng tư, các tính năng sau sẽ bị tắt:\n
-        - Tự động lập chỉ mục và tự động loại bỏ các băng hình đã phát\n
-        - Đã phát gần đây\n
-        - Điểm tiếp tục\n
-        - Đồng bộ hóa Trakt</string>
-    <string name="dont_show_again">Không hiển thị lại</string>
     <string name="leanback_browsing" comment="header for network, internal, usb, sdcard">Các tệp mạng &amp;</string>
-    <string name="leanback_subtitles_integrated">Tích hợp</string>
-    <string name="leanback_subtitles_external">Bên ngoài</string>
-    <string name="leanback_posters_header">Áp phích</string>
-    <string name="leanback_season_posters_header">Áp phích của mùa phim</string>
-    <string name="leanback_backdrops_header">Phông nền</string>
-    <string name="leanback_tvshow_backdrops_header">Phông nền của chương trình TV</string>
-    <string name="leanback_poster_changed">Áp phích đã được thay đổi</string>
-    <string name="leanback_backdrop_changed">Phông nền đã được thay đổi</string>
-    <string name="leanback_weblinks_header">Liên kết</string>
-    <string name="leanback_action_more_details">Thêm chi tiết</string>
     <string name="leanback_scrap">Nhận thông tin</string>
-    <string name="leanback_scrap_choose_the_description">Chọn thông tin</string>
-    <string name="leanback_scrap_choose_the_description_for">"Chọn thông tin cho \"%s\""</string>
-    <string name="leanback_scrap_searching_tvshow_hint">Tên của chương trình TV</string>
-    <string name="leanback_unscrap">@string/scrap_remove</string>
-    <string name="leanback_legacy_ui">Giao diện cũ</string>
-    <string name="leanback_hint_long_press_on_back">GỢI Ý: nhấn và giữ phím QUAY LẠI để đóng trình duyệt tệp</string>
     <string name="leanback_archos_video_webview">Nova Video WebView</string>
     <string name="file_access_error">Không quản lý để truy cập tệp</string>
     <string name="interface_size">Kích thước giao diện</string>
-    <string name="interface_size_summary">Thay đổi điều này trong trường hợp giao diện người dùng quá nhỏ hoặc quá lớn</string>
     <string name="interface_size_very_small">Rất nhỏ (mdpi)</string>
     <string name="interface_size_small">Nhỏ (hdpi)</string>
     <string name="interface_size_standard">Tiêu chuẩn (xhdpi)</string>
     <string name="interface_size_large">Lớn (xxhdpi)</string>
     <string name="rescan">Quét lại</string>
-    <string name="rescan_description">Quét lại các thư mục được lập chỉ mục để thêm nội dung mới vào thư viện</string>
-    <string name="rescan_now">Quét lại ngay bây giờ</string>
-    <string name="rescan_now_description">Quét lại thủ công</string>
-    <string name="rescan_select_shares">Chọn lối tắt</string>
-    <string name="rescan_select_shares_description">Chọn lối tắt mạng để quét lại tự động</string>
-    <string name="rescan_error_wifi_info_standby">WiFi dường như bị tắt ở chế độ chờ. Để đảm bảo tính năng tự động quét lại thành công, vui lòng đặt bật WiFi ở chế độ chờ.</string>
-    <string name="rescan_error_wifi">Lỗi: WiFi đã tắt trong khi quét lại</string>
-    <string name="rescan_error_wifi_click_for_more_info">nhấp để biết thêm thông tin</string>
-    <string name="rescan_error_server">Lỗi: không thể truy cập máy chủ</string>
-    <string name="scan_running">Đang chạy quét</string>
-    <string name="scheduled_rescan">Quét lại theo lịch trình</string>
-    <string name="scheduled_rescan_period">Thời gian quét lại</string>
-    <string name="scheduled_rescan_period_no">Không có</string>
-    <string name="scheduled_rescan_period_once_a_day">Mỗi ngày</string>
-    <string name="scheduled_rescan_period_twice_a_day">Hai lần một ngày</string>
-    <string name="scheduled_rescan_period_every_six_hours">Mỗi 6 giờ</string>
-    <string name="scheduled_rescan_period_every_two_hours">Mỗi 2 giờ</string>
-    <string name="scheduled_rescan_period_every_hour">Mỗi giờ</string>
-    <string name="scheduled_rescan_time">Thời gian quét lại</string>
-    <string name="rescan_when_opening_application">Quét lại khi mở ứng dụng</string>
-    <string name="last_rescan_occured">Lần cuối quét lại diễn ra vào:</string>
     <string name="error_permission_display_over_apps">Chế độ cửa sổ cần có quyền đặc biệt để hiển thị trước các ứng dụng khác. Vui lòng cấp cho Trình phát băng hình Nova quyền này để chuyển sang chế độ cửa sổ.</string>
     <string name="drawer_open">ngăn kéo mở</string>
     <string name="drawer_close">ngăn kéo đóng</string>

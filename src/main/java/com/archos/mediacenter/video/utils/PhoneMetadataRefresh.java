@@ -25,6 +25,7 @@ public final class PhoneMetadataRefresh {
     /** {@code onRefreshed}, when given, runs on success instead of recreating the activity. */
     public static void start(Activity activity, Video video, View button, Runnable onRefreshed) {
         Context context = activity.getApplicationContext();
+        if (com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(context)) return;   // metadata disabled: nothing is downloaded
         button.setEnabled(false);
         Toast.makeText(context, R.string.rescrap_in_progress, Toast.LENGTH_SHORT).show();
         new Thread(() -> {

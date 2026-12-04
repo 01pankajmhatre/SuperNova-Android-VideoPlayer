@@ -14,7 +14,6 @@ Bästa spelaren:
 - Undertextstyper som stöds: SRT, SUB, ASS, SMI, mfl.
 
 TV-vänlig:
-- Dedikerat “leanback” användargränssnitt för Android TV
 - AC3/DTS passthrough (HDMI or S/PDIF) on supported hardware: Nexus Player, NVidia SHIELD TV, Rockchip and AmLogic based TV-boxes
 - 3D-stöd med uppspelning sida vid sida och överst till botten för 3D-TV-apparater
 - Audio Boost-läge för att öka volymen
@@ -29,7 +28,6 @@ Bläddra på det sätt du vill:
 Och mer: 
 - Återuppta nätverksvideon på flera enheter
 - NFO-metadatabehandling för beskrivningar och affischer
-- Schemalagd omskanning av ditt nätverksinnehåll (endast Leanback UI)
 - Privat läge: tillfälligt inaktivera uppspelningshistorik
 - Justera undertextsynkroniseringen manuellt
 - Justera ljud-/videosynkronisering manuellt

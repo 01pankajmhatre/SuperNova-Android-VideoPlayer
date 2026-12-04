@@ -169,7 +169,9 @@ public abstract class BrowserWithShowHeader extends CursorBrowserByVideo  {
             @Override
             public void onCreateMenu(Menu menu, MenuInflater menuInflater) {
                 if (mShow != null) {
-                    menu.add(0, R.string.scrap_series_change, 0, R.string.scrap_series_change);
+                    if (!com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(getActivity())) {
+                        menu.add(0, R.string.scrap_series_change, 0, R.string.scrap_series_change);
+                    }
                     menu.add(0, R.string.info_menu_series_backdrop_select, 0, R.string.info_menu_series_backdrop_select);
                     menu.add(0, R.string.info_menu_series_poster_select, 0, R.string.info_menu_series_poster_select);
                 }

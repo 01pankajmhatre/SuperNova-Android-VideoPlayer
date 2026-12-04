@@ -14,7 +14,6 @@ En iyi oynatıcı:
 - Desteklenen altyazı dosya türleri: SRT, SUB, ASS, SMI, vb.
 
 Televizyona uyumlu:
-- Android TV için özel “leanback” kullanıcı arayüzü
 - Desteklenen donanımda AC3 / DTS geçişi (HDMI veya S / PDIF): Nexus Oynatıcı, NVidia SHIELD TV, Rockchip ve AmLogic tabanlı TV kutuları
 - 3D televizyonlar için yan yana ve üst-alt formatlarında oynatma özelliğine sahip 3D desteği
 - Ses seviyesini artırmak için Ses Güçlendirme modu
@@ -29,7 +28,6 @@ Televizyona uyumlu:
 Ve hatta daha da fazlası: 
 - Çoklu cihaz ağ video özeti
 - Açıklamalar ve afişler için NFO meta veri işlemesi
-- Ağ içeriğinizin planlanmış yeniden taranması (Yalnızca Leanback kullanıcı arayüzü için)
 - Özel mod: oynatma geçmişinin kaydedilmesini geçici olarak devre dışı bırakır
 - Altyazı senkronizasyonunu manuel olarak ayarla
 - Ses ve görüntü senkronizasyonunu manuel olarak ayarla

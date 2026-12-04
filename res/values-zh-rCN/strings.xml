@@ -43,28 +43,21 @@
     <!--The fast scroll thumb will show one character from this string depending on the position in the list -->
     <string name="fast_scroll_alphabet">\u0020ABCDEFGHIJKLMNOPQRSTUVWXYZ</string>
     <!-- The string used in file/folder infos dialog. -->
-    <string name="video_sources">来源</string>
     <!-- Infos dialog tabs -->
-    <string name="info_tab_file">文件信息</string>
     <string name="info_menu_backdrop_select">背景墙</string>
     <string name="info_menu_series_backdrop_select">背景墙队列</string>
     <string name="info_menu_poster_select">选择另一张海报</string>
     <string name="info_menu_series_poster_select">选择另一张海报</string>
     <!-- COVER ROLL -->
-    <string name="watching_up_next">正在观看/随后观看</string>
     <string name="recently_added">最近添加</string>
     <string name="recently_added_videos">最近添加</string>
     <string name="recently_played">最近播放</string>
     <string name="recently_played_videos">最近播放</string>
-    <string name="new_and_unwatched">新内容待看</string>
     <string name="new_and_unwatched_videos">新内容待看</string>
-    <string name="keep_watching">继续观看</string>
     <string name="keep_watching_videos">继续观看</string>
     <string name="video_lists">播放列表</string>
     <!-- The string used in main storage list -->
     <string name="external_storage" tools:ignore="UnusedResources">外置存储</string>
-    <string name="internal_storage">内部存储</string>
-    <string name="network_storage">网络</string>
     <string name="sd_card_storage">SD 卡</string>
     <string name="usb_host_storage">外部驱动器</string>
     <string name="other_storage">驱动器</string>
@@ -76,50 +69,17 @@
     <string name="network_cling">UPNP（实验性）</string>
     <string name="root_storage">内部存储</string>
     <!-- VIDEO -->
-    <string name="videos">视频</string>
     <string name="all_videos">所有视频</string>
     <string name="not_played_yet_videos">尚未播放</string>
     <string name="video_folder">文件夹</string>
     <string name="movies">电影</string>
-    <string name="animes">动画</string>
     <string name="all_movies">所有电影</string>
-    <string name="all_movies_format">所有电影 -  %d</string>
-    <string name="all_animes_format">动画电影 -  %d</string>
     <string name="all_collections" tools:ignore="UnusedResources">所有合集</string>
-    <string name="all_collections_format">所有合集 -  %d</string>
-    <string name="not_watched_movies_format">未观看-  %d</string>
-    <string name="not_watched_animes_format">未观看 -  %d</string>
-    <string name="movies_by_alpha">电影：按名称字母排序</string>
     <string name="movies_by_genre">电影（按类型）</string>
-    <string name="movies_by_rating">电影（按评分）</string>
-    <string name="movie_collections">合集</string>
-    <string name="anime_collections">动漫合集</string>
     <string name="movies_by_year">电影（按年份）</string>
     <string name="all_tv_shows">电视节目</string>
-    <string name="all_tvshows">所有电视节目</string>
-    <string name="all_animes">所有动画电影</string>
-    <string name="all_animes_row">所有动画</string>
-    <string name="all_animeshows">所有动画电视节目</string>
-    <string name="animes_by_alpha">按字母顺序对动画电影进行排序</string>
-    <string name="animes_by_genre">动画电影（按类型）</string>
-    <string name="animes_by_rating">动画电影（按评分）</string>
-    <string name="animes_by_year">动画电影（按年份）</string>
-    <string name="all_tvshows_format">所有电视节目  -  %d</string>
-    <string name="not_watched_tvshows_format">未观看 -  %d</string>
-    <string name="all_animeshows_format">动画电视节目 -  %d</string>
-    <string name="not_watched_animeshows_format">未观看 -  %d</string>
-    <string name="all_seasons">所有季数</string>
-    <string name="tvshows_by_alpha">电视节目：按名称字母排序</string>
-    <string name="tvshows_by_genre">电视节目（按类型）</string>
-    <string name="tvshows_by_rating">电视节目（按评分）</string>
-    <string name="animation_shows_by_alpha">按字母顺序显示动画电影</string>
-    <string name="episodes_by_date">剧集（按日期）</string>
-    <string name="date_view_week">周</string>
-    <string name="date_view_month">月</string>
-    <string name="date_view_year">年</string>
     <string name="all_movies_and_tv_shows">电影和电视节目</string>
     <string name="non_scraped_videos">未刮削的视频</string>
-    <string name="non_scraped_videos_format">未刮削的视频  -  %d</string>
     <string name="cannot_open_video">无法打开此视频</string>
     <string name="confirm_delete">你确定要删除吗？</string>
     <string name="deleting">正在删除… 请稍等</string>
@@ -128,7 +88,6 @@
     <string name="remote_resume">远程恢复播放</string>
     <string name="bookmark">书签</string>
     <string name="delete">删除</string>
-    <string name="confirm_delete_short">确认删除</string>
     <string name="delete_resume">删除播放进度</string>
     <string name="mark_as_watched">标记为已观看</string>
     <string name="mark_as_not_watched">标记为未观看</string>
@@ -136,13 +95,7 @@
     <string name="scrap_remove">删除信息</string>
     <string name="scrap_remove_short">删除</string>
     <!-- for small screens -->
-    <string name="scrap_change">更改所有剧集的信息</string>
     <string name="scrap_series_change">更改群组信息</string>
-    <string name="scrap_change_confirmation">将所有剧集从\n\t\"%1$s\"\n 改为 \n\t\"%2$s\"?</string>
-    <string name="scrap_change_title">修改所有剧集</string>
-    <string name="scrap_change_initializing">正在初始化…</string>
-    <string name="scrap_change_finalizing">正在完成…</string>
-    <string name="scrap_get_title">获取信息</string>
     <!-- Generic strings for Movies or TV shows -->
     <string name="scrap_director">导演</string>
     <string name="scrap_writer">编剧</string>
@@ -153,27 +106,18 @@
     <string name="scrap_year">年份</string>
     <string name="scrap_year_format">年份： %d</string>
     <string name="scrap_studio">工作室</string>
-    <string name="scrap_plot">情节</string>
-    <string name="scrap_trailer">预告片</string>
     <string name="scrap_cast">演员</string>
     <string name="scrap_cast_format">演员： %s</string>
     <string name="scrap_genre">类型</string>
-    <string name="scrap_genre_title">类型</string>
     <string name="scrap_aired">播出</string>
     <string name="scrap_aired_format">播出：%s</string>
     <!-- Specific strings for TV shows -->
     <string name="episode_name">剧集</string>
     <string name="episode_season">季</string>
-    <string name="episode_specials">特辑</string>
     <string name="episode_identification" tools:ignore="PluralsCandidate">第 %1$d 季 第 %2$d 集</string>
     <string name="season_identification">第 %1$d 季</string>
     <string name="next_episode">下一集</string>
     <string name="list_episodes">剧集列表</string>
-    <string name="how_to_mark_season_watched">点击某一季以将其中所有剧集标记为已观看或未观看</string>
-    <string name="how_to_unindex_season">单击某一季，从库中移除其中所有剧集</string>
-    <string name="how_to_delete_season">单击某一季，从库中删除其中所有剧集</string>
-    <string name="no_episode_watched">没有已观看剧集</string>
-    <string name="all_episodes_watched">已观看所有剧集</string>
     <plurals name="n_episodes_watched">
         <item quantity="other">已观看%d 集</item>
     </plurals>
@@ -224,11 +168,7 @@
     <string name="you_have_no_video">没有视频</string>
     <string name="you_have_no_video_yet">搜索视频&#8230;</string>
     <string name="you_have_no_movies">没有电影</string>
-    <string name="you_have_no_animes">没有动画电影</string>
-    <string name="you_have_no_movie_collections">暂无合集</string>
-    <string name="you_have_no_anime_collections">无动漫合集</string>
     <string name="you_have_no_tv_shows">没有电视节目</string>
-    <string name="you_have_no_anime_shows">没有动画电视节目</string>
     <string name="you_have_no_non_scraped_videos">没有未刮削的视频</string>
     <plurals name="Nmovies">
         <item quantity="other"><xliff:g id="count">%d</xliff:g> 部电影</item>
@@ -244,8 +184,6 @@
     <!-- Media Center -->
     <string name="mediacenterlabel">媒体中心</string>
     <string name="view_mode">显示模式</string>
-    <string name="switch_to_list">列表</string>
-    <string name="switch_to_grid">网格</string>
     <!-- VideoPlayer -->
     <string name="player_track">音轨</string>
     <string name="player_loading_video">正在加载视频\u2026</string>
@@ -284,8 +222,6 @@
     <string name="pref_audio_filt_title">音频增强</string>
     <string name="pref_audio_filt_night_mode">夜间模式</string>
     <string name="ui_mode_auto">自动</string>
-    <string name="ui_mode_tv">电视</string>
-    <string name="ui_mode_normal">平板电脑/手机</string>
     <string name="pref_s3d_mode_title">3D 模式</string>
     <string name="pref_s3d_mode_entry_sbs">并排</string>
     <string name="pref_s3d_mode_entry_topbottom">上下</string>
@@ -364,7 +300,6 @@
     <string name="subtitles_wizard_add_files">您可以复制更多字幕文件到此文件夹，以便将它们关联到此视频。</string>
     <string name="subtitles_wizard_help">选择任何可用字幕文件以将其与视频 %s关联. 该文件将重命名以匹配视频名称。</string>
     <string name="subtitles_wizard_empty_list_help">未找到字幕文件。 您必须先复制一个或多个字幕文件到此文件夹，以便将它们与视频 %s 相关联。</string>
-    <string name="subtitles_wizard_cache">缓存</string>
     <!-- Subloader -->
     <string name="get_subtitles_online">在线获取字幕</string>
     <string name="toast_subloader_service_unreachable">字幕网页服务中断</string>
@@ -421,11 +356,9 @@
     <string name="ftp_shortcuts">FTP 快捷方式</string>
     <string name="add_to_indexed_folders">索引文件夹</string>
     <string name="add_to_library">添加到库中</string>
-    <string name="add_all_items_to_library">立即将所有视频添加到库中？</string>
     <string name="invalid_host">无效的主机地址格式</string>
     <string name="invalid_port">无效的端口格式</string>
     <string name="invalid_path">无效的路径格式</string>
-    <string name="shortcut_folder_added">已为文件夹 %s 添加快捷方式</string>
     <string name="indexed_folder_added">文件夹 %s 已添加到库中</string>
     <string name="remove_from_indexed_folders">从库中删除</string>
     <string name="indexed_folder_removed">文件夹 %s 已从库中删除</string>
@@ -434,9 +367,6 @@
     <string name="indexed_folders_list_empty_network">当前没有已索引的网络文件夹。</string>
     <string name="open_indexed_folder">"打开"</string>
     <string name="rescan_indexed_folders">重新扫描所有已索引的文件夹</string>
-    <string name="last_rescan_never">从不</string>
-    <string name="upnp_indexing_warning_title">正在索引 UPnP</string>
-    <string name="upnp_indexing_warning_message">UPnP 索引无法实现像 SMB 索引那样多的功能。\n如果您的服务器或个人电脑支持，建议索引 SMB 文件夹。\n</string>
     <string name="ssh_remote_address">远程地址</string>
     <string name="ssh_port">端口</string>
     <string name="ssh_password">密码</string>
@@ -524,8 +454,6 @@
     <string name="ui_language_title">选择用户界面语言</string>
     <string name="UiLang_title">显示语言</string>
     <string name="UiLang_summary">设置 Nova 用户界面语言，选择系统来使用系统默认语言</string>
-    <string name="ui_mode_title">用户界面模式</string>
-    <string name="ui_mode_summary">在电视、平板电脑/手机用户界面之间选择</string>
     <string name="theme_selection_title">颜色主题</string>
     <string name="theme_selection_summary">选择首选颜色主题</string>
     <string name="theme_blue">蓝色</string>
@@ -582,7 +510,6 @@
     <string name="help_overlay_network_indexing_text1">按此菜单项将此文件夹及其子文件夹的内容整合到视频库。</string>
     <string name="help_overlay_network_indexing_text2">这将允许您获取电影和电视节目的海报和说明。</string>
     <string name="help_overlay_scraper_text">按此菜单项以在线搜索您视频的海报和说明。 </string>
-    <string name="help_overlay_network_shortcut_text1_lb">使用 + 按钮将此文件夹添加为网络快捷方式，并且可以将其内容及其子文件夹的内容添加到视频库。</string>
     <string name="new_videos_count">新视频： %d</string>
     <string name="new_videos_scrape_message">您还有尚无信息和海报的新视频。</string>
     <string name="network_bookmarks">网络上的播放进度和位置书签</string>
@@ -620,7 +547,6 @@
     <string name="sort_mode">排序模式</string>
     <string name="sort_by_name_asc">按名称排序（A - Z）</string>
     <string name="sort_by_name_desc">按名称排序（Z - A）</string>
-    <string name="sort_by_release_date_desc">按发行日期排序（从新到旧）</string>
     <string name="sort_by_year_asc">按年份排序（从旧到新）</string>
     <string name="sort_by_year_desc">按年份排序（从新到旧）</string>
     <string name="sort_by_date_asc">按日期排序（从旧到新）</string>
@@ -632,10 +558,8 @@
     <string name="sort_by_rating_asc">按评分排序（从高到低）</string>
     <string name="sort_by_date_added_desc">按添加日期排序（从新到旧）</string>
     <string name="sort_by_date_added_asc">按添加日期排序（从旧到新）</string>
-    <string name="sort_by_date_played_desc">按播放日期排序（从新到旧）</string>
     <string name="sort_by_date_premiered_desc">按首映日期排序（从新到旧）</string>
     <string name="sort_by_date_premiered_asc">按首映日期排序（从旧到新）</string>
-    <string name="sort_by_date_aired_desc">按播出日期排序（从新到旧）</string>
     <string name="sort_by_recently_added_episode_desc">最近添加的剧集在前</string>
     <string name="sort_by_size_asc">按大小排序（从小到大）</string>
     <string name="sort_by_size_desc">按大小排序（从大到小）</string>
@@ -679,31 +603,9 @@
     <string name="reset_brightness_on_start_summary">记住上次打开应用程序时使用的亮度设置。关闭此功能将使用系统亮度。</string>
     <string name="hide_controls_on_pause">暂停时隐藏控件</string>
     <string name="hide_controls_on_pause_summary">视频暂停 5 秒后隐藏播放器控件</string>
-    <string name="preferences_leanback_user_interface">电视用户界面</string>
-    <string name="preferences_separate_animation_from_movies_summary">选中以将动画视频与电影和电视节目分开添加一个动画行</string>
-    <string name="preferences_separate_animation_from_movies">将动画与电影和电视节目分开</string>
-    <string name="preferences_show_watching_up_next_row_summary">选中以显示当前正在观看和随后观看的视频栏</string>
-    <string name="preferences_show_watching_up_next_row">显示“正在观看/随后观看”栏</string>
-    <string name="preferences_show_last_added_row_summary">选中以显示您最近添加的媒体</string>
-    <string name="preferences_show_last_added_row">显示“最近添加”栏</string>
-    <string name="preferences_show_last_played_row_summary">选中以显示您最近播放的媒体</string>
-    <string name="preferences_show_last_played_row">显示“最近播放”栏</string>
-    <string name="preferences_reset_last_played_row">重置“最近播放”栏</string>
     <string name="reset_last_played_row_in_progress">正在重置“最近播放”栏</string>
     <string name="pref_smart_recently_rows_title">智能最近分类</string>
     <string name="pref_declutter_home_rows_summary">在“最近添加”中仅显示未观看内容，并在“最近播放”中避免重复项</string>
-    <string name="preferences_show_all_movies_row_summary">选中以“所有电影”栏代替“电影类别”栏</string>
-    <string name="preferences_show_all_movies_row">显示“所有电影”栏</string>
-    <string name="preferences_movie_sort_order_summary">选择“所有电影”栏的排序方法</string>
-    <string name="preferences_movie_sort_order_title">“所有电影”栏排序</string>
-    <string name="preferences_show_all_tv_shows_row_summary">选中以“所有电视节目”栏代替“电视节目类别”栏</string>
-    <string name="preferences_show_all_tv_shows_row">显示“所有电视节目”栏</string>
-    <string name="preferences_tv_show_sort_order_summary">选择“所有电视节目”栏的排序方法</string>
-    <string name="preferences_tv_show_sort_order_title">“所有电视节目”栏排序</string>
-    <string name="preferences_show_all_animes_row_summary">选中以“所有动画”栏代替“动画类别”栏</string>
-    <string name="preferences_show_all_animes_row">显示“所有动画”栏</string>
-    <string name="preferences_anime_sort_order_summary">选择“所有动画”栏的排序方法</string>
-    <string name="preferences_anime_sort_order_title">“所有动画”栏排序</string>
     <string name="codepage_title">字幕编码</string>
     <string name="codepage_summary">设置文本字幕使用的编码</string>
     <string name="codepage_default">设备语言 %s</string>
@@ -784,71 +686,16 @@
     
     <string name="show_all">所有视频</string>
     <string name="hide_seen">未观看</string>
-    <string name="search_results">搜索结果</string>
-    <string name="no_results_found">未找到任何结果。</string>
-    <string name="no_results_found_show_helper">请指定电视节目的季和剧集，如“S01E01”</string>
-    <string name="leanback_video_info_custom_search_file_hint">"电影名称或节目名称 S01E01"</string>
-    <string name="activate_private_mode">启用隐私模式</string>
-    <string name="deactivate_private_mode">停用隐私模式</string>
-    <string name="private_mode_is_on">隐私模式已开启</string>
-    <string name="private_mode_is_off">隐私模式已关闭</string>
-    <string name="private_mode">隐私模式</string>
-    <string name="private_mode_description">隐私模式 将禁用下述功能：\n
-        - 自动索引和自动刮削视频\n
-        - 最近播放\n
-        - 播放进度记忆\n
-        - Trakt 同步</string>
-    <string name="dont_show_again">不再显示</string>
     <string name="leanback_browsing" comment="header for network, internal, usb, sdcard">网络和文件</string>
-    <string name="leanback_subtitles_integrated">内置</string>
-    <string name="leanback_subtitles_external">外置</string>
-    <string name="leanback_posters_header">海报</string>
-    <string name="leanback_season_posters_header">该季的海报</string>
-    <string name="leanback_backdrops_header">背景墙</string>
-    <string name="leanback_tvshow_backdrops_header">电视节目背景墙</string>
-    <string name="leanback_poster_changed">海报已更改</string>
-    <string name="leanback_backdrop_changed">背景墙已更改</string>
-    <string name="leanback_weblinks_header">链接</string>
-    <string name="leanback_action_more_details">更多详细信息</string>
     <string name="leanback_scrap">获取信息</string>
-    <string name="leanback_scrap_choose_the_description">选择信息</string>
-    <string name="leanback_scrap_choose_the_description_for">"选择 \"%s 的信息"</string>
-    <string name="leanback_scrap_searching_tvshow_hint">电视节目名称</string>
-    <string name="leanback_unscrap">@string/scrap_remove</string>
-    <string name="leanback_legacy_ui">传统界面</string>
-    <string name="leanback_hint_long_press_on_back">提示：长按返回键关闭文件浏览器</string>
     <string name="leanback_archos_video_webview">Nova 视频 WebView</string>
     <string name="file_access_error">无法访问文件</string>
-    <string name="always_leanback_on_tv">始终以电视用户界面启动</string>
-    <string name="always_leanback_on_tv_summary">始终以电视用户界面启动应用程序；如果要在电视上以经典用户界面启动，请关闭此选项。</string>
     <string name="interface_size">界面尺寸</string>
-    <string name="interface_size_summary">在用户界面太小或太大的情况下更改此选项</string>
     <string name="interface_size_very_small">非常小 (mdpi)</string>
     <string name="interface_size_small">小 (hdpi)</string>
     <string name="interface_size_standard">标准 (xhdpi)</string>
     <string name="interface_size_large">大 (xxhdpi)</string>
     <string name="rescan">重新扫描</string>
-    <string name="rescan_description">重新扫描已索引的文件夹以将新内容添加到库中</string>
-    <string name="rescan_now">立即重新扫描</string>
-    <string name="rescan_now_description">手动重新扫描</string>
-    <string name="rescan_select_shares">选择快捷方式</string>
-    <string name="rescan_select_shares_description">选择要自动重新扫描的网络快捷方式</string>
-    <string name="rescan_error_wifi_info_standby">WiFi似乎在待机状态下被禁用。为了确保自动重新扫描成功，请在待机状态下启用WiFi。</string>
-    <string name="rescan_error_wifi">错误：在重新扫描时关闭了WiFi</string>
-    <string name="rescan_error_wifi_click_for_more_info">点击查看更多信息</string>
-    <string name="rescan_error_server">错误：无法连接服务器</string>
-    <string name="scan_running">扫描正在运行</string>
-    <string name="scheduled_rescan">计划重新扫描</string>
-    <string name="scheduled_rescan_period">重新扫描间隔</string>
-    <string name="scheduled_rescan_period_no">无</string>
-    <string name="scheduled_rescan_period_once_a_day">每天一次</string>
-    <string name="scheduled_rescan_period_twice_a_day">每天两次</string>
-    <string name="scheduled_rescan_period_every_six_hours">每 6 小时</string>
-    <string name="scheduled_rescan_period_every_two_hours">每 2 小时</string>
-    <string name="scheduled_rescan_period_every_hour">每 1 小时</string>
-    <string name="scheduled_rescan_time">重新扫描时间</string>
-    <string name="rescan_when_opening_application">打开应用程序时重新扫描</string>
-    <string name="last_rescan_occured">上次重新扫描：</string>
     <string name="error_permission_display_over_apps">窗口模式需要特殊权限才能在其他应用前端显示。请授予 Nova 视频播放器此项权限以切换到窗口模式。</string>
     <string name="drawer_open">draweropen</string>
     <string name="drawer_close">drawer_close</string>
@@ -904,7 +751,6 @@
     <string name="add_to_list">添加至列表</string>
     <string name="no_resume_available">当前没有可用的播放进度</string>
     <string name="no_list_detected">当前未检测到列表。可以通过直接从视频信息中添加新项目创建列表，或者可以与您的 trakt 账号同步。</string>
-    <string name="not_available_during_media_scanning">在媒体扫描期间不可用。</string>
     <string name="remove_from_list">从列表中删除</string>
     <string name="warning_swdec">警告：硬件解码已禁用！</string>
     <string name="list_title">列出标题</string>
@@ -935,10 +781,6 @@
     <string name="s_commentary">评论</string>
     <string name="s_lyrics">歌词</string>
     <string name="s_karaoke">卡拉OK</string>
-    <string name="ui_choice_title">您似乎正在电视上使用Nova视频播放器。\n如果情况确实如此，我们建议使用我们的新电视用户界面</string>
-    <string name="ui_choice_tv">电视界面</string>
-    <string name="ui_choice_tablet">平板界面</string>
-    <string name="ui_choice_help">您可以稍后在应用程序设置中更改您的选择</string>
     <string name="workgroup">工作组</string>
     <!-- ===== Subtitle settings panel ===== -->
     <string name="subtitle_sample_text">“示例”</string>

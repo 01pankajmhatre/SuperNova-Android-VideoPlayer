@@ -18,6 +18,7 @@ import com.archos.mediacenter.video.R;
 import java.net.InetAddress;
 import java.net.NetworkInterface;
 
+
 /** Runs the DLNA host (HTTP + SSDP) as a foreground service while it is switched on. */
 public class DlnaServerService extends Service {
     public static final String ACTION_START = "com.archos.mediacenter.video.dlna.START";
@@ -74,7 +75,11 @@ public class DlnaServerService extends Service {
         String action = intent != null ? intent.getAction() : ACTION_START;
         if (ACTION_STOP.equals(action)) {
             shutdown();
-            stopForeground(true);
+       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+    stopForeground(Service.STOP_FOREGROUND_REMOVE);
+} else {
+    stopForeground(true);
+}
             stopSelf();
             return START_NOT_STICKY;
         }
@@ -90,7 +95,11 @@ public class DlnaServerService extends Service {
         if (local == null) {
             sError = getString(R.string.dlna_error_no_network);
             prefs.setRunningRequested(false);
-            stopForeground(true);
+if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+    stopForeground(Service.STOP_FOREGROUND_REMOVE);
+} else {
+    stopForeground(true);
+}
             stopSelf();
             return;
         }
@@ -114,7 +123,11 @@ public class DlnaServerService extends Service {
             sError = e.getMessage();
             shutdown();
             prefs.setRunningRequested(false);
-            stopForeground(true);
+         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+    stopForeground(Service.STOP_FOREGROUND_REMOVE);
+} else {
+    stopForeground(true);
+}
             stopSelf();
         }
     }

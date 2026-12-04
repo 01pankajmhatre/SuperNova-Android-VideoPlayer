@@ -47,13 +47,13 @@ public class LastAddedLoader extends VideoLoader {
         if (LoaderUtils.isSmartRecentlyRows()) {
             Uri baseUri = getUri();
             Uri.Builder builder = baseUri.buildUpon();
+            // a video that is not scraped has no imdb id: it is its own group so it still shows up
             String imdbId = "COALESCE(" + VideoStore.Video.VideoColumns.SCRAPER_M_IMDB_ID
-                    + ", " + VideoStore.Video.VideoColumns.SCRAPER_S_IMDB_ID + ")";
+                    + ", " + VideoStore.Video.VideoColumns.SCRAPER_S_IMDB_ID + ", -_id)";
             String showId = VideoStore.Video.VideoColumns.SCRAPER_SHOW_ID;
             builder.appendQueryParameter("group", mGroupShows
                     ? "CASE WHEN " + showId + " > 0 THEN " + showId + " ELSE " + imdbId + " END"
                     : imdbId);
-            builder.appendQueryParameter("having", "COALESCE(" + VideoStore.Video.VideoColumns.SCRAPER_M_IMDB_ID + ", " + VideoStore.Video.VideoColumns.SCRAPER_S_IMDB_ID + ") IS NOT NULL");
             setUri(builder.build());
             if (DBG) Log.d(TAG, "Modified URI: " + builder.build());
         } else if (mGroupShows) {

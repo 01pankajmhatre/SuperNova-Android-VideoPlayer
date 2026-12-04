@@ -50,19 +50,12 @@ public class VideoInfoActivity extends AppCompatActivity {
     public static final String SHARED_ELEMENT_NAME = "poster";
     public static final int MAX_VIDEO = 200;
     public static final String EXTRA_PHONE_MOVIE_DETAILS = "phone_movie_details";
-    /** Settings > Movie details page > TV layout: the real TV details page, in portrait, with square cards. */
-    public static final String PREF_TV_LAYOUT_DETAILS = "phone_tv_layout_details";
-    public static final String EXTRA_TV_LAYOUT = "tv_layout_details";
     /** Settings > Movie details page > Phone page 3: a copy of the standard phone page (title above the poster, no full page overlay). */
     public static final String PREF_PHONE_DETAILS_PAGE3 = "phone_details_page3";
     public static final String EXTRA_PHONE_DETAILS_PAGE3 = "phone_details_page3";
 
     public static boolean isPage3Enabled(Context context) {
         return androidx.preference.PreferenceManager.getDefaultSharedPreferences(context).getBoolean(PREF_PHONE_DETAILS_PAGE3, false);
-    }
-
-    public static boolean isTvLayoutEnabled(Context context) {
-        return androidx.preference.PreferenceManager.getDefaultSharedPreferences(context).getBoolean(PREF_TV_LAYOUT_DETAILS, false);
     }
     public static final String EXTRA_NO_ONLINE_UPDATE = "no_online_updates";
     private View mGlobalBackdrop;
@@ -211,6 +204,7 @@ public class VideoInfoActivity extends AppCompatActivity {
                                      long playlistId){
 
         if (DBG) Log.d(TAG, "startInstance: " + currentVideo.getFilePath());
+        if (playDirectly(context, currentVideo, playlistId)) return;
         Intent intent = buildIntent(context, currentVideo, currentPosition, paths, id, forceVideoSelection, playlistId);
         if (fragment != null) {
             fragment.startActivityForResult(intent, 0);
@@ -231,7 +225,26 @@ public class VideoInfoActivity extends AppCompatActivity {
                                      boolean forceVideoSelection,
                                      long playlistId){
         if (DBG) Log.d(TAG, "startInstance (launcher): " + currentVideo.getFilePath());
+        if (playDirectly(context, currentVideo, playlistId)) return;
         launcher.launch(buildIntent(context, currentVideo, currentPosition, paths, id, forceVideoSelection, playlistId));
+    }
+
+    /** Re-scan popup > "Play videos directly": start the video instead of opening the detail page. */
+    private static boolean playDirectly(Context context, Video video, long playlistId) {
+        if (video == null || context == null
+                || !com.archos.mediacenter.video.utils.BackendSettings.playDirectly(context)) return false;
+        int local = video.getResumeMs();
+        int remote = video.getRemoteResumeMs();
+        int resume = local > 0 && local >= remote
+                ? com.archos.mediacenter.video.player.PlayerService.RESUME_FROM_LOCAL_POS
+                : remote > 0 ? com.archos.mediacenter.video.player.PlayerService.RESUME_FROM_REMOTE_POS
+                : com.archos.mediacenter.video.player.PlayerService.RESUME_NO;
+        com.archos.mediacenter.video.utils.PlayUtils.startVideo(context, video, resume, false,
+                Math.max(0, Math.max(local, remote)),
+                context instanceof com.archos.mediacenter.video.utils.ExternalPlayerWithResultStarter
+                        ? (com.archos.mediacenter.video.utils.ExternalPlayerWithResultStarter) context : null,
+                playlistId);
+        return true;
     }
 
     private static Intent buildIntent(Context context,
@@ -241,47 +254,15 @@ public class VideoInfoActivity extends AppCompatActivity {
                                       long id,
                                       boolean forceVideoSelection,
                                       long playlistId) {
-        return buildIntent(context, currentVideo, currentPosition, paths, id, forceVideoSelection, playlistId, true);
-    }
-
-    /** Always the standard phone details page (used by the TV-style page's "More info" button). */
-    public static Intent buildStandardIntent(Context context, Video video, ArrayList<Uri> paths, long id) {
-        return buildIntent(context, video, 0, paths, id, false, -1, false);
-    }
-
-    private static Intent buildIntent(Context context,
-                                      Video currentVideo,
-                                      int currentPosition,
-                                      ArrayList<Uri> paths,
-                                      long id,
-                                      boolean forceVideoSelection,
-                                      long playlistId,
-                                      boolean allowTvStylePage) {
         final boolean phoneMovie = currentVideo instanceof com.archos.mediacenter.video.browser.adapters.object.Movie
                 && com.archos.mediacenter.video.utils.ThemeManager.getInstance(context).isPhoneMode(context);
         // one setting for movies and TV show episodes
         final boolean phoneEpisode = currentVideo instanceof com.archos.mediacenter.video.browser.adapters.object.Episode
                 && com.archos.mediacenter.video.utils.ThemeManager.getInstance(context).isPhoneMode(context);
         final boolean phoneVideo = phoneMovie || phoneEpisode;
-        // Settings > Movie details page: the standard phone page, or the real TV details page (TV layout)
-        final boolean tvLayout = allowTvStylePage && phoneVideo && isTvLayoutEnabled(context);
-        if (tvLayout) {
-            // the real TV details page (leanback): sources, trailers, posters, backdrops, links
-            Intent tv = new Intent(context, com.archos.mediacenter.video.leanback.details.PhoneTvLayoutDetailsActivity.class);
-            tv.putExtra(com.archos.mediacenter.video.leanback.details.VideoDetailsFragment.EXTRA_VIDEO, currentVideo);
-            tv.putExtra(com.archos.mediacenter.video.leanback.details.VideoDetailsFragment.EXTRA_LIST_ID, -1L);
-            tv.putExtra(com.archos.mediacenter.video.leanback.details.VideoDetailsFragment.EXTRA_FORCE_VIDEO_SELECTION, forceVideoSelection);
-            tv.putExtra(com.archos.mediacenter.video.leanback.details.VideoDetailsFragment.EXTRA_SHOULD_LOAD_BACKDROP, true);
-            tv.putExtra(com.archos.mediacenter.video.leanback.details.VideoDetailsFragment.EXTRA_HAS_SHARED_ELEMENT, false);
-            tv.putExtra(com.archos.mediacenter.video.leanback.details.VideoDetailsFragment.EXTRA_DETAILS_LAUNCH_UPTIME_MS,
-                    android.os.SystemClock.elapsedRealtime());
-            return tv;
-        }
         Intent intent = new Intent(context, VideoInfoActivity.class);
-        intent.putExtra(EXTRA_PHONE_MOVIE_DETAILS, (phoneMovie && !tvLayout)
-                || (phoneEpisode && !tvLayout && allowTvStylePage && isPage3Enabled(context)));   // false: the fragment inflates the TV layout
-        intent.putExtra(EXTRA_TV_LAYOUT, tvLayout);
-        intent.putExtra(EXTRA_PHONE_DETAILS_PAGE3, allowTvStylePage && phoneVideo && !tvLayout && isPage3Enabled(context));
+        intent.putExtra(EXTRA_PHONE_MOVIE_DETAILS, phoneMovie || (phoneEpisode && isPage3Enabled(context)));
+        intent.putExtra(EXTRA_PHONE_DETAILS_PAGE3, phoneVideo && isPage3Enabled(context));
         if (currentVideo != null)
             intent.putExtra(VideoInfoActivityFragment.EXTRA_VIDEO, currentVideo);
         if (paths != null)

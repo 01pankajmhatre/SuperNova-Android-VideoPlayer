@@ -14,7 +14,6 @@ Best player:
 - Supported subtitle file types: SRT, SUB, ASS, SMI, etc.
 
 TV friendly:
-- Dedicated “leanback” user interface for Android TV
 - AC3/DTS passthrough (HDMI or S/PDIF) on supported hardware: Nexus Player, NVidia SHIELD TV, Rockchip and AmLogic based TV-boxes
 - 3D support with side-by-side and top-bottom formats playback for 3D TVs
 - Audio Boost mode to increase the volume level
@@ -29,7 +28,6 @@ Browse the way you want:
 And even more: 
 - Multi-device network video resume
 - NFO metadata processing for descriptions and posters
-- Scheduled rescan of your network content (Leanback UI only)
 - Private mode: temporarily disable playback history recording
 - Manually adjust subtitles synchronization
 - Manually adjust audio/video synchronization

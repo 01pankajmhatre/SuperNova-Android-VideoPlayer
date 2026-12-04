@@ -40,6 +40,7 @@ public class Metafile2Presenter extends CommonPresenter{
     public View bindView(View view, final Object object, ThumbnailEngine.Result thumbnailResult, int positionInAdapter) {
         super.bindView(view, object, thumbnailResult, positionInAdapter);
         ViewHolder holder = (ViewHolder) view.getTag();
+        if (holder.durationBadge != null) holder.durationBadge.setVisibility(View.GONE);   // folders / plain files have no duration badge
         MetaFile2 metaFile2 = (MetaFile2) object;
         // The file is a directory or a shortcut.
 

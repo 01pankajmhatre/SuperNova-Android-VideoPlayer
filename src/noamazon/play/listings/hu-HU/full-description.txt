@@ -14,7 +14,6 @@ Legjobb lejátszó:
 - Támogatott felirat fájlformátumok: SRT, SUB, ASS, SMI, stb.
 
 TV barát:
-- Dedikált "leanback" felhasználói felület Android TV-n
 - AC3/DTS passthrough (HDMI or S/PDIF) on supported hardware: Nexus Player, NVidia SHIELD TV, Rockchip and AmLogic based TV-boxes
 - 3D támogatás side-by-side és top-bottom formátumlejátszással 3D TV-ken
 - Audio Erősítés mód magasabb hangerőhöz
@@ -29,7 +28,6 @@ Böngésszen úgy, ahogy szeretne:
 És még ennél is több: 
 - Videó folytatása több-eszközös hálózaton
 - Leírások és poszterek feldolgozása NFO métaadatokból
-- Hálózati tartalom időzített letapogatása (csak Leanback felületen)
 - Privát mód: lejátszási előzmények megjegyzésének ideiglenes kikapcsolása
 - Feliratok szinkronizálásának kézi beállítása
 - Audio/Video szinkronizálásának kézi beállítása

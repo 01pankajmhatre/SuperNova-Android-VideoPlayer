@@ -121,6 +121,7 @@
         android:layout_height="@dimen/mobile_controls_buttons_height"
         android:layout_marginStart="@dimen/mobile_controls_title_track_margin"
         android:layout_marginEnd="@dimen/mobile_controls_title_track_margin"
+        android:layout_marginTop="-4dp"
         android:layout_marginBottom="@dimen/mobile_button_bar_margin_bottom"
         android:paddingStart="8dp"
         android:paddingEnd="8dp">

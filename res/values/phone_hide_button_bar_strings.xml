@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_hide_button_bar">Hide button bar</string>
+    <string name="phone_hide_button_bar_summary">Compact UI: hide the whole button bar, playback buttons included. Needs the Buttons pill. Applies the next time a video starts.</string>
+</resources>

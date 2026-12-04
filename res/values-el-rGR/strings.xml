@@ -43,28 +43,21 @@
     <!--The fast scroll thumb will show one character from this string depending on the position in the list -->
     <string name="fast_scroll_alphabet">\u0020ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ</string>
     <!-- The string used in file/folder infos dialog. -->
-    <string name="video_sources">Πηγές</string>
     <!-- Infos dialog tabs -->
-    <string name="info_tab_file">Πληροφορίες αρχείου</string>
     <string name="info_menu_backdrop_select">Φόντο</string>
     <string name="info_menu_series_backdrop_select">Φόντο Σειράς</string>
     <string name="info_menu_poster_select">Επιλογή άλλης αφίσας</string>
     <string name="info_menu_series_poster_select">Επιλογή άλλης αφίσας</string>
     <!-- COVER ROLL -->
-    <string name="watching_up_next">Παρακολούθηση/Ακολουθεί</string>
     <string name="recently_added">Προστέθηκαν πρόσφατα</string>
     <string name="recently_added_videos">Προστέθηκαν πρόσφατα</string>
     <string name="recently_played">Έπαιξαν πρόσφατα</string>
     <string name="recently_played_videos">Έπαιξαν πρόσφατα</string>
-    <string name="new_and_unwatched">Νέο για να παρακολουθήσετε</string>
     <string name="new_and_unwatched_videos">Νέο για να παρακολουθήσετε</string>
-    <string name="keep_watching">Συνεχίστε να παρακολουθείτε</string>
     <string name="keep_watching_videos">Συνεχίστε να παρακολουθείτε</string>
     <string name="video_lists">Λίστες αναπαραγωγής</string>
     <!-- The string used in main storage list -->
     <string name="external_storage" tools:ignore="UnusedResources">Εξωτερικός</string>
-    <string name="internal_storage">Εσωτερικός</string>
-    <string name="network_storage">Δίκτυο</string>
     <string name="sd_card_storage">Κάρτα SD</string>
     <string name="usb_host_storage">Εξωτερικός δίσκος</string>
     <string name="other_storage">Οδηγός</string>
@@ -76,50 +69,17 @@
     <string name="network_cling">UPNP (Πειραματικό)</string>
     <string name="root_storage">Εσωτερικός αποθηκευτικός χώρος</string>
     <!-- VIDEO -->
-    <string name="videos">Βίντεο</string>
     <string name="all_videos">Όλα τα βίντεο</string>
     <string name="not_played_yet_videos">Δεν παίχτηκε ακόμα</string>
     <string name="video_folder">Φάκελοι</string>
     <string name="movies">Ταινίες</string>
-    <string name="animes">Κινουμένων Σχέδιων</string>
     <string name="all_movies">Όλες οι ταινίες</string>
-    <string name="all_movies_format">Όλες οι ταινίες -  %d</string>
-    <string name="all_animes_format">Ταινίες κινουμένων σχεδίων -  %d</string>
     <string name="all_collections" tools:ignore="UnusedResources">Όλες οι συλλογές</string>
-    <string name="all_collections_format">Όλες οι συλλογές -  %d</string>
-    <string name="not_watched_movies_format">Δεν παρακολουθήθηκε -  %d</string>
-    <string name="not_watched_animes_format">Δεν παρακολουθήθηκε -  %d</string>
-    <string name="movies_by_alpha">Ταινίες Αλφαβητικά</string>
     <string name="movies_by_genre">Ταινίες ανά είδος</string>
-    <string name="movies_by_rating">Ταινίες ανά αξιολόγηση</string>
-    <string name="movie_collections">Συλλογές</string>
-    <string name="anime_collections">Συλλογές anime</string>
     <string name="movies_by_year">Ταινίες ανά έτος</string>
     <string name="all_tv_shows">Τηλεοπτικές σειρές</string>
-    <string name="all_tvshows">Όλες οι τηλεοπτικές σειρές</string>
-    <string name="all_animes">Όλες οι ταινίες κινουμένων σχεδίων</string>
-    <string name="all_animes_row">Όλα τα κινούμενα σχέδια</string>
-    <string name="all_animeshows">Όλες οι τηλεοπτικές σειρές κινουμένων σχεδίων</string>
-    <string name="animes_by_alpha">Ταινίες κινουμένων σχεδίων αλφαβητικά</string>
-    <string name="animes_by_genre">Ταινίες κινουμένων σχεδίων ανά είδος</string>
-    <string name="animes_by_rating">Ταινίες κινουμένων σχεδίων ανα αξιολόγηση</string>
-    <string name="animes_by_year">Ταινίες κινουμένων σχεδίων ανα έτος</string>
-    <string name="all_tvshows_format">Όλες οι τηλεοπτικές σειρές -  %d</string>
-    <string name="not_watched_tvshows_format">Δεν παρακολουθήθηκε -  %d</string>
-    <string name="all_animeshows_format">Τηλεοπτικές σειρές κινούμενων σχεδίων -  %d</string>
-    <string name="not_watched_animeshows_format">Δεν παρακολουθήθηκε -  %d</string>
-    <string name="all_seasons">Όλοι οι κύκλοι</string>
-    <string name="tvshows_by_alpha">Τηλεοπτικές σειρές αλφαβητικά</string>
-    <string name="tvshows_by_genre">Τηλεοπτικές σειρές ανά είδος</string>
-    <string name="tvshows_by_rating">Τηλεοπτικές σειρές ανα αξιολόγηση</string>
-    <string name="animation_shows_by_alpha">Τηλεοπτικές σειρές κινούμενων σχεδίων αλφαβητικά</string>
-    <string name="episodes_by_date">Επεισόδια ανά ημερομηνία</string>
-    <string name="date_view_week">Εβδομάδα</string>
-    <string name="date_view_month">Μήνας</string>
-    <string name="date_view_year">Χρονιά</string>
     <string name="all_movies_and_tv_shows">Ταινίες και τηλεοπτικές σειρές</string>
     <string name="non_scraped_videos">Βίντεο απο τα οποία δεν έχουν ανακτηθεί πληροφορίες</string>
-    <string name="non_scraped_videos_format">Βίντεο από τα οποία δεν έχουν ανακτηθεί πληροφορίες - %d</string>
     <string name="cannot_open_video">Αδυναμία ανοίγματος αυτού του βίντεο</string>
     <string name="confirm_delete">Θέλετε πραγματικά να το διαγράψετε;</string>
     <string name="deleting">Παρακαλώ περιμένετε κατά τη διαγραφή…</string>
@@ -128,7 +88,6 @@
     <string name="remote_resume">Απομακρυσμένη συνέχιση</string>
     <string name="bookmark">Σελιδοδείκτης</string>
     <string name="delete">Διαγραφή</string>
-    <string name="confirm_delete_short">Επιβεβαίωση διαγραφής</string>
     <string name="delete_resume">Διαγραφή συνέχισης</string>
     <string name="mark_as_watched">Σήμανση ως προβληθέν</string>
     <string name="mark_as_not_watched">Σήμανση ως μη προβληθέν</string>
@@ -136,13 +95,7 @@
     <string name="scrap_remove">Αφαίρεση πληροφοριών</string>
     <string name="scrap_remove_short">Αφαίρεση</string>
     <!-- for small screens -->
-    <string name="scrap_change">Αλλαγή πληροφοριών όλων των επεισοδίων</string>
     <string name="scrap_series_change">Αλλαγή πληροφοριών σειράς</string>
-    <string name="scrap_change_confirmation">Αλλαγή όλων των επεισοδίων από\n\t\"%1$s\"\nσε\n\t\"%2$s\";</string>
-    <string name="scrap_change_title">Τροποποίηση όλων των επεισοδίων</string>
-    <string name="scrap_change_initializing">Αρχικοποίηση…</string>
-    <string name="scrap_change_finalizing">Οριστικοποίηση…</string>
-    <string name="scrap_get_title">Ανάκτηση πληροφοριών</string>
     <!-- Generic strings for Movies or TV shows -->
     <string name="scrap_director">Σκηνοθέτης</string>
     <string name="scrap_writer">Σεναριογράφος</string>
@@ -153,27 +106,18 @@
     <string name="scrap_year">Χρονιά</string>
     <string name="scrap_year_format">Χρονιά: %d</string>
     <string name="scrap_studio">Στούντιο</string>
-    <string name="scrap_plot">Υπόθεση</string>
-    <string name="scrap_trailer">Τρέιλερ</string>
     <string name="scrap_cast">Πρωταγωνιστές</string>
     <string name="scrap_cast_format">Πρωταγωνιστές: %s</string>
     <string name="scrap_genre">Είδος</string>
-    <string name="scrap_genre_title">Είδη</string>
     <string name="scrap_aired">Προβλήθηκε</string>
     <string name="scrap_aired_format">Προβλήθηκε: %s</string>
     <!-- Specific strings for TV shows -->
     <string name="episode_name">Επεισόδιο</string>
     <string name="episode_season">Σεζόν</string>
-    <string name="episode_specials">Σπέσιαλ</string>
     <string name="episode_identification" tools:ignore="PluralsCandidate">Σεζόν %1$d Επεισόδιο %2$d</string>
     <string name="season_identification">%1$dος/-ός κύκλος</string>
     <string name="next_episode">Επόμενο επεισόδιο</string>
     <string name="list_episodes">Λίστα επεισοδίων</string>
-    <string name="how_to_mark_season_watched">Κάντε κλικ σε έναν κύκλο για να επισημάνετε ότι όλα τα επεισόδια παρακολουθήθηκαν ή δεν παρακολουθήθηκαν</string>
-    <string name="how_to_unindex_season">Κάντε κλικ σε έναν κύκλο για να αφαιρέσετε όλα τα επεισόδια από τη βιβλιοθήκη</string>
-    <string name="how_to_delete_season">Κάντε κλικ σε έναν κύκλο για να αφαιρέσετε όλα τα επεισόδια</string>
-    <string name="no_episode_watched">Επεισόδια που δεν έχουν παρακολουθεί</string>
-    <string name="all_episodes_watched">Όλα τα επεισόδια που παρακολουθήθηκαν</string>
     <plurals name="n_episodes_watched">
         <item quantity="one">%d επεισόδια που παρακολουθήθηκαν</item>
         <item quantity="other">%d επεισόδια προκλήθηκαν</item>
@@ -225,11 +169,7 @@
     <string name="you_have_no_video">Δεν υπάρχουν βίντεο</string>
     <string name="you_have_no_video_yet">Αναζήτηση για βίντεο&#8230;</string>
     <string name="you_have_no_movies">Δεν υπάρχουν ταινίες</string>
-    <string name="you_have_no_animes">Δεν υπάρχουν ταινίες κινουμένων σχεδίων</string>
-    <string name="you_have_no_movie_collections">Καμία συλλογή</string>
-    <string name="you_have_no_anime_collections">Δεν υπάρχουν συλλογές anime</string>
     <string name="you_have_no_tv_shows">Δεν υπάρχουν τηλεοπτικές σειρές</string>
-    <string name="you_have_no_anime_shows">Δεν υπάρχουν τηλεοπτικές εκπομπές κινουμένων σχεδίων</string>
     <string name="you_have_no_non_scraped_videos">Βίντεο απο τα οποία δεν έχουν ανακτηθεί πληροφορίες</string>
     <plurals name="Nmovies">
         <item quantity="one">1 ταινία</item>
@@ -248,8 +188,6 @@
     <!-- Media Center -->
     <string name="mediacenterlabel">Κέντρο Πολυμέσων</string>
     <string name="view_mode">Λειτουργία προβολής</string>
-    <string name="switch_to_list">Λίστα</string>
-    <string name="switch_to_grid">Πλέγμα</string>
     <!-- VideoPlayer -->
     <string name="player_track">Κομμάτι</string>
     <string name="player_loading_video">Φόρτωση βίντεο\u2026</string>
@@ -283,8 +221,6 @@
     <string name="pref_audio_filt_title">Ενίσχυση Ήχου</string>
     <string name="pref_audio_filt_night_mode">Νυχτερινή Λειτουργία</string>
     <string name="ui_mode_auto">Αυτόματα</string>
-    <string name="ui_mode_tv">Τηλεόραση</string>
-    <string name="ui_mode_normal">Tablet/Τηλέφωνο</string>
     <string name="pref_s3d_mode_title">Λειτουργία 3D</string>
     <string name="pref_s3d_mode_entry_sbs">Σε παράθεση</string>
     <string name="pref_s3d_mode_entry_topbottom">Πάνω και Κάτω</string>
@@ -363,7 +299,6 @@
     <string name="subtitles_wizard_add_files">Μπορείτε να αντιγράψετε περισσότερα αρχεία υποτίτλων σε αυτόν το φάκελο για να τα συσχετίσετε με αυτό το βίντεο.</string>
     <string name="subtitles_wizard_help">Επιλέξτε οποιοδήποτε από τα διαθέσιμα αρχεία υποτίτλων για να το συσχετίσετε με το βίντεο %s. Το αρχείο θα μετονομαστεί για να ταιριάζει με το όνομα του βίντεο.</string>
     <string name="subtitles_wizard_empty_list_help">Δε βρέθηκαν αρχεία υποτίτλων. Πρέπει να αντιγράψετε πρώτα ένα ή περισσότερα αρχεία υποτίτλων σε αυτόν το φάκελο για να τα συσχετίσετε με το βίντεο %s.</string>
-    <string name="subtitles_wizard_cache">Κρυφή μνήμη</string>
     <!-- Subloader -->
     <string name="get_subtitles_online">Λήψη υποτίτλων από το διαδίκτυο</string>
     <string name="toast_subloader_service_unreachable">διακοπή της υπηρεσίας web υπότιτλων</string>
@@ -419,11 +354,9 @@
     <string name="ftp_shortcuts">Συντομεύσεις FTP</string>
     <string name="add_to_indexed_folders">Φάκελος ευρετηρίου</string>
     <string name="add_to_library">Προσθήκη στη βιβλιοθήκη</string>
-    <string name="add_all_items_to_library">Προσθήκη όλων των βίντεο στη βιβλιοθήκη αμέσως;</string>
     <string name="invalid_host">Μη έγκυρη μορφή διεύθυνσης κεντρικού υπολογιστή</string>
     <string name="invalid_port">Μη έγκυρη μορφή θύρας</string>
     <string name="invalid_path">Μη έγκυρη μορφή διαδρομής</string>
-    <string name="shortcut_folder_added">Ο φάκελος %s προστέθηκε ως συντόμευση</string>
     <string name="indexed_folder_added">Ο φάκελος %s προστέθηκε στη βιβλιοθήκη</string>
     <string name="remove_from_indexed_folders">Αφαίρεση από τη βιβλιοθήκη</string>
     <string name="indexed_folder_removed">Ο φάκελος %s αφαιρέθηκε από τη βιβλιοθήκη</string>
@@ -432,9 +365,6 @@
     <string name="indexed_folders_list_empty_network">Δεν υπάρχουν φάκελοι δικτύου προς το παρόν ευρετηριασμένοι.</string>
     <string name="open_indexed_folder">"Άνοιγμα"</string>
     <string name="rescan_indexed_folders">Επανασάρωση όλων των φακέλων ευρετηρίου</string>
-    <string name="last_rescan_never">Ποτέ</string>
-    <string name="upnp_indexing_warning_title">Ευρετήριο UPnP</string>
-    <string name="upnp_indexing_warning_message">Η ευρετηρίαση UPnP δεν επιτρέπει τόσες λειτουργίες όσες η ευρετηρίαση SMB.\nΣυνιστάται η ευρετηρίαση ενός φακέλου SMB, εάν το υποστηρίζει ο διακομιστής ή ο υπολογιστής σας.\n</string>
     <string name="ssh_remote_address">Απομακρυσμένη διεύθυνση</string>
     <string name="ssh_port">Port</string>
     <string name="ssh_password">Κωδικόs Πρόσβασης</string>
@@ -516,8 +446,6 @@
     <string name="ui_language_title">Επιλογή γλώσσας διεπαφής</string>
     <string name="UiLang_title">Γλώσσα περιβάλλοντος χρήστη</string>
     <string name="UiLang_summary">Επιλέξτε τη γλώσσα της εφαρμογής. Επιλέξτε Σύστημα για επιλογή της γλώσσας συστήματος</string>
-    <string name="ui_mode_title">Περιβάλλον χρήστη</string>
-    <string name="ui_mode_summary">Επιλέξτε μεταξύ TV και Tablet/Phone UI</string>
     <string name="theme_selection_title">Χρωματικό θέμα</string>
     <string name="theme_selection_summary">Επιλέξτε το προτιμώμενο θέμα χρωμάτων</string>
     <string name="theme_blue">Μπλε</string>
@@ -570,7 +498,6 @@
     <string name="help_overlay_network_indexing_text1">Πατήστε αυτό το στοιχείο μενού για να ενσωματώσετε το περιεχόμενο αυτού του φακέλου και των υποφακέλών του στη βιβλιοθήκη βίντεο.</string>
     <string name="help_overlay_network_indexing_text2">Θα σας επιτρέψει να λάβετε αφίσες και περιγραφές για τις ταινίες και τηλεοπτικές εκπομπές.</string>
     <string name="help_overlay_scraper_text">Πατήστε εδώ για να αναζητήσετε αφίσες και περιγραφές online για τα βίντεό σας. </string>
-    <string name="help_overlay_network_shortcut_text1_lb">Χρησιμοποιήστε το κουμπί + για την προσθήκη αυτού του φακέλου ως συντόμευση δικτύου και έχετε την επιλογή να προσθέσετε το περιεχόμενό του και των υποφακέλών του στη βιβλιοθήκη βίντεο.</string>
     <string name="new_videos_count">Νέα βίντεο: %d</string>
     <string name="new_videos_scrape_message">Έχετε νέα βίντεο για τα οποία δεν υπάρχουν πληροφορίες και αφίσες ακόμα.</string>
     <string name="network_bookmarks">Συνέχιση σημείων και σελιδοδεικτών θέσης στο δίκτυο</string>
@@ -608,7 +535,6 @@
     <string name="sort_mode">Λειτουργία ταξινόμησης</string>
     <string name="sort_by_name_asc">Ταξινόμηση κατά όνομα (α - ω)</string>
     <string name="sort_by_name_desc">Ταξινόμηση κατά όνομα (ω - α)</string>
-    <string name="sort_by_release_date_desc">Ταξινόμηση κατά ημερομηνία κυκλοφορίας (νεότερη πρώτα)</string>
     <string name="sort_by_year_asc">Ταξινόμηση ανά έτος (πρώτα το παλαιότερο)</string>
     <string name="sort_by_year_desc">Ταξινόμηση ανά έτος (πρώτα τα νεότερα)</string>
     <string name="sort_by_date_asc">Ταξινόμηση κατά ημερομηνία (πρώτα τα παλαιότερα)</string>
@@ -620,10 +546,8 @@
     <string name="sort_by_rating_asc">Ταξινόμηση κατά βαθμολογία (πρώτα το καλύτερο)</string>
     <string name="sort_by_date_added_desc">Ταξινόμηση κατά ημερομηνία προσθήκης (πρώτα το νεότερο)</string>
     <string name="sort_by_date_added_asc">Ταξινόμηση κατά ημερομηνία προσθήκης (πρώτα η παλαιότερη)</string>
-    <string name="sort_by_date_played_desc">Ταξινόμηση κατά ημερομηνία αναπαραγωγής (πρώτα το νεότερο)</string>
     <string name="sort_by_date_premiered_desc">Ταξινόμηση κατά ημερομηνία πρεμιέρας (πρώτα τα νεότερα)</string>
     <string name="sort_by_date_premiered_asc">Ταξινόμηση κατά ημερομηνία πρεμιέρας (πρώτα η παλαιότερη)</string>
-    <string name="sort_by_date_aired_desc">Ταξινόμηση κατά ημερομηνία προβολής (πρώτα το νεότερο)</string>
     <string name="sort_by_recently_added_episode_desc">Πρώτα τα επεισόδια που προστέθηκαν πρόσφατα</string>
     <string name="sort_by_size_asc">Ταξινόμηση κατά μέγεθος (μικρότερη πρώτα)</string>
     <string name="sort_by_size_desc">Ταξινόμηση κατά μέγεθος (μεγαλύτερο πρώτα)</string>
@@ -667,31 +591,9 @@
     <string name="reset_brightness_on_start_summary">Απομνημόνευση της τελευταίας ρύθμισης φωτεινότητας κατά το άνοιγμα της εφαρμογής. Απενεργοποιήστε για να χρησιμοποιήσετε τη φωτεινότητα του συστήματος.</string>
     <string name="hide_controls_on_pause">Απόκρυψη στοιχείων ελέγχου κατά την παύση.</string>
     <string name="hide_controls_on_pause_summary">Απόκρυψη στοιχείων ελέγχου προγράμματος αναπαραγωγής μετά από 5 δευτερόλεπτα όταν το βίντεο είναι σε παύση.</string>
-    <string name="preferences_leanback_user_interface">Περιβάλλον Χρήστη Τηλεόρασης</string>
-    <string name="preferences_separate_animation_from_movies_summary">Επιλέξτε για να διαχωρίσετε τα βίντεο κινούμενων σχεδίων από ταινίες και τηλεόραση σε χωριστή σειρά</string>
-    <string name="preferences_separate_animation_from_movies">Διαχωρίσετε τα βίντεο κινούμενων σχεδίων από ταινίες και τηλεόραση</string>
-    <string name="preferences_show_watching_up_next_row_summary">Επιλέξτε για να εμφανίσετε μια γραμμή με την τρέχουσα παρακολούθηση και τα επόμενα βίντεο</string>
-    <string name="preferences_show_watching_up_next_row">Εμφάνιση γραμμής τρέχον/επόμενο</string>
-    <string name="preferences_show_last_added_row_summary">Επιλέξτε για να εμφανίσετε μια γραμμή με τα τελευταία σας μέσα</string>
-    <string name="preferences_show_last_added_row">Εμφάνιση γραμμής προσφάτως προστεθέντων</string>
-    <string name="preferences_show_last_played_row_summary">Επιλέξτε για να εμφανίσετε μια γραμμή με τα τελευταία μέσα που έχετε παίξει</string>
-    <string name="preferences_show_last_played_row">Εμφάνιση σειράς της τελευταίας αναπαραγωγής</string>
-    <string name="preferences_reset_last_played_row">Επαναφορά σειράς της τελευταίας αναπαραγωγής</string>
     <string name="reset_last_played_row_in_progress">Επαναφέρεται η σειράς της τελευταίας αναπαραγωγής</string>
     <string name="pref_smart_recently_rows_title">Έξυπνες πρόσφατες κατηγορίες</string>
     <string name="pref_declutter_home_rows_summary">Εμφάνιση μόνο περιεχομένου χωρίς παρακολούθηση στην πρόσφατη προσθήκη και αποφυγή διπλότυπων στην πρόσφατη αναπαραγωγή</string>
-    <string name="preferences_show_all_movies_row_summary">Επιλέξτε για να εμφανίσετε μια γραμμή με όλες τις ταινίες σας αντί για τη σειρά των κατηγοριών ταινιών</string>
-    <string name="preferences_show_all_movies_row">Εμφάνιση γραμμής όλων των ταινιών</string>
-    <string name="preferences_movie_sort_order_summary">Επιλέξτε τη σειρά ταξινόμησης της γραμμής όλων των ταινιών</string>
-    <string name="preferences_movie_sort_order_title">Σειρά ταξινόμησης γραμμής όλων των ταινιών</string>
-    <string name="preferences_show_all_tv_shows_row_summary">Επιλέξτε για να εμφανίσετε μια γραμμή με όλες τις τηλεοπτικές σας εκπομπές αντί για τη σειρά κατηγοριών τηλεοπτικών εκπομπών</string>
-    <string name="preferences_show_all_tv_shows_row">Εμφάνιση σειράς όλων των τηλεοπτικών εκπομπών</string>
-    <string name="preferences_tv_show_sort_order_summary">Επιλέξτε τη σειρά ταξινόμησης της σειράς όλων των τηλεοπτικών εκπομπών</string>
-    <string name="preferences_tv_show_sort_order_title">Σειρά ταξινόμησης της γραμμής όλων των τηλεοπτικών εκπομπών</string>
-    <string name="preferences_show_all_animes_row_summary">Επιλέξτε για να εμφανίσετε μια γραμμή με όλες τις ταινίες κινουμένων σχεδίων αντί για τη σειρά των κατηγοριών κινουμένων σχεδίων</string>
-    <string name="preferences_show_all_animes_row">Εμφάνιση σειράς όλων των κινούμενων σχεδίων</string>
-    <string name="preferences_anime_sort_order_summary">Επιλέξτε τη σειρά ταξινόμησης όλων των κινούμενων σχεδίων</string>
-    <string name="preferences_anime_sort_order_title">Σειρά ταξινόμησης όλων των κινούμενων σχεδίων</string>
     <string name="codepage_title">Κωδικοποίηση υποτίτλων</string>
     <string name="codepage_summary">Ορίστε την κωδικοποίηση που χρησιμοποιείται στους υπότιτλους κειμένου</string>
     <string name="codepage_default">Γλώσσα συσκευής %s</string>
@@ -772,71 +674,16 @@
     
     <string name="show_all">Όλα τα βίντεο</string>
     <string name="hide_seen">Δεν έχει προβληθεί</string>
-    <string name="search_results">Αποτελέσματα αναζήτησης</string>
-    <string name="no_results_found">Δεν βρέθηκαν αποτελέσματα.</string>
-    <string name="no_results_found_show_helper">Για τηλεοπτική εκπομπή, καθορίστε σεζόν και επεισόδιο, όπως \"S01E01\"</string>
-    <string name="leanback_video_info_custom_search_file_hint">"Τίτλος ταινίας ή σειράς S01E01"</string>
-    <string name="activate_private_mode">Ενεργοποίηση ιδιωτικής λειτουργίας</string>
-    <string name="deactivate_private_mode">Απενεργοποίηση ιδιωτικής λειτουργίας</string>
-    <string name="private_mode_is_on">Η ιδιωτική λειτουργία είναι ενεργή</string>
-    <string name="private_mode_is_off">Η ιδιωτική λειτουργία είναι ανενεργή</string>
-    <string name="private_mode">Ιδιωτική λειτουργία</string>
-    <string name="private_mode_description">Όταν βρίσκεστε σε ιδιωτική λειτουργία, τα ακόλουθα χαρακτηριστικά είναι απενεργοποιημένα:\n
-        - Αυτόματο ευρετηρίο και αυτόματη απόσυρση των βίντεο που παίχτηκαν\n
-        - Πρόσφατα\n
-        - Συνέχιση σημείου\n
-        - Συγχρονισμός Trakt</string>
-    <string name="dont_show_again">Να μην εμφανιστεί ξανά</string>
     <string name="leanback_browsing" comment="header for network, internal, usb, sdcard">Δίκτυο &amp; Αρχεία</string>
-    <string name="leanback_subtitles_integrated">Ενσωματωμένοι</string>
-    <string name="leanback_subtitles_external">Εξωτερικοί</string>
-    <string name="leanback_posters_header">Αφίσες</string>
-    <string name="leanback_season_posters_header">Αφίσες της σεζόν</string>
-    <string name="leanback_backdrops_header">Φόντο</string>
-    <string name="leanback_tvshow_backdrops_header">Υπόβαθρα της τηλεοπτικής εκπομπής</string>
-    <string name="leanback_poster_changed">Η αφίσα έχει αλλάξει</string>
-    <string name="leanback_backdrop_changed">Το φόντο έχει αλλάξει</string>
-    <string name="leanback_weblinks_header">Σύνδεσμοι</string>
-    <string name="leanback_action_more_details">Περισσότερες λεπτομέρειες</string>
     <string name="leanback_scrap">Λήψη πληροφοριών</string>
-    <string name="leanback_scrap_choose_the_description">Επιλογή πληροφοριών</string>
-    <string name="leanback_scrap_choose_the_description_for">"Επιλέξτε πληροφορίες για το \"%s\""</string>
-    <string name="leanback_scrap_searching_tvshow_hint">Όνομα της τηλεοπτικής εκπομπής</string>
-    <string name="leanback_unscrap">@string/scrap_remove</string>
-    <string name="leanback_legacy_ui">Παλαιού τύπου διεπαφή</string>
-    <string name="leanback_hint_long_press_on_back">HINT: παρατεταμένο πάτημα στο πλήκτρο BACK κλείνει το πρόγραμμα περιήγησης αρχείων</string>
     <string name="leanback_archos_video_webview">Nova Video WebView</string>
     <string name="file_access_error">Δεν ήταν δυνατή η πρόσβαση στο αρχείο</string>
-    <string name="always_leanback_on_tv">Εκκίνηση πάντα στη διεπαφή τηλεόρασης</string>
-    <string name="always_leanback_on_tv_summary">Η εφαρμογή ξεκινά πάντα με το περιβάλλον χρήστη της τηλεόρασης. Απενεργοποιήστε τη ρύθμιση αυτή αν θέλετε να ξεκινά με το κλασικό περιβάλλον χρήστη στην τηλεόρασή σας.</string>
     <string name="interface_size">Μέγεθος διεπαφής</string>
-    <string name="interface_size_summary">Αλλάξτε αυτό σε περίπτωση που το περιβάλλον χρήστη είναι πολύ μικρό ή πολύ μεγάλο</string>
     <string name="interface_size_very_small">Πολύ μικρό (mdpi)</string>
     <string name="interface_size_small">Μικρό (hdpi)</string>
     <string name="interface_size_standard">Κανονικό (xhdpi)</string>
     <string name="interface_size_large">Μεγάλο (xxhdpi)</string>
     <string name="rescan">Επανασάρωση</string>
-    <string name="rescan_description">Επανασάρωση φακέλων ευρετηρίου για προσθήκη νέου περιεχομένου στη βιβλιοθήκη</string>
-    <string name="rescan_now">Επανασάρωση τώρα</string>
-    <string name="rescan_now_description">Χειροκίνητη επανασάρωση</string>
-    <string name="rescan_select_shares">Επιλογή συντομεύσεων</string>
-    <string name="rescan_select_shares_description">Επιλέξτε συντομεύσεις δικτύου που θα επανασαρωθούν αυτόματα</string>
-    <string name="rescan_error_wifi_info_standby">Το WiFi φαίνεται να είναι απενεργοποιημένο σε κατάσταση αναμονής. Για να εξασφαλίσετε την επιτυχία της αυτόματης επανασάρωσης, ορίστε το WiFi ενεργό σε κατάσταση αναμονής.</string>
-    <string name="rescan_error_wifi">Σφάλμα: Το WiFi δεν ήταν ενεργοποιημένο κατά την επανασάρωση</string>
-    <string name="rescan_error_wifi_click_for_more_info">Πατήστε εδώ για περισσότερες πληροφορίες</string>
-    <string name="rescan_error_server">Σφάλμα: αδύνατη η πρόσβαση στο διακομιστή</string>
-    <string name="scan_running">Η σάρωση εκτελείται</string>
-    <string name="scheduled_rescan">Προγραμματισμένη επανασάρωση</string>
-    <string name="scheduled_rescan_period">Περίοδος επανασάρωσης</string>
-    <string name="scheduled_rescan_period_no">Καμία</string>
-    <string name="scheduled_rescan_period_once_a_day">Μία φορά την ημέρα</string>
-    <string name="scheduled_rescan_period_twice_a_day">Δύο φορές την ημέρα</string>
-    <string name="scheduled_rescan_period_every_six_hours">Κάθε 6 ώρες</string>
-    <string name="scheduled_rescan_period_every_two_hours">Κάθε 2 ώρες</string>
-    <string name="scheduled_rescan_period_every_hour">Κάθε ώρα</string>
-    <string name="scheduled_rescan_time">Χρόνος επανασάρωσης</string>
-    <string name="rescan_when_opening_application">Επανασάρωση κατά το άνοιγμα της εφαρμογής</string>
-    <string name="last_rescan_occured">Τελευταία επανασάρωση πραγματοποιήθηκε:</string>
     <string name="error_permission_display_over_apps">Η λειτουργία παραθύρου χρειάζεται ειδικά δικαιώματα για να εμφανίζεται μπροστά από άλλες εφαρμογές. Παρακαλούμε, παραχωρήστε στο Nova Video Player αυτό το δικαίωμα για εναλλαγή σε λειτουργία παραθύρου.</string>
     <string name="drawer_open">draweropen</string>
     <string name="drawer_close">drawer_close</string>
@@ -892,7 +739,6 @@
     <string name="add_to_list">Προσθήκη σε λίστα</string>
     <string name="no_resume_available">Επι του παρόντος δεν υπάρχει δυνατότητα συνέχισης</string>
     <string name="no_list_detected">Δεν εντοπίστηκε καμία λίστα. Η λίστα μπορεί να δημιουργηθεί με την προσθήκη νέων στοιχείων απευθείας από πληροφορίες βίντεο, ή μπορεί να συγχρονιστεί με το λογαριασμό σας στο Trakt.</string>
-    <string name="not_available_during_media_scanning">Μη διαθέσιμο κατά τη σάρωση πολυμέσων.</string>
     <string name="remove_from_list">Αφαίρεση από τη λίστα</string>
     <string name="warning_swdec">Προειδοποίηση: η αποκωδικοποίηση υλικού απενεργοποιήθηκε!</string>
     <string name="list_title">Τίτλος λίστας</string>
@@ -922,10 +768,6 @@
     <string name="s_commentary">σχολιασμός</string>
     <string name="s_lyrics">στίχοι</string>
     <string name="s_karaoke">καραόκε</string>
-    <string name="ui_choice_title">Φαίνεται ότι χρησιμοποιείτε το Nova Video Player σε μια τηλεόραση.\nΑν όντως συμβαίνει αυτό, σας συνιστούμε να χρησιμοποιήσετε το νέο περιβάλλον εργασίας χρήστη της τηλεόρασης</string>
-    <string name="ui_choice_tv">Διεπαφή τηλεόρασης</string>
-    <string name="ui_choice_tablet">Διεπαφή ταμπλέτας</string>
-    <string name="ui_choice_help">Μπορείτε να αλλάξετε την επιλογή σας στις ρυθμίσεις της εφαρμογής αργότερα</string>
     <string name="workgroup">Ομάδα εργασίας</string>
     <!-- ===== Subtitle settings panel ===== -->
     <string name="subtitle_sample_text">\"δείγμα\"</string>

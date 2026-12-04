@@ -43,28 +43,21 @@
     <!--The fast scroll thumb will show one character from this string depending on the position in the list -->
     <string name="fast_scroll_alphabet"> АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ</string>
     <!-- The string used in file/folder infos dialog. -->
-    <string name="video_sources">Источники</string>
     <!-- Infos dialog tabs -->
-    <string name="info_tab_file">Информация о файле</string>
     <string name="info_menu_backdrop_select">Выбрать другой фон</string>
     <string name="info_menu_series_backdrop_select">Выбрать другой фон</string>
     <string name="info_menu_poster_select">Выбрать другой постер</string>
     <string name="info_menu_series_poster_select">Выбрать другой постер</string>
     <!-- COVER ROLL -->
-    <string name="watching_up_next">Смотрю/Следующий</string>
     <string name="recently_added">Добавленные</string>
     <string name="recently_added_videos">Добавленные</string>
     <string name="recently_played">Просмотренные</string>
     <string name="recently_played_videos">Просмотренные</string>
-    <string name="new_and_unwatched">Новые видео</string>
     <string name="new_and_unwatched_videos">Новые видео</string>
-    <string name="keep_watching">Продолжить просмотр</string>
     <string name="keep_watching_videos">Продолжить просмотр</string>
     <string name="video_lists">Плейлисты</string>
     <!-- The string used in main storage list -->
     <string name="external_storage" tools:ignore="UnusedResources">Внешн.</string>
-    <string name="internal_storage">Внутр.</string>
-    <string name="network_storage">Сеть</string>
     <string name="sd_card_storage">Карта SD</string>
     <string name="usb_host_storage">Внешний диск</string>
     <string name="other_storage">Хранилище файлов</string>
@@ -76,47 +69,15 @@
     <string name="network_cling">UPNP (Экспериментальный)</string>
     <string name="root_storage">Bнутреннее хранилище</string>
     <!-- VIDEO -->
-    <string name="videos">Видео</string>
     <string name="all_videos">Все видео</string>
     <string name="not_played_yet_videos">Еще нет просмотров</string>
     <string name="video_folder">Папки</string>
     <string name="movies">Фильмы</string>
-    <string name="animes">Мультфильмы</string>
     <string name="all_movies">Все фильмы</string>
-    <string name="all_movies_format">Фильмы - %d</string>
-    <string name="all_animes_format">Мультфильмы - %d</string>
     <string name="all_collections" tools:ignore="UnusedResources">Коллекции</string>
-    <string name="all_collections_format">Коллекции - %d</string>
-    <string name="not_watched_movies_format">Не просмотрено - %d</string>
-    <string name="not_watched_animes_format">Не просмотрено - %d</string>
-    <string name="movies_by_alpha">Фильмы по алфавиту</string>
     <string name="movies_by_genre">Фильмы по жанру</string>
-    <string name="movies_by_rating">Фильмы по рейтингу</string>
-    <string name="movie_collections">Коллекции</string>
-    <string name="anime_collections">Коллекции</string>
     <string name="movies_by_year">Фильмы по году</string>
     <string name="all_tv_shows">Сериалы</string>
-    <string name="all_tvshows">Все сериалы</string>
-    <string name="all_animes">Все мультфильмы</string>
-    <string name="all_animes_row">Все мультфильмы</string>
-    <string name="all_animeshows">Все мультсериалы</string>
-    <string name="animes_by_alpha">Мультфильмы по алфавиту</string>
-    <string name="animes_by_genre">Мультфильмы по жанру</string>
-    <string name="animes_by_rating">Мультфильмы по рейтингу</string>
-    <string name="animes_by_year">Мультфильмы по году</string>
-    <string name="all_tvshows_format">Сериалы - %d</string>
-    <string name="not_watched_tvshows_format">Не просмотрено - %d</string>
-    <string name="all_animeshows_format">Мультсериалы - %d</string>
-    <string name="not_watched_animeshows_format">Не просмотрено -  %d</string>
-    <string name="all_seasons">Все сезоны</string>
-    <string name="tvshows_by_alpha">Сериалы по алфавиту</string>
-    <string name="tvshows_by_genre">Сериалы по жанру</string>
-    <string name="tvshows_by_rating">Сериалы по рейтингу</string>
-    <string name="animation_shows_by_alpha">Мультсериалы по алфавитному порядку</string>
-    <string name="episodes_by_date">Серии по дате</string>
-    <string name="date_view_week">Неделя</string>
-    <string name="date_view_month">Месяц</string>
-    <string name="date_view_year">Год</string>
     <string name="all_movies_and_tv_shows">Фильмы и сериалы</string>
     <string name="non_scraped_videos">Нераспознанные видео</string>
     <string name="cannot_open_video">Невозможно открыть это видео</string>
@@ -127,7 +88,6 @@
     <string name="remote_resume">Продолжить</string>
     <string name="bookmark">Закладка</string>
     <string name="delete">Удалить</string>
-    <string name="confirm_delete_short">Подтвердить удаление</string>
     <string name="delete_resume">Отклонить продолжение</string>
     <string name="mark_as_watched">Просмотрено</string>
     <string name="mark_as_not_watched">Не просмотрено</string>
@@ -135,13 +95,7 @@
     <string name="scrap_remove">Удалить информацию</string>
     <string name="scrap_remove_short">Удалить</string>
     <!-- for small screens -->
-    <string name="scrap_change">Изменить информацию всех серий</string>
     <string name="scrap_series_change">Изменить информацию о сериале</string>
-    <string name="scrap_change_confirmation">Изменить все серии с\n\t\"%1$s\"\nна\n\t\"%2$s\"?</string>
-    <string name="scrap_change_title">Изменение всех серий</string>
-    <string name="scrap_change_initializing">Инициализация…</string>
-    <string name="scrap_change_finalizing">Завершение…</string>
-    <string name="scrap_get_title">Получение данных</string>
     <!-- Generic strings for Movies or TV shows -->
     <string name="scrap_director">Режиссер</string>
     <string name="scrap_writer">Сценарист</string>
@@ -152,27 +106,18 @@
     <string name="scrap_year">Год</string>
     <string name="scrap_year_format">Год: %d</string>
     <string name="scrap_studio">Студия</string>
-    <string name="scrap_plot">Сюжет</string>
-    <string name="scrap_trailer">Трейлеры</string>
     <string name="scrap_cast">Актеры</string>
     <string name="scrap_cast_format">Актеры: %s</string>
     <string name="scrap_genre">Жанр</string>
-    <string name="scrap_genre_title">Жанры</string>
     <string name="scrap_aired">Дата выхода</string>
     <string name="scrap_aired_format">Дата выхода: %s</string>
     <!-- Specific strings for TV shows -->
     <string name="episode_name">Серия</string>
     <string name="episode_season">Сезон</string>
-    <string name="episode_specials">Спецвыпуски</string>
     <string name="episode_identification" tools:ignore="PluralsCandidate">Сезон %1$d Серия %2$d</string>
     <string name="season_identification">Сезон %1$d</string>
     <string name="next_episode">Следующая серия</string>
     <string name="list_episodes">Список серий</string>
-    <string name="how_to_mark_season_watched">Нажмите на сезон, чтобы отметить все его серии просмотренными или непросмотренными</string>
-    <string name="how_to_unindex_season">Нажмите на сезон, чтобы удалить все его серии из библиотеки</string>
-    <string name="how_to_delete_season">Нажмите на сезон, чтобы удалить все его серии</string>
-    <string name="no_episode_watched">Серии не просмотрены</string>
-    <string name="all_episodes_watched">Все серии просмотрены</string>
     <plurals name="n_episodes_watched">
         <item quantity="one">%d эпизод просмотрен</item>
         <item quantity="few">%d эпизода просмотрено</item>
@@ -226,11 +171,7 @@
     <string name="you_have_no_video">Нет видео</string>
     <string name="you_have_no_video_yet">Поиск видео&#8230;</string>
     <string name="you_have_no_movies">Нет фильмов</string>
-    <string name="you_have_no_animes">Нет мультфильмов</string>
-    <string name="you_have_no_movie_collections">Нет коллекций</string>
-    <string name="you_have_no_anime_collections">Нет коллекций аниме</string>
     <string name="you_have_no_tv_shows">Нет сериалов</string>
-    <string name="you_have_no_anime_shows">Нет мультсериалов</string>
     <string name="you_have_no_non_scraped_videos">Нет нераспознанных видео</string>
     <plurals name="Nmovies">
         <item quantity="one">1 фильм</item>
@@ -255,8 +196,6 @@
     <!-- Media Center -->
     <string name="mediacenterlabel">Медиа-центр</string>
     <string name="view_mode">Режим</string>
-    <string name="switch_to_list">Список</string>
-    <string name="switch_to_grid">Сетка</string>
     <!-- VideoPlayer -->
     <string name="player_track">Трек</string>
     <string name="player_loading_video">Загрузка видео \u2026</string>
@@ -288,8 +227,6 @@
     <string name="pref_audio_filt_title">Усиление аудио</string>
     <string name="pref_audio_filt_night_mode">Ночной режим</string>
     <string name="ui_mode_auto">Авто</string>
-    <string name="ui_mode_tv">ТВ</string>
-    <string name="ui_mode_normal">Планшет/Телефон</string>
     <string name="pref_s3d_mode_title">Режим 3D</string>
     <string name="pref_s3d_mode_entry_sbs">Горизонтальная стереопара</string>
     <string name="pref_s3d_mode_entry_topbottom">Вертикальная стереопара</string>
@@ -368,7 +305,6 @@
     <string name="subtitles_wizard_add_files">Вы можете скопировать больше субтитров в эту папку, чтобы связать их с этим видео.</string>
     <string name="subtitles_wizard_help">Выберите любой из доступных файлов субтитров, чтобы связать его с видео %s. Файл будет переименован в соответствии с именем видео.</string>
     <string name="subtitles_wizard_empty_list_help">Файлы субтитров не найдены. Вы должны скопировать в эту папку один или несколько файлов субтитров, чтобы связать их с видео %s.</string>
-    <string name="subtitles_wizard_cache">Кэш</string>
     <!-- Subloader -->
     <string name="get_subtitles_online">Получить субтитры онлайн</string>
     <string name="toast_subloader_service_unreachable">Сервер с субтитрами недоступен</string>
@@ -422,11 +358,9 @@
     <string name="ftp_shortcuts">Ярлыки FTP</string>
     <string name="add_to_indexed_folders">Индексировать папку</string>
     <string name="add_to_library">Добавить в библиотеку</string>
-    <string name="add_all_items_to_library">Добавить все видео в библиотеку сейчас?</string>
     <string name="invalid_host">Неверный формат адреса хоста</string>
     <string name="invalid_port">Неверный формат порта</string>
     <string name="invalid_path">Неверный формат пути</string>
-    <string name="shortcut_folder_added">Папка %s добавлена как ярлык</string>
     <string name="indexed_folder_added">Папка %s добавлена в библиотеку</string>
     <string name="remove_from_indexed_folders">Удалить из библиотеки</string>
     <string name="indexed_folder_removed">Папка %s удалена из библиотеки</string>
@@ -435,9 +369,6 @@
     <string name="indexed_folders_list_empty_network">Нет индексированных сетевых папок.</string>
     <string name="open_indexed_folder">"Открыть"</string>
     <string name="rescan_indexed_folders">Пересканировать все индексированные папки</string>
-    <string name="last_rescan_never">Никогда</string>
-    <string name="upnp_indexing_warning_title">Индексация UPnP</string>
-    <string name="upnp_indexing_warning_message">Индексация UPnP имеет меньше возможностей, чем индексация SMB.\nРекомендуется индексировать папку SMB, если ваш сервер или ПК поддерживает её.\n</string>
     <string name="ssh_remote_address">Удалённый адрес</string>
     <string name="ssh_port">Порт</string>
     <string name="ssh_password">Пароль</string>
@@ -521,8 +452,6 @@
     <string name="ui_language_title">Выберите язык интерфейса</string>
     <string name="UiLang_title">Язык интерфейса</string>
     <string name="UiLang_summary">Установите язык интерфейса, или выберите использование по умолчанию для системы</string>
-    <string name="ui_mode_title">Режим пользовательского интерфейса</string>
-    <string name="ui_mode_summary">Интерфейс ТВ или Планшета/Телефона</string>
     <string name="theme_selection_title">Цветовая схема</string>
     <string name="theme_selection_summary">Выберите предпочитаемую цветовую тему</string>
     <string name="theme_blue">Синяя</string>
@@ -579,7 +508,6 @@
     <string name="help_overlay_network_indexing_text1">Нажмите эту кнопку, чтобы добавить содержимое этой папки и всех вложенных подпапок в библиотеку.</string>
     <string name="help_overlay_network_indexing_text2">Это позволит вам получить постеры и описания для фильмов и сериалов.</string>
     <string name="help_overlay_scraper_text">Нажмите на этот пункт для онлайн-поиска постеров и описания видео. </string>
-    <string name="help_overlay_network_shortcut_text1_lb">Используйте кнопку +, чтобы добавить эту папку в качестве сетевого ярлыка и иметь возможность добавить ее содержимое и содержимое ее вложенных папок в библиотеку видео.</string>
     <string name="new_videos_count">Новые видео: %d</string>
     <string name="new_videos_scrape_message">У вас есть новые видео, которые пока не имеют описания и постеров.</string>
     <string name="network_bookmarks">Возобновление воспроизведения и закладки по сети</string>
@@ -617,7 +545,6 @@
     <string name="sort_mode">Тип сортировки</string>
     <string name="sort_by_name_asc">Сортировать по имени (a - z)</string>
     <string name="sort_by_name_desc">Сортировать по имени (z - a)</string>
-    <string name="sort_by_release_date_desc">Сортировать по дате выпуска (сначала новые)</string>
     <string name="sort_by_year_asc">Сортировать по году (сначала старые)</string>
     <string name="sort_by_year_desc">Сортировать по году (сначала новые)</string>
     <string name="sort_by_date_asc">Сортировать по дате (сначала старые)</string>
@@ -629,10 +556,8 @@
     <string name="sort_by_rating_asc">Сортировать по рейтингу (сначала лучшие)</string>
     <string name="sort_by_date_added_desc">Сортировать по дате добавления (сначала новее)</string>
     <string name="sort_by_date_added_asc">Сортировать по дате добавления (сначала старые)</string>
-    <string name="sort_by_date_played_desc">Сортировать по дате воспроизведения (сначала новые)</string>
     <string name="sort_by_date_premiered_desc">Сортировать по дате премьеры (сначала новые)</string>
     <string name="sort_by_date_premiered_asc">Сортировать по дате премьеры (сначала старые)</string>
-    <string name="sort_by_date_aired_desc">Сортировать по дате показа (сначала новые)</string>
     <string name="sort_by_recently_added_episode_desc">Сначала недавно добавленные эпизоды</string>
     <string name="sort_by_size_asc">Сортировать по размеру (сначала наименьшие)</string>
     <string name="sort_by_size_desc">Сортировать по размеру (сначала наибольшие)</string>
@@ -674,31 +599,9 @@
     <string name="reset_brightness_on_start_summary">Запомнить последний использованный параметр яркости при открытии приложения. Отключите для использования яркости системы.</string>
     <string name="hide_controls_on_pause">Скрывать панель управления на паузе.</string>
     <string name="hide_controls_on_pause_summary">Скрыть управление плеером после 5 секунд при паузе видео.</string>
-    <string name="preferences_leanback_user_interface">Пользовательский интерфейс ТВ</string>
-    <string name="preferences_separate_animation_from_movies_summary">Отметьте, чтобы добавить ряд с мультфильмами и выделить их от фильмов и сериалов</string>
-    <string name="preferences_separate_animation_from_movies">Отделять мультфильмы от фильмов и сериалов</string>
-    <string name="preferences_show_watching_up_next_row_summary">Отметьте, чтобы показать ряд с видео, которое Вы смотрите</string>
-    <string name="preferences_show_watching_up_next_row">Показывать ряд «Смотрю/Следующее»</string>
-    <string name="preferences_show_last_added_row_summary">Отметьте, чтобы показать ряд с недавно добавленным видео</string>
-    <string name="preferences_show_last_added_row">Показывать ряд «Недавно добавленное»</string>
-    <string name="preferences_show_last_played_row_summary">Отметьте, чтобы показать ряд с недавно просмотренным видео</string>
-    <string name="preferences_show_last_played_row">Показывать ряд «Просмотренное»</string>
-    <string name="preferences_reset_last_played_row">Сброс ряда «Просмотренное»</string>
     <string name="reset_last_played_row_in_progress">Очистить ряд с недавно просмотренным видео</string>
     <string name="pref_smart_recently_rows_title">Умные недавние категории</string>
     <string name="pref_declutter_home_rows_summary">Показывать только непросмотренные в списке недавно добавленных и избегать дубликатов в недавно просмотренных</string>
-    <string name="preferences_show_all_movies_row_summary">Отметьте, чтобы показать ряд со всеми фильмами без разделения по категориям</string>
-    <string name="preferences_show_all_movies_row">Показывать ряд «Все фильмы»</string>
-    <string name="preferences_movie_sort_order_summary">Выберите порядок сортировки ряда «Все фильмы»</string>
-    <string name="preferences_movie_sort_order_title">Порядок сортировки ряда «Все фильмы»</string>
-    <string name="preferences_show_all_tv_shows_row_summary">Отметьте, чтобы показать ряд со всеми сериалами без разделения по категориям</string>
-    <string name="preferences_show_all_tv_shows_row">Показывать ряд «Все сериалы»</string>
-    <string name="preferences_tv_show_sort_order_summary">Выберите порядок сортировки ряда «Все сериалы»</string>
-    <string name="preferences_tv_show_sort_order_title">Порядок сортировки ряда «Все сериалы»</string>
-    <string name="preferences_show_all_animes_row_summary">Отметьте, чтобы показать ряд со всеми мультфильмами вместо ряда с мультфильмами по категориям</string>
-    <string name="preferences_show_all_animes_row">Показать ряд со всеми мультфильмами</string>
-    <string name="preferences_anime_sort_order_summary">Выберите порядок сортировки ряда с мультфильмами</string>
-    <string name="preferences_anime_sort_order_title">Порядок сортировки мультфильмов</string>
     <string name="codepage_title">Кодировка субтитров</string>
     <string name="codepage_summary">Установить кодировку субтитров</string>
     <string name="codepage_default">Язык устройства %s</string>
@@ -770,70 +673,16 @@
     <!-- Combined sign-in summary: "Signed in · <sync status>" -->
     <string name="show_all">Все видео</string>
     <string name="hide_seen">Не просмотрено</string>
-    <string name="search_results">Результаты поиска</string>
-    <string name="no_results_found">Ничего не найдено.</string>
-    <string name="no_results_found_show_helper">Для сериалов, укажите номер сезона и серии, например \"S01E01\"</string>
-    <string name="leanback_video_info_custom_search_file_hint">"НазваниеФильма или НазваниеСериала S01E01"</string>
-    <string name="activate_private_mode">Включить приватный режим</string>
-    <string name="deactivate_private_mode">Отключить приватный режим</string>
-    <string name="private_mode_is_on">Приватный режим включен</string>
-    <string name="private_mode_is_off">Приватный режим выключен</string>
-    <string name="private_mode">Приватный режим</string>
-    <string name="private_mode_description">В приватном режиме, отключены следующие функции:\n
-        - Индексирование и получение информации о просматриваемых видео\n
-        - Список недавно просмотренного\n
-        - Воспроизведение с момента остановки\n
-        - Синхронизация с Trakt</string>
-    <string name="dont_show_again">Не показывать снова</string>
     <string name="leanback_browsing" comment="header for network, internal, usb, sdcard">Сеть и файлы</string>
-    <string name="leanback_subtitles_integrated">Встроенные</string>
-    <string name="leanback_subtitles_external">Внешние</string>
-    <string name="leanback_posters_header">Постеры</string>
-    <string name="leanback_season_posters_header">Постеры сезона</string>
-    <string name="leanback_backdrops_header">Фоны</string>
-    <string name="leanback_tvshow_backdrops_header">Фоны сериала</string>
-    <string name="leanback_poster_changed">Постер изменен</string>
-    <string name="leanback_backdrop_changed">Фон изменен</string>
-    <string name="leanback_weblinks_header">Ссылки</string>
-    <string name="leanback_action_more_details">Подробнее</string>
     <string name="leanback_scrap">Получить информацию</string>
-    <string name="leanback_scrap_choose_the_description">Выбрать информацию</string>
-    <string name="leanback_scrap_choose_the_description_for">"Выберите описание для \"%s\""</string>
-    <string name="leanback_scrap_searching_tvshow_hint">Название сериала</string>
-    <string name="leanback_unscrap">@string/scrap_remove</string>
-    <string name="leanback_legacy_ui">Устаревший интерфейс</string>
-    <string name="leanback_hint_long_press_on_back">ПОДСКАЗКА: долгое нажатие на кнопку НАЗАД закрывает файловый браузер</string>
     <string name="leanback_archos_video_webview">Nova Video WebView</string>
     <string name="file_access_error">Не удалось получить доступ к файлу</string>
-    <string name="always_leanback_on_tv">Всегда запускать с интерфейсом для ТВ</string>
     <string name="interface_size">Размер интерфейса</string>
-    <string name="interface_size_summary">Измените, если интерфейс пользователя слишком мал или велик</string>
     <string name="interface_size_very_small">Очень маленький (mdpi)</string>
     <string name="interface_size_small">Маленький (hdpi)</string>
     <string name="interface_size_standard">Стандартный (xhdpi)</string>
     <string name="interface_size_large">Большой (xxhdpi)</string>
     <string name="rescan">Пересканировать</string>
-    <string name="rescan_description">Пересканировать индексированные папки для добавления нового содержимого в библиотеку</string>
-    <string name="rescan_now">Пересканировать сейчас</string>
-    <string name="rescan_now_description">Сканирование вручную</string>
-    <string name="rescan_select_shares">Выбор ярлыков</string>
-    <string name="rescan_select_shares_description">Выбор ярлыков сетевого размещения для автоматического сканирования</string>
-    <string name="rescan_error_wifi_info_standby">WiFi в спящем режиме отключен. Для корректного автосканирования необходимо включить WiFi в спящем режиме.</string>
-    <string name="rescan_error_wifi">Ошибка: Wi-Fi был выключен во время сканирования</string>
-    <string name="rescan_error_wifi_click_for_more_info">Дополнительная информация</string>
-    <string name="rescan_error_server">Ошибка: не удалось подключиться к серверу</string>
-    <string name="scan_running">Сканирование запущено</string>
-    <string name="scheduled_rescan">Расписание</string>
-    <string name="scheduled_rescan_period">Период сканирования</string>
-    <string name="scheduled_rescan_period_no">Откл.</string>
-    <string name="scheduled_rescan_period_once_a_day">Раз в день</string>
-    <string name="scheduled_rescan_period_twice_a_day">Дважды в день</string>
-    <string name="scheduled_rescan_period_every_six_hours">Каждые 6 часов</string>
-    <string name="scheduled_rescan_period_every_two_hours">Каждые 2 часа</string>
-    <string name="scheduled_rescan_period_every_hour">Каждый час</string>
-    <string name="scheduled_rescan_time">Время сканирования</string>
-    <string name="rescan_when_opening_application">Пересканировать при открытии приложения</string>
-    <string name="last_rescan_occured">Последнее сканирование:</string>
     <string name="error_permission_display_over_apps">В оконном режиме требуются специальные разрешения для отображения поверх других приложений. Предоставьте Nova Video Player такое разрешение для переключения в оконный режим.</string>
     <string name="drawer_open">draweropen</string>
     <string name="drawer_close">drawer_close</string>
@@ -881,10 +730,6 @@
     <string name="enable_sponsor_summary">Перейти по ссылке для пожертвований: важна любая помощь проекту.</string>
     <string name="upgrade_info">Информация об обновлении</string>
     <string name="v5_v6_upgrade_info">ВНИМАНИЕ: Это обновление Nova потребует пересканировать всю библиотеку мультимедиа. Чтобы избежать проблем, настоятельно рекомендуется полностью переустановить программу. Пожалуйста, ознакомьтесь с FAQ для подробностей.</string>
-    <string name="ui_choice_title">Кажется, вы используете Nova Video Player на телевизоре.\nЕсли это так, мы рекомендуем использовать наш новый ТВ-интерфейс</string>
-    <string name="ui_choice_tv">ТВ-интерфейс</string>
-    <string name="ui_choice_tablet">Планшетный интерфейс</string>
-    <string name="ui_choice_help">Вы можете изменить свой выбор в настройках приложения позже</string>
     <string name="workgroup">Рабочая группа</string>
     <!-- ===== Subtitle settings panel ===== -->
     <string name="subtitle_sample_text">«образец»</string>

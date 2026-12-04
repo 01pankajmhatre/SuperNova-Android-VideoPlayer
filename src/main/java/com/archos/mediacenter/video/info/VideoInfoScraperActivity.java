@@ -37,6 +37,7 @@ public class VideoInfoScraperActivity extends FragmentActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(this)) { finish(); return; }   // metadata disabled: nothing is downloaded
         setContentView(R.layout.activity_video_info_posterandbackdrop);
         applySystemInsets(findViewById(R.id.root));
         Fragment frag;

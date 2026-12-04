@@ -1,0 +1,41 @@
+CHANGE LOG - Home page cleanup + private mode removed completely
+================================================================
+Extract this zip over the project root (same folder hierarchy), then delete the files listed under DELETED FILES.
+
+DELETED FILES
+  - res/layout/private_mode_dialog.xml
+  - res/drawable-xhdpi/ic_menu_private_mode.webp
+  - res/mipmap-hdpi/nova_private.webp
+  - res/mipmap-mdpi/nova_private.webp
+  - res/mipmap-xhdpi/nova_private.webp
+  - res/mipmap-xxhdpi/nova_private.webp
+  - res/mipmap-xxxhdpi/nova_private.webp
+  - src/main/java/com/archos/mediacenter/video/player/PrivateMode.java
+  - src/main/java/com/archos/mediacenter/video/utils/PrivateModeUIHelper.java
+ADDED FILE
+  - src/main/java/com/archos/mediacenter/video/player/PlaybackHistory.java
+    (what is left of PrivateMode: "a video opened from another app leaves no history", isHistoryOff() / setExternalSession())
+
+1. HOME PAGE (browser/BrowserCategory.java, res/layout/browser_category_phone.xml)
+   - Removed the Home "Network" / Sources row: view home_network_row, bindNetworkRow(), mNetworkRowAdapter,
+     SHOW_ROW_NETWORK, its entry in the Home rows picker, its place in the row order and visibility code.
+     (the storage / network source lists used by the Library and Files pages are still built: rebuildNetworkRow() is called directly)
+   - Removed the Home "All videos" row: never shown on Home any more, SHOW_ROW_ALL_VIDEOS and its entry in the Home rows picker removed.
+     (the home_all_row view stays only as the list of the Library page's "All videos" card)
+   - The Home rows picker now lists only: Recently Added, Recently Played, Movies, TV Shows.
+
+2. PRIVATE MODE REMOVED
+   - Bottom right indicator (private_mode_indicator) removed from browser_main_phone.xml, browser_main_video.xml, layout-w820dp/browser_main_video.xml;
+     dimens private_mode_indicator_size / private_mode_indicator_margin removed.
+   - MainActivity: removed the private mode menu item / constants, indicator, private background colour, nova_private home icon.
+   - BrowserCategory: removed the activate / deactivate private mode item handler.
+   - CustomApplication: removed PrivateMode.init().
+   - ThemeManager: removed getPrivateModeColor().
+   - ExternalPlayerResultListener, VideoInfoActivityFragment: history / watched marking / indexing no longer depend on private mode.
+   - PlayerService, PlayerActivity, PlayUtils: PrivateMode.isHistoryOff() / setExternalSession() -> PlaybackHistory.
+   - Strings removed in every language: activate_private_mode, deactivate_private_mode, private_mode, private_mode_description, dont_show_again.
+   - Saved preferences PREF_PRIVATE_MODE / dont_show_private_mode_dialog are not read any more (left in the user's storage, harmless).
+
+NOT COMPILED: FileCoreLibrary and MediaLib are outside this source. Imports, resource references and brace balance were checked statically
+(no new unresolved resource, no leftover reference to PrivateMode / private_mode in code, layouts or strings).
+
