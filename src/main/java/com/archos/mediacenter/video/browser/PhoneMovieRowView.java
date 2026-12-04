@@ -98,6 +98,8 @@ public final class PhoneMovieRowView extends FrameLayout {
     private final LinearLayout mButtons, mEpisodes;
     private List<Action> mPrimary;
     private int mToken;
+    private boolean mExpanded;
+    private static final int VISIBLE_BUTTONS = 3;
     private final SwipeFrame mSwipe;
     private final TextView mRating, mYear, mDuration;
     private final int mPosterW, mPosterH;
@@ -157,8 +159,8 @@ public final class PhoneMovieRowView extends FrameLayout {
         mRow.setClipChildren(false);
         mRow.setOverScrollMode(OVER_SCROLL_NEVER);
         mRow.setAdapter(new RowAdapter());
-        mRow.setPadding(dp(12), 0, dp(12), 0);   // left aligned
-        final LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(-1, mPosterH + dp(36));
+        mRow.setPadding(dp(14), 0, dp(14), 0);   // left aligned
+        final LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(-1, mPosterH);
         rowLp.topMargin = dp(12);
         content.addView(mRow, rowLp);
 
@@ -317,6 +319,7 @@ public final class PhoneMovieRowView extends FrameLayout {
         }
         mPlot.setText(plot);
         mPlot.setVisibility(TextUtils.isEmpty(plot) ? GONE : VISIBLE);
+        ((GradientDrawable) mRating.getBackground()).setColor(cardColor());
         setChip(mRating, rating);
         setChip(mYear, year);
         setChip(mDuration, third);
@@ -396,7 +399,7 @@ public final class PhoneMovieRowView extends FrameLayout {
         }
     }
 
-    /** Square buttons in the poster card colour (Settings > card colour), two per row. */
+    /** Square card-coloured buttons as a list: the first three, then an expand button, then the rest. */
     private void buildButtons() {
         mButtons.removeAllViews();
         final List<Action> base = mHost.getActions(mSelected);
@@ -405,35 +408,35 @@ public final class PhoneMovieRowView extends FrameLayout {
         if (mPrimary != null) actions.addAll(mPrimary);
         actions.addAll(base);
         final int color = cardColor();
-        LinearLayout row = null;
-        for (int i = 0; i < actions.size(); i++) {
-            if (i % 2 == 0) {
-                row = new LinearLayout(getContext());
-                row.setOrientation(LinearLayout.HORIZONTAL);
-                final LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(-1, -2);
-                if (i > 0) rlp.topMargin = dp(8);
-                mButtons.addView(row, rlp);
-            }
-            final Action a = actions.get(i);
-            final TextView b = new TextView(getContext());
-            b.setText(a.label);
-            b.setTextColor(Color.WHITE);
-            b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-            b.setTypeface(Typeface.DEFAULT_BOLD);
-            b.setGravity(Gravity.CENTER);
-            b.setMaxLines(2);
-            b.setEllipsize(TextUtils.TruncateAt.END);
-            b.setPadding(dp(10), dp(6), dp(10), dp(6));
-            b.setMinHeight(dp(48));
-            b.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), new ColorDrawable(color), null));
-            b.setOnClickListener(v -> a.run.accept(v));
-            final LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
-            if (i % 2 == 1) lp.setMarginStart(dp(8));
-            row.addView(b, lp);
+        final int shown = actions.size() > VISIBLE_BUTTONS && !mExpanded ? VISIBLE_BUTTONS : actions.size();
+        for (int i = 0; i < Math.min(shown, VISIBLE_BUTTONS); i++) addButton(actions.get(i), color);
+        if (actions.size() > VISIBLE_BUTTONS) {
+            final int hidden = actions.size() - VISIBLE_BUTTONS;
+            addButton(new Action((mExpanded ? "\u25B4  " + getContext().getString(R.string.row_view_less)
+                    : "\u25BE  " + getContext().getString(R.string.row_view_more) + " (" + hidden + ")"), v -> {
+                mExpanded = !mExpanded;
+                buildButtons();
+            }), color);
+            if (mExpanded) for (int i = VISIBLE_BUTTONS; i < actions.size(); i++) addButton(actions.get(i), color);
         }
-        // a lone last button keeps half width
-        if (actions.size() % 2 == 1 && row != null)
-            row.addView(new View(getContext()), new LinearLayout.LayoutParams(0, 1, 1f));
+    }
+
+    private void addButton(Action a, int color) {
+        final TextView b = new TextView(getContext());
+        b.setText(a.label);
+        b.setTextColor(Color.WHITE);
+        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        b.setTypeface(Typeface.DEFAULT_BOLD);
+        b.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+        b.setMaxLines(2);
+        b.setEllipsize(TextUtils.TruncateAt.END);
+        b.setPadding(dp(16), dp(8), dp(16), dp(8));
+        b.setMinHeight(dp(48));
+        b.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), new ColorDrawable(color), null));
+        b.setOnClickListener(v -> a.run.accept(v));
+        final LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.bottomMargin = dp(2);
+        mButtons.addView(b, lp);
     }
 
     private static String formatDuration(int ms) {
@@ -500,19 +503,13 @@ public final class PhoneMovieRowView extends FrameLayout {
         @NonNull @Override
         public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
             final FrameLayout root = new FrameLayout(parent.getContext());
-            final RecyclerView.LayoutParams lp = new RecyclerView.LayoutParams(mPosterW + dp(16), mPosterH + dp(16));
+            final RecyclerView.LayoutParams lp = new RecyclerView.LayoutParams(mPosterW + dp(6), mPosterH);
             root.setLayoutParams(lp);
             root.setClipChildren(false);
             final ImageView iv = new ImageView(parent.getContext());
             iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
             iv.setBackgroundColor(0xFF1F2B44);
-            iv.setClipToOutline(true);
-            iv.setOutlineProvider(new ViewOutlineProvider() {
-                @Override public void getOutline(View view, Outline outline) {
-                    outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), dp(12));
-                }
-            });
-            final FrameLayout.LayoutParams ip = new FrameLayout.LayoutParams(mPosterW, mPosterH, Gravity.CENTER);
+            final FrameLayout.LayoutParams ip = new FrameLayout.LayoutParams(mPosterW, mPosterH, Gravity.TOP | Gravity.START);
             root.addView(iv, ip);
             return new Holder(root, iv);
         }
@@ -529,9 +526,7 @@ public final class PhoneMovieRowView extends FrameLayout {
                 h.poster.setImageDrawable(null);
             }
             final View root = h.itemView;
-            root.setScaleX(selected ? 1.05f : 0.92f);
-            root.setScaleY(selected ? 1.05f : 0.92f);
-            root.setAlpha(selected ? 1f : 0.75f);
+                        root.setAlpha(selected ? 1f : 0.6f);
             root.setOnClickListener(vw -> {
                 final int p = h.getBindingAdapterPosition();
                 if (p == RecyclerView.NO_POSITION) return;

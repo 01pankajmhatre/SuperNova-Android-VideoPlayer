@@ -7,4 +7,6 @@
     <string name="row_view">Row view</string>
     <string name="row_view_details">Details</string>
     <string name="row_view_open_show">Seasons / episodes</string>
+    <string name="row_view_more">More</string>
+    <string name="row_view_less">Less</string>
 </resources>
