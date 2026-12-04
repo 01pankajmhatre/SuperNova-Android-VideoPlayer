@@ -559,10 +559,6 @@
     <string name="scrap_show_no_result">No matching show found online.</string>
 
 
-    <string name="notification_mode">Notifications</string>
-    <string name="notifications_all">All notifications</string>
-    <string name="notifications_alerts">Notification alerts only</string>
-    <string name="notifications_none">No notifications</string>
 
     <string name="pref_format_mode_title">Format</string>
     <string name="format_fullscreen">Fullscreen</string>

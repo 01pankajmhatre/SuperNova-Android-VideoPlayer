@@ -356,7 +356,7 @@ abstract public class BrowserCategory extends ListFragment {
         }
         View sourcesRow = view.findViewById(R.id.home_sources_row);
         if (sourcesRow != null) {
-            ((TextView) sourcesRow.findViewById(R.id.home_row_title)).setText("");   // no "Select Source" label
+            ((TextView) sourcesRow.findViewById(R.id.home_row_title)).setText(R.string.home_sources_row_title);
             mSourcesStatus = sourcesRow.findViewById(R.id.home_row_status);
             mSourcesStatus.setText("");
             // Small spinner shown in front of the scan status text.
@@ -836,7 +836,7 @@ abstract public class BrowserCategory extends ListFragment {
             Loader<Cursor> loader = lm.getLoader(id);
             if (loader != null) loader.forceLoad();
         }
-        if (PlayerMode.noMeta(getContext())) loadHomeFolders();
+        if (com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(getContext())) loadHomeFolders();
     }
 
     /** Shows the spinner and text right away (the real scanner/scraper state takes over after a few seconds). */
@@ -868,19 +868,14 @@ abstract public class BrowserCategory extends ListFragment {
         } else if (android.os.SystemClock.elapsedRealtime() < mStatusForcedUntil) {
             textRes = mStatusForcedText;
         }
-        // the status now lives in a pill at the bottom centre of the home, not next to "Select Source"
-        if (mSourcesStatus != null) mSourcesStatus.setText("");
-        if (mSourcesSpinner != null) mSourcesSpinner.setVisibility(View.GONE);
-        View root = getView();
-        View pill = root == null ? null : root.findViewById(R.id.home_scan_pill);
-        TextView pillText = root == null ? null : root.findViewById(R.id.home_scan_pill_text);
-        if (pill == null || pillText == null) return;
-        if (textRes != 0) {
-            pillText.setText(count.isEmpty() ? getString(textRes) : getString(textRes) + " " + count);
-            pill.setVisibility(View.VISIBLE);
-        } else {
-            pill.setVisibility(View.INVISIBLE);
+        // the status sits at the right of the "Sources" label
+        String text = textRes == 0 ? "" : count.isEmpty() ? getString(textRes) : getString(textRes) + " " + count;
+        if (mSourcesStatus != null) {
+            mSourcesStatus.setText(text);
+            mSourcesStatus.setSingleLine(true);
+            mSourcesStatus.setEllipsize(android.text.TextUtils.TruncateAt.END);
         }
+        if (mSourcesSpinner != null) mSourcesSpinner.setVisibility(textRes != 0 ? View.VISIBLE : View.GONE);
     }
 
     private void startMetaFetch(boolean onlyMissing) {
@@ -1077,30 +1072,57 @@ abstract public class BrowserCategory extends ListFragment {
 
     @Override
     public void onDestroyView() {
-        mHomeGridHost = null;   // the view tree goes away with it
+        View root = getView();
+        if (root != null) root.getViewTreeObserver().removeOnGlobalFocusChangeListener(mContentFocusTracker);
+        mLastContentFocus = null;
         super.onDestroyView();
     }
 
-    /** Movies / TV shows poster grid page (3 columns, filters, search, no action bar). */
-    private void openPosterGrid(boolean tv) {
-        if (!(getActivity() instanceof MainActivity)) return;
-        PosterGridFragment f = new PosterGridFragment();
-        Bundle args = new Bundle(1);
-        args.putBoolean(PosterGridFragment.ARG_TV, tv);
-        f.setArguments(args);
+    // ---- Landscape remote (D-pad): the buttons pill is on the left, the page content on the right ----
+    private View mLastContentFocus;
+    private final android.view.ViewTreeObserver.OnGlobalFocusChangeListener mContentFocusTracker = (oldFocus, newFocus) -> {
+        View root = getView();
+        View scroll = root == null ? null : root.findViewById(R.id.home_classic);
+        if (scroll == null || newFocus == null) return;
+        for (View v = newFocus; v != null; v = v.getParent() instanceof View ? (View) v.getParent() : null) {
+            if (v == scroll) { mLastContentFocus = newFocus; return; }
+        }
+    };
+
+    /** RIGHT from the pill goes back to the card / poster that had the focus (else the first one); the pill buttons wrap UP / DOWN. */
+    private void setupPillDpad(View pill, View... buttons) {
+        View root = getView();
+        if (root == null || !(pill instanceof ViewGroup)) return;
+        root.getViewTreeObserver().removeOnGlobalFocusChangeListener(mContentFocusTracker);
+        root.getViewTreeObserver().addOnGlobalFocusChangeListener(mContentFocusTracker);
+        final java.util.ArrayList<View> visible = new java.util.ArrayList<>();
+        for (View b : buttons) if (b.getVisibility() == View.VISIBLE) visible.add(b);
+        for (int i = 0; i < visible.size(); i++) {
+            final View b = visible.get(i);
+            final View up = visible.get((i + visible.size() - 1) % visible.size());
+            final View down = visible.get((i + 1) % visible.size());
+            b.setOnKeyListener((v, keyCode, event) -> {
+                if (event.getAction() != android.view.KeyEvent.ACTION_DOWN) return false;
+                if (keyCode == android.view.KeyEvent.KEYCODE_DPAD_RIGHT) {
+                    View target = mLastContentFocus;
+                    if (target != null && target.isAttachedToWindow() && target.isShown() && target.requestFocus()) return true;
+                    View scroll = getView() == null ? null : getView().findViewById(R.id.home_classic);
+                    return scroll != null && scroll.requestFocus(View.FOCUS_RIGHT);
+                }
+                if (keyCode == android.view.KeyEvent.KEYCODE_DPAD_UP && v == visible.get(0)) { up.requestFocus(); return true; }
+                if (keyCode == android.view.KeyEvent.KEYCODE_DPAD_DOWN && v == visible.get(visible.size() - 1)) { down.requestFocus(); return true; }
+                return false;
+            });
+        }
+    }
+
+    /** Movies page (BrowserAllMovies: row poster view and grid view), without the action-bar list navigation. */
+    private void openMoviesPage() {
         MainActivity activity = (MainActivity) getActivity();
         activity.hideSeachView();
         activity.setNavigationMode(androidx.appcompat.app.ActionBar.NAVIGATION_MODE_STANDARD);
-        startContent(f);
-    }
-
-    void openPosterFromGrid(HomePosterAdapter.Poster p) {
-        if (p.item instanceof Tvshow) openHomeShow(p);
-        else onHomeArtworkTap(p);
-    }
-
-    boolean longPosterFromGrid(HomePosterAdapter.Poster p, View anchor) {
-        return onHomePosterLongClick(p, anchor);
+        if (activity.getSupportActionBar() != null) activity.getSupportActionBar().setTitle(R.string.movies);
+        startContent(new com.archos.mediacenter.video.browser.BrowserByIndexedVideos.BrowserAllMovies());
     }
 
     private void onSourceCardClick(ItemData item, View v) {
@@ -1115,7 +1137,7 @@ abstract public class BrowserCategory extends ListFragment {
         if (root == null) return;
         View sourcesRow = root.findViewById(R.id.home_sources_row);
         if (sourcesRow != null) {
-            ((TextView) sourcesRow.findViewById(R.id.home_row_title)).setText("");   // no header above the sources
+            ((TextView) sourcesRow.findViewById(R.id.home_row_title)).setText(R.string.home_sources_row_title);
             RecyclerView list = sourcesRow.findViewById(R.id.home_row_list);
             if (section != SECTION_FILES) {   // Home: horizontal scrolling row (or the 4-column grid); Files keeps its wrapping grid
                 list.setLayoutManager(sourcesLayoutManager(section));
@@ -1146,7 +1168,7 @@ abstract public class BrowserCategory extends ListFragment {
         View pill = root == null ? null : root.findViewById(R.id.home_nav_pill);
         if (pill == null) return;
         // without metadata there are no Movies / TV shows
-        final boolean noMeta = PlayerMode.noMeta(getContext());
+        final boolean noMeta = com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(getContext());
         View movies = pill.findViewById(R.id.home_nav_movies);
         View tvShows = pill.findViewById(R.id.home_nav_tvshows);
         movies.setVisibility(noMeta ? View.GONE : View.VISIBLE);
@@ -1158,6 +1180,10 @@ abstract public class BrowserCategory extends ListFragment {
             if (getActivity() instanceof MainActivity) ((MainActivity) getActivity()).showHomeBackgroundPicker();
         });
         pill.findViewById(R.id.home_nav_rescan).setOnClickListener(v -> startRescan());
+        if (getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE) {
+            setupPillDpad(pill, pill.findViewById(R.id.home_nav_home), movies, tvShows,
+                    pill.findViewById(R.id.home_nav_settings), pill.findViewById(R.id.home_nav_rescan));
+        }
     }
 
     /** Opens the page of the Movies (1) / TV shows (2) card of the Sources row, as tapping that card does. */
@@ -1177,7 +1203,7 @@ abstract public class BrowserCategory extends ListFragment {
      * Metadata off: no Movies / TV shows, Recently added and Recently played are cards. Otherwise Settings decides.
      */
     private boolean isExtraCardShown(ItemData item, java.util.Set<String> shownExtras) {
-        boolean noMeta = PlayerMode.noMeta(getContext());
+        boolean noMeta = com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(getContext());
         if (item.id == ITEM_ID_OFFSET + 1 || item.id == ITEM_ID_OFFSET + 2) return !noMeta;
         return noMeta || shownExtras.contains(sourceKey(item));
     }
@@ -1299,7 +1325,7 @@ abstract public class BrowserCategory extends ListFragment {
     private void applySourcesRowSpacing(View sources, boolean libraryStyle) {
         TextView title = sources.findViewById(R.id.home_row_title);
         View header = title == null ? null : (View) title.getParent();
-        if (header != null) header.setVisibility(View.GONE);   // empty header (no title, status lives in the bottom pill): no gap under the action bar
+        if (header != null) header.setVisibility(View.VISIBLE);   // "Sources" label with the scan status at its right
         sources.setPadding(0, 0, 0, 0);
     }
 
@@ -1322,7 +1348,8 @@ abstract public class BrowserCategory extends ListFragment {
                 if (parent.getChildAt(i).getVisibility() == View.VISIBLE) first = false;
             }
             View header = (View) title.getParent();
-            header.setPadding(header.getPaddingLeft(), first ? 0 : dpi(12), header.getPaddingRight(), header.getPaddingBottom());
+            boolean landscape = getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
+            header.setPadding(header.getPaddingLeft(), first || landscape ? 0 : dpi(12), header.getPaddingRight(), header.getPaddingBottom());
         }
     }
 
@@ -1338,7 +1365,6 @@ abstract public class BrowserCategory extends ListFragment {
             }
             View sources = view.findViewById(R.id.home_sources_row);
             if (sources != null) sources.setVisibility(View.VISIBLE);
-            updateHomeGrid(view);   // removes the Home grid outside Home
             return;
         }
         View sourcesRow = view.findViewById(R.id.home_sources_row);
@@ -1347,7 +1373,7 @@ abstract public class BrowserCategory extends ListFragment {
         }
         View allRow = view.findViewById(R.id.home_all_row);
         if (allRow != null) allRow.setVisibility(View.GONE);   // Home has no All videos row (it is only the Library page's list)
-        boolean simpleMode = PlayerMode.noMeta(getContext());
+        boolean simpleMode = com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(getContext());
         java.util.Set<String> hidden = mPreferences.getStringSet(HIDDEN_HOME_ROWS, java.util.Collections.emptySet());
         for (int i = 0; i < HOME_ROW_IDS.length; i++) {
             View row = view.findViewById(HOME_ROW_IDS[i]);
@@ -1366,58 +1392,6 @@ abstract public class BrowserCategory extends ListFragment {
             foldersRow.setVisibility(simpleMode ? View.VISIBLE : View.GONE);
             if (simpleMode && (mFoldersAdapter == null || mFoldersAdapter.getItemCount() == 0)) loadHomeFolders();
         }
-        updateHomeGrid(view);
-    }
-
-    // ---- Home: movies and TV shows together in one grid (Settings) ----
-    private View mHomeGridHost = null;
-
-    /** Settings switch: the Home grid on or off. */
-    public void refreshHomeGrid() {
-        applyHomeRowVisibility(getView());
-    }
-
-    private void updateHomeGrid(View root) {
-        // Home always shows Movies and TV shows as two separate horizontal rows: the combined grid is no longer used here.
-        boolean want = false;
-        androidx.core.widget.NestedScrollView scroll = root.findViewById(R.id.home_classic);
-        if (scroll == null) return;
-        ViewGroup box = (ViewGroup) scroll.getChildAt(0);
-        if (!want) {
-            if (mHomeGridHost != null) {
-                Fragment f = getChildFragmentManager().findFragmentByTag("home_grid");
-                if (f != null) getChildFragmentManager().beginTransaction().remove(f).commitAllowingStateLoss();
-                ViewGroup parent = (ViewGroup) mHomeGridHost.getParent();
-                if (parent != null) parent.removeView(mHomeGridHost);
-                mHomeGridHost = null;
-            }
-            return;
-        }
-        View moviesRow = root.findViewById(R.id.home_movies_row);
-        View seriesRow = root.findViewById(R.id.home_series_row);
-        if (moviesRow != null) moviesRow.setVisibility(View.GONE);   // replaced by the grid
-        if (seriesRow != null) seriesRow.setVisibility(View.GONE);
-        if (mHomeGridHost == null) {
-            android.widget.FrameLayout host = new android.widget.FrameLayout(requireContext());
-            host.setId(View.generateViewId());
-            mHomeGridHost = host;
-            int at = moviesRow != null && moviesRow.getParent() == box ? box.indexOfChild(moviesRow) : box.getChildCount();
-            box.addView(host, at, new ViewGroup.LayoutParams(-1, -2));
-            PosterGridFragment f = new PosterGridFragment();
-            Bundle args = new Bundle(2);
-            args.putBoolean(PosterGridFragment.ARG_EMBED, true);
-            args.putBoolean(PosterGridFragment.ARG_BOTH, true);
-            f.setArguments(args);
-            getChildFragmentManager().beginTransaction().replace(host.getId(), f, "home_grid").commitAllowingStateLoss();
-        } else if (moviesRow != null && moviesRow.getParent() == box) {
-            int want2 = box.indexOfChild(moviesRow);   // keep it where the Movies row was, after the row reorder
-            int have = box.indexOfChild(mHomeGridHost);
-            if (have != want2 - 1 && have != want2) {
-                box.removeView(mHomeGridHost);
-                box.addView(mHomeGridHost, Math.min(box.indexOfChild(moviesRow), box.getChildCount()), new ViewGroup.LayoutParams(-1, -2));
-            }
-        }
-        mHomeGridHost.setVisibility(View.VISIBLE);
     }
 
     /** Settings > Home layout: which cards the Select Source row holds (library, storage, network, YouTube, utility cards). */
@@ -1508,6 +1482,10 @@ abstract public class BrowserCategory extends ListFragment {
         }
         if (item.id == ITEM_ID_NET_SMB || item.id == ITEM_ID_NET_UPNP || item.id == ITEM_ID_NET_LOCAL_DLNA) {
             openNetworkSource(item);
+            return;
+        }
+        if (item.id == ITEM_ID_OFFSET + 1 && getActivity() instanceof MainActivity) {
+            openMoviesPage();   // Movies page with row / grid views
             return;
         }
         if (item.id == ITEM_ID_HOME_NETWORK) {
@@ -1759,7 +1737,7 @@ abstract public class BrowserCategory extends ListFragment {
             } else {
                 meta = "";
             }
-            String title = PlayerMode.noMeta(getContext()) && v.getFileNameWithExtension() != null
+            String title = com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(getContext()) && v.getFileNameWithExtension() != null
                     ? v.getFileNameWithExtension() : v.getName();   // no metadata: the file name
             return new HomePosterAdapter.Poster(title, meta, v.getPosterUri(), v, season);
         }
@@ -1842,7 +1820,7 @@ abstract public class BrowserCategory extends ListFragment {
             Loader<Cursor> loader = lm.getLoader(id);
             if (loader != null) loader.forceLoad();
         }
-        if (PlayerMode.noMeta(getContext())) loadHomeFolders();
+        if (com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(getContext())) loadHomeFolders();
     }
     private void openHomeVideo(HomePosterAdapter.Poster p) {
         if (!(p.item instanceof Video) || getActivity() == null) return;
@@ -1931,8 +1909,7 @@ abstract public class BrowserCategory extends ListFragment {
     }
 
     private final android.content.SharedPreferences.OnSharedPreferenceChangeListener mMetaModeListener = (prefs, key) -> {
-        if (com.archos.mediacenter.video.utils.BackendSettings.KEY_DISABLE_META.equals(key)
-                || com.archos.mediacenter.video.player.PlayerController.PREF_PLAYER_UI.equals(key)) {
+        if (com.archos.mediacenter.video.utils.BackendSettings.KEY_DISABLE_META.equals(key)) {
             mScanStatusHandler.post(this::refreshForMetaMode);
         }
     };
@@ -2055,12 +2032,9 @@ abstract public class BrowserCategory extends ListFragment {
 
     private void openRowPageFromSwipe(int rowId) {
         if (!isAdded() || getActivity() == null) return;
-        final boolean poster = true;
         mSlideFromLeft = true;
         try {
-            if (rowId == R.id.home_movies_row && poster) openPosterGrid(false);
-            else if (rowId == R.id.home_series_row && poster) openPosterGrid(true);
-            else if (rowId == R.id.home_movies_row) startContent(new com.archos.mediacenter.video.browser.BrowserByIndexedVideos.BrowserAllMovies());
+            if (rowId == R.id.home_movies_row) openMoviesPage();
             else if (rowId == R.id.home_series_row) startContent(new com.archos.mediacenter.video.browser.BrowserByIndexedVideos.BrowserAllTvShows());
             else if (rowId == R.id.home_recent_row) startContent(new com.archos.mediacenter.video.browser.BrowserByIndexedVideos.BrowserLastPlayed());
             else if (rowId == R.id.home_added_row) startContent(new com.archos.mediacenter.video.browser.BrowserByIndexedVideos.BrowserLastAdded());

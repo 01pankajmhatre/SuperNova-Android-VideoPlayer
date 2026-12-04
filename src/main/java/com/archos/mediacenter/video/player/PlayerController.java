@@ -161,9 +161,6 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
     private  static final int  FLAG_SIDE_ALL = FLAG_SIDE_ALL_EXCEPT_UNLOCK_INSTRUCTIONS | FLAG_SIDE_UNLOCK_INSTRUCTIONS;
     private static final String PLAYER_HELP_OVERLAY_KEY = "play_help_overlay";
 
-    private static final int STATUS_BAR_DISABLE_NOTIFICATION_ICONS = 0x00020000;
-    private static final int STATUS_BAR_DISABLE_NOTIFICATION_ALERTS = 0x00040000;
-    private static final int STATUS_BAR_DISABLE_NOTIFICATION_TICKER = 0x00080000;
 
     final private Context       mContext;
     private IPlayerControl      mPlayer;
@@ -537,6 +534,8 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
     public static final String MINI_TITLE_TOP_LEFT = "top_left";
     /** Title at the top center of the screen (no buttons in the title row). */
     public static final String MINI_TITLE_TOP_CENTER = "top_center";
+    /** Title row hidden (the title shows in the info pill when a video starts or resumes). */
+    public static final String MINI_TITLE_HIDDEN = "hidden";
     /** Compact UI: the buttons pill (swipe up / D-pad UP). On by default. */
     public static final String PREF_BUTTON_PILL = "phone_button_pill";
     /** Compact UI: subtitles, audio, video, more and list buttons sit at the right of the title row. */
@@ -549,26 +548,21 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
     public static final String PREF_HIDE_TITLE_ROW = "phone_hide_title_row";
     private static final String DEFAULT_MINI_SEEK_COLOR = "#2B2BE0";   // the compact UI's original blue
 
-    /** Settings > Player UI: "standard" (Compact, own switches) or "simple" (playback buttons only, title in the info pill). */
-    public static final String PREF_PLAYER_UI = "phone_player_ui";
     /** Vertical pill with play / pause, forward, backward and the buttons pill buttons: off, top_left or top_right. */
     public static final String PREF_SIDE_PILL = "phone_side_pill_position";
     public static final String SIDE_PILL_OFF = "off", SIDE_PILL_TOP_LEFT = "top_left", SIDE_PILL_TOP_RIGHT = "top_right";
     private View mSidePill;
     private ImageButton mSidePillPause;
 
-    private static boolean uiPref(android.content.SharedPreferences prefs, String key, boolean def) {
-        if ("simple".equals(prefs.getString(PREF_PLAYER_UI, "standard"))) {
-            if (PREF_BUTTON_PILL.equals(key) || PREF_HIDE_EXTRA_BUTTONS.equals(key) || PREF_HIDE_TITLE_ROW.equals(key)) return true;
-            if (PREF_TITLE_ROW_BUTTONS.equals(key)) return false;
-        }
+    private static boolean prefBool(android.content.SharedPreferences prefs, String key, boolean def) {
         return prefs.getBoolean(key, def);
     }
 
     /** The saved title position; settings saved before the single "Title position" setting are converted. */
     public static String getMiniTitlePosition(android.content.SharedPreferences prefs) {
         String position = prefs.getString(PREF_MINI_TITLE_POSITION, null);
-        if (MINI_TITLE_ABOVE_SEEKBAR.equals(position) || MINI_TITLE_BUTTON_ROW.equals(position)
+        if (MINI_TITLE_BUTTON_ROW.equals(position)) return MINI_TITLE_ABOVE_SEEKBAR;   // option removed
+        if (MINI_TITLE_ABOVE_SEEKBAR.equals(position) || MINI_TITLE_HIDDEN.equals(position)
                 || MINI_TITLE_TOP_LEFT.equals(position) || MINI_TITLE_TOP_CENTER.equals(position)) return position;
         if (prefs.getBoolean(PREF_MINI_TITLE_ON_TOP, false)) {
             boolean centred = prefs.getBoolean(PREF_MINI_TITLE_CENTER, false) && !prefs.getBoolean(PREF_TITLE_ROW_BUTTONS, false);
@@ -582,17 +576,22 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
         return MINI_TITLE_ABOVE_SEEKBAR.equals(position) || MINI_TITLE_TOP_LEFT.equals(position);
     }
 
+    private boolean titleHiddenByPosition() {
+        return MINI_TITLE_HIDDEN.equals(getMiniTitlePosition(PreferenceManager.getDefaultSharedPreferences(mContext)));
+    }
+
     /** The title position in use: the title cannot sit in the button row while the whole button bar is hidden. */
     private String miniTitlePosition() {
         String position = getMiniTitlePosition(PreferenceManager.getDefaultSharedPreferences(mContext));
+        if (MINI_TITLE_HIDDEN.equals(position)) return MINI_TITLE_ABOVE_SEEKBAR;   // layout as default; the row is collapsed
         if (MINI_TITLE_BUTTON_ROW.equals(position) && hideButtonBarActive()) return MINI_TITLE_ABOVE_SEEKBAR;
         return position;
     }
 
     /** True when list, more, subtitles, audio and video really sit in the title row. */
     private boolean buttonsInTitleRowActive() {
-        return !hideExtraButtonsActive() && titleRowAllowsButtons(miniTitlePosition())
-                && uiPref(PreferenceManager.getDefaultSharedPreferences(mContext), PREF_TITLE_ROW_BUTTONS, false);
+        return !hideExtraButtonsActive() && !titleHiddenByPosition() && titleRowAllowsButtons(miniTitlePosition())
+                && prefBool(PreferenceManager.getDefaultSharedPreferences(mContext), PREF_TITLE_ROW_BUTTONS, false);
     }
 
     public static String getPhonePlayerStyle(android.content.SharedPreferences prefs) {
@@ -710,7 +709,7 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
         root.removeView(standard);
         root.addView(mini, index);
         mMiniUi = true;
-        mMiniPillEnabled = uiPref(PreferenceManager.getDefaultSharedPreferences(mContext), PREF_BUTTON_PILL, true);
+        mMiniPillEnabled = prefBool(PreferenceManager.getDefaultSharedPreferences(mContext), PREF_BUTTON_PILL, true);
         applyMiniSeekColor(mini);
         moveMiniButtonsToTitleRow(mini);
         moveMiniTitleToTop(root, mini);
@@ -784,7 +783,7 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
     /** "Hide title row" only applies while no buttons sit in the title row. */
     private boolean hideTitleRowActive() {
         android.content.SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(mContext);
-        return mMiniUi && !buttonsInTitleRowActive() && uiPref(prefs, PREF_HIDE_TITLE_ROW, false);
+        return mMiniUi && !buttonsInTitleRowActive() && (titleHiddenByPosition() || prefBool(prefs, PREF_HIDE_TITLE_ROW, false));
     }
 
     /** Collapses the title row to zero height so later setVisibility() calls cannot bring it back. */
@@ -829,7 +828,7 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
     /** "Hide buttons except playback buttons" only applies while the buttons pill is on: the pill has the rest. */
     private boolean hideExtraButtonsActive() {
         return mMiniPillEnabled
-                && uiPref(PreferenceManager.getDefaultSharedPreferences(mContext), PREF_HIDE_EXTRA_BUTTONS, false);
+                && prefBool(PreferenceManager.getDefaultSharedPreferences(mContext), PREF_HIDE_EXTRA_BUTTONS, false);
     }
 
     /** "Buttons in title row" setting: list, more, subtitles, audio and video go to the right of the title, centred vertically. */
@@ -5459,41 +5458,6 @@ public class PlayerController implements View.OnTouchListener, OnGenericMotionLi
             mJoystickSeekingActive = false;
             mSeekKeyDirection = 0;
         }
-    }
-
-    // STATUS_BAR_DISABLE_* are internal system flags with no public API replacement;
-    // they have no effect for regular (non-system) apps on modern Android.
-    @SuppressWarnings("deprecation")
-    public void enableAllNotifications() {
-        if (log.isDebugEnabled()) log.debug("Enable all notifications");
-        mSystemUiVisibility = mPlayerView.getSystemUiVisibility();
-        mSystemUiVisibility &= ~STATUS_BAR_DISABLE_NOTIFICATION_ICONS;
-        mSystemUiVisibility &= ~STATUS_BAR_DISABLE_NOTIFICATION_TICKER;
-        mSystemUiVisibility &= ~STATUS_BAR_DISABLE_NOTIFICATION_ALERTS;
-        mPlayerView.setSystemUiVisibility(mSystemUiVisibility);
-        manualVisibilityChange=true;
-    }
-
-    @SuppressWarnings("deprecation")
-    public void enableNotificationAlerts() {
-        if (log.isDebugEnabled()) log.debug("Enable notification alerts only");
-        mSystemUiVisibility = mPlayerView.getSystemUiVisibility();
-        mSystemUiVisibility |= STATUS_BAR_DISABLE_NOTIFICATION_ICONS;
-        mSystemUiVisibility |= STATUS_BAR_DISABLE_NOTIFICATION_TICKER;
-        mSystemUiVisibility &= ~STATUS_BAR_DISABLE_NOTIFICATION_ALERTS;
-        mPlayerView.setSystemUiVisibility(mSystemUiVisibility);
-        manualVisibilityChange=true;
-    }
-
-    @SuppressWarnings("deprecation")
-    public void disableNotifications() {
-        if (log.isDebugEnabled()) log.debug("Disable all notifications");
-        mSystemUiVisibility = mPlayerView.getSystemUiVisibility();
-        mSystemUiVisibility |= STATUS_BAR_DISABLE_NOTIFICATION_ICONS;
-        mSystemUiVisibility |= STATUS_BAR_DISABLE_NOTIFICATION_TICKER;
-        mSystemUiVisibility |= STATUS_BAR_DISABLE_NOTIFICATION_ALERTS;
-        mPlayerView.setSystemUiVisibility(mSystemUiVisibility);
-        manualVisibilityChange=true;
     }
 
     private void setRecursiveOnTouchListener(OnTouchListener t, View v){

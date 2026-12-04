@@ -403,10 +403,6 @@
     <string name="video_info_custom_search_file_hint">"\"Nomefilm\" o \"Nomeserie S01E01\""</string>
     <string name="video_info_custom_search_show_hint">Nome della serie TV</string>
     <string name="scrap_show_no_result">Nessuna serie corrispondente trovata online</string>
-    <string name="notification_mode">Notifiche</string>
-    <string name="notifications_all">Tutte le notifiche</string>
-    <string name="notifications_alerts">Solo notifiche di avvisi</string>
-    <string name="notifications_none">Nessuna notifica</string>
     <string name="pref_format_mode_title">Formato</string>
     <string name="format_fullscreen">Schermo intero</string>
     <string name="format_optimized">Ottimizzato</string>

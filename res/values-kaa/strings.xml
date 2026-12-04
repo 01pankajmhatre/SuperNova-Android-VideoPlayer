@@ -121,7 +121,6 @@
     <string name="no">Yaq</string>
     <!--  Title of the video picker activity. -->
     <!-- Archos File Info -->
-    <string name="notification_mode">Xabarlamalar</string>
     <string name="format_fullscreen">Tolıq ekran</string>
     <!-- Help overlay -->
     <!-- Info dialog, not indexed file -->

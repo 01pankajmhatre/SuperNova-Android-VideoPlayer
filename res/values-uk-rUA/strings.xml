@@ -459,10 +459,6 @@
     <string name="video_info_custom_search_file_hint">"\"НазваФільму\" або \"НазваСеріалу S01E01\""</string>
     <string name="video_info_custom_search_show_hint">Назва серіалу</string>
     <string name="scrap_show_no_result">Відповідного серіалу не знайдено.</string>
-    <string name="notification_mode">Сповіщення</string>
-    <string name="notifications_all">Усі сповіщення</string>
-    <string name="notifications_alerts">Тільки сповіщення</string>
-    <string name="notifications_none">Без сповіщень</string>
     <string name="pref_format_mode_title">Формат</string>
     <string name="format_fullscreen">Повноекранний</string>
     <string name="format_optimized">Оптимізований</string>

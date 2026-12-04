@@ -429,10 +429,6 @@
     <string name="video_info_custom_search_file_hint">"「電影名稱」或「影集名稱 S01E01」"</string>
     <string name="video_info_custom_search_show_hint">電視劇名稱</string>
     <string name="scrap_show_no_result">網路上找不到符合的影集。</string>
-    <string name="notification_mode">通知</string>
-    <string name="notifications_all">所有通知</string>
-    <string name="notifications_alerts">僅通知提醒</string>
-    <string name="notifications_none">沒有通知</string>
     <string name="pref_format_mode_title">格式</string>
     <string name="format_fullscreen">全螢幕</string>
     <string name="format_optimized">最佳化</string>

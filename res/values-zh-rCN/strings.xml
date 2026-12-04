@@ -488,10 +488,6 @@
     <string name="video_info_custom_search_file_hint">"\"电影名称“或”节目名称 S01E01\""</string>
     <string name="video_info_custom_search_show_hint">电视节目名称</string>
     <string name="scrap_show_no_result">没有在线上找到匹配的节目。</string>
-    <string name="notification_mode">通知</string>
-    <string name="notifications_all">所有通知</string>
-    <string name="notifications_alerts">仅通知提醒</string>
-    <string name="notifications_none">没有通知</string>
     <string name="pref_format_mode_title">格式</string>
     <string name="format_fullscreen">全屏</string>
     <string name="format_optimized">优化</string>

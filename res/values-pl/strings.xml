@@ -500,10 +500,6 @@
     <string name="video_info_custom_search_file_hint">"\"\"Nazwa filmu\" lub \"Nazwa serialu S01E01\""</string>
     <string name="video_info_custom_search_show_hint">Nazwa serialu</string>
     <string name="scrap_show_no_result">Nie odnaleziono pasujących seriali.</string>
-    <string name="notification_mode">Powiadomienia</string>
-    <string name="notifications_all">Wszystkie powiadomienia</string>
-    <string name="notifications_alerts">Tylko powiadomienia</string>
-    <string name="notifications_none">Brak powiadomień</string>
     <string name="pref_format_mode_title">Format</string>
     <string name="format_fullscreen">Pełny ekran</string>
     <string name="format_optimized">Zoptymalizowany</string>

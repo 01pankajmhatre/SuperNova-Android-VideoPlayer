@@ -357,10 +357,6 @@
     <string name="video_info_custom_search_file_hint">"\"Film naam\" of \"Tv-serie naam S01E01\""</string>
     <string name="video_info_custom_search_show_hint">Naam van de TV-serie</string>
     <string name="scrap_show_no_result">Geen overeenkomende serie online gevonden.</string>
-    <string name="notification_mode">Meldingen</string>
-    <string name="notifications_all">Alle meldingen</string>
-    <string name="notifications_alerts">Alleen waarschuwingen van meldingen</string>
-    <string name="notifications_none">Geen meldingen</string>
     <string name="pref_format_mode_title">Formaat</string>
     <string name="format_fullscreen">Volledig Scherm</string>
     <string name="format_optimized">Geoptimaliseerd</string>

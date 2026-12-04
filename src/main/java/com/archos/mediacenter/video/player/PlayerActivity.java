@@ -240,7 +240,6 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
     private static final String KEY_AUDIO_FILT = "pref_audio_filt_int_key"; // used to be "pref_audio_filt_key", containing a string
     private static final String KEY_AUDIO_FILT_NIGHT = "pref_audio_filt_night_int_key";
     private static final String KEY_SPATIALIZATION_ENABLED = "player_spatialization_enabled";
-    static final String KEY_NOTIFICATIONS_MODE = "notifications_mode";
     private static final String KEY_NETWORK_BOOKMARKS = "network_bookmarks";
     private static final String KEY_LOCK_ROTATION = "pref_lock_rotation";
     private static final String KEY_LAST_LANDSCAPE = "phone_last_playback_landscape";
@@ -269,7 +268,6 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
     private static final int MENU_GLOBAL_ACTIONS_GROUP = 20;
 
     private static final int MENU_BRIGHTNESS_ID = 201;
-    private static final int MENU_NOTIFICATION_MANAGEMENT_ID = 202;
     private static final int MENU_LOCK_ROTATION_ID = 203;
     private static final int MENU_LOCK_ID = 204;
     private static final int MENU_OTHER_GROUP = 30;
@@ -288,10 +286,6 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
     private static final int MENU_AUDIO_SPEED_ID = 307;
     private static final int MENU_SPATIALIZATION_ID = 308;
 
-    // Notification types (keep in sync with res/values/arrays.xml:pref_notification_mode_entries)
-    private static final int NOTIFICATION_MODE_ALL = 0;
-    private static final int NOTIFICATION_MODE_ALERTS = 1;
-    static final int NOTIFICATION_MODE_NONE = 2;
 
     private static final int MSG_PROGRESS_VISIBLE = 1;
     private static final int MSG_ERROR_UPNP = 4;
@@ -417,7 +411,6 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
     private boolean mForceSWDecoding;
     private boolean mStopped;
     private boolean mHdmiPlugged = false;
-    private int mNotificationMode;
     private AudioChannelsController mAudioChannels;
     private Menu mPlaybackOptionsMenu;
     private MenuItem mInfoMenuItem;
@@ -1268,20 +1261,12 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
         }
 
 
-        if (PlaybackNotificationSettings.isSupported(this)) {
-            PlaybackNotificationSettings.enterPlayer(this);
-        } else {
-            mNotificationMode = mPreferences.getInt(KEY_NOTIFICATIONS_MODE, NOTIFICATION_MODE_ALL);
-            if (mNotificationMode != NOTIFICATION_MODE_ALL) applyNotificationsMode(mNotificationMode);
-        }
-
         mWasInPictureInPicture = false;
     }
 
     @SuppressWarnings("deprecation") // requestVisibleBehind: deprecated API 26, no replacement for Android TV
     @Override
     protected void onPause() {
-        PlaybackNotificationSettings.leavePlayer(this);
         rememberPlaybackLandscape();
         // Also cover framework-driven finishing paths which bypass our finish() override.
         if (isFinishing() && !mLaunchFloatingPlayer && mPlayer != null) mPlayer.beginPlaybackExit();
@@ -2854,30 +2839,6 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
             //[/sleep timer]
             */
 
-            if (PlaybackNotificationSettings.isSupported(this)) {
-                TVCardView notifications = tma.createAndAddView(null,
-                        ResourcesCompat.getDrawable(getResources(), R.drawable.tv_notifications, null),
-                        getString(R.string.notification_mode));
-                notifications.setOnSwitchClickListener(v -> PlaybackNotificationSettings.show(this));
-            } else if (!getPackageManager().hasSystemFeature(PackageManager.FEATURE_LEANBACK)) {
-                TVCardView cv = tma.createAndAddView(null, ResourcesCompat.getDrawable(getResources(), R.drawable.tv_notifications, null),
-                                                     getResources().getString(R.string.notification_mode));
-                final TVMenu tvm2 = tma.createTVMenu();
-                tvm2.setOnItemClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        if (v instanceof TVMenuItem) {
-                            int newNotificationMode = tvm2.getItemPostion(v); // Caution here, NotificationMode values must be [0,n[
-                            setNewNotificationMode(newNotificationMode);
-                            tvm2.unCheckAll();
-                            ((TVMenuItem) v).toggle();
-                        }
-                    }
-                });
-                tvm2.setItems(R.array.pref_notification_mode_entries, mNotificationMode, true);
-                cv.addOtherView(tvm2);
-            }
-
             final AppCompatActivity mActivity = this;
             tcv = tma.createAndAddView(null, ResourcesCompat.getDrawable(getResources(), R.drawable.tv_settings, null),
                                        getResources().getString(R.string.preferences));
@@ -2906,19 +2867,6 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
             }
             if (log.isDebugEnabled()) log.debug("set3DMode: setEffect");
             setEffectForced(mode);
-        }
-    }
-
-    private void setNewNotificationMode(int newNotificationMode){
-        if (newNotificationMode != mNotificationMode) {
-            // The user selected a new mode
-            mNotificationMode = newNotificationMode;
-            // Apply the selected mode
-            applyNotificationsMode(mNotificationMode);
-            // Store immediately the new mode in case the video player crashes before the end...
-            mPreferences.edit()
-            .putInt(KEY_NOTIFICATIONS_MODE, newNotificationMode)
-            .apply(); // commit is blocking.. avoid!
         }
     }
 
@@ -2985,12 +2933,6 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
                 }
             }
 
-            menuItem = menu.add(MENU_GLOBAL_ACTIONS_GROUP, MENU_NOTIFICATION_MANAGEMENT_ID,
-                    Menu.NONE, R.string.notification_mode);
-            if (menuItem != null) {
-                menuItem.setIcon(R.drawable.ic_menu_notifications);
-                menuItem.setShowAsAction(!isPluggedOnTv()? MenuItem.SHOW_AS_ACTION_NEVER:MenuItem.SHOW_AS_ACTION_ALWAYS);
-            }
             //------------------------------------------------------------------
             // Finally add the other items (which will be available in the menu)
             //------------------------------------------------------------------
@@ -3728,22 +3670,6 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
                         mLockRotation ? R.string.rotation_locked : R.string.rotation_unlocked,
                                 Toast.LENGTH_SHORT).show();
                 return true;
-            case MENU_NOTIFICATION_MANAGEMENT_ID: {
-                if (PlaybackNotificationSettings.isSupported(this)) {
-                    PlaybackNotificationSettings.show(this);
-                    return true;
-                }
-                AlertDialog.Builder adb = new AlertDialog.Builder(this);
-                adb.setTitle(R.string.notification_mode);
-                adb.setSingleChoiceItems(R.array.pref_notification_mode_entries, mNotificationMode, new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface dialog, int which) {
-                        setNewNotificationMode(which);
-                        dialog.dismiss();
-                    }
-                });
-                adb.create().show();
-                return true;
-            }
             case MENU_PLAYMODE_ID: {
                 AlertDialog.Builder adb = new AlertDialog.Builder(this);
                 adb.setTitle(R.string.pref_play_mode_title);
@@ -3999,22 +3925,6 @@ public class PlayerActivity extends AppCompatActivity implements PlayerControlle
         }
         startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NO_USER_ACTION));
         mIsInfoActivityDisplayed = true;
-    }
-
-    private void applyNotificationsMode(int mode) {
-        switch (mode) {
-            case NOTIFICATION_MODE_ALL:
-                mPlayerController.enableAllNotifications();
-                break;
-
-            case NOTIFICATION_MODE_ALERTS:
-                mPlayerController.enableNotificationAlerts();
-                break;
-
-            case NOTIFICATION_MODE_NONE:
-                mPlayerController.disableNotifications();
-                break;
-        }
     }
 
     protected void stopDialog() {

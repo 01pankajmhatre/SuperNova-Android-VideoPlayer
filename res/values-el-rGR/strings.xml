@@ -480,10 +480,6 @@
     <string name="video_info_custom_search_file_hint">"\"Τίτλος ταινίας\" ή \"τίτλος σειράς S01E01\""</string>
     <string name="video_info_custom_search_show_hint">Όνομα της τηλεοπτικής εκπομπής</string>
     <string name="scrap_show_no_result">Δε βρέθηκε αντίστοιχη τηλεοπτική εκπομπή online.</string>
-    <string name="notification_mode">Ειδοποιήσεις</string>
-    <string name="notifications_all">Όλες οι ειδοποιήσεις</string>
-    <string name="notifications_alerts">Ειδοποιήσεις μόνο</string>
-    <string name="notifications_none">Καμία ειδοποίηση</string>
     <string name="pref_format_mode_title">Μορφή</string>
     <string name="format_fullscreen">Πλήρης Οθόνη</string>
     <string name="format_optimized">Βελτιστοποιημένο</string>

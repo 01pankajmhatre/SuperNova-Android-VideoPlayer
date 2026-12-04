@@ -5,4 +5,6 @@
     <string name="phone_mini_title_position_button_row">In the playback button row</string>
     <string name="phone_mini_title_position_top_left">Top left</string>
     <string name="phone_mini_title_position_top_center">Top center</string>
+    <string name="phone_mini_title_position_above_seekbar_buttons">Above the seek bar, buttons in title row</string>
+    <string name="phone_mini_title_position_top_left_buttons">Top left, buttons in title row</string>
 </resources>

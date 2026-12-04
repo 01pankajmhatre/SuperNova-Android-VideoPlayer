@@ -482,10 +482,6 @@
     <string name="video_info_custom_search_file_hint">"\"Moviename\" or \"Showname S01E01\""</string>
     <string name="video_info_custom_search_show_hint">TV şovunun adı</string>
     <string name="scrap_show_no_result">Çevrimiçi eşleşen bir şov bulunamadı.</string>
-    <string name="notification_mode">Bildirimler</string>
-    <string name="notifications_all">Tüm bildirimler</string>
-    <string name="notifications_alerts">Yalnızca bildirim uyarıları</string>
-    <string name="notifications_none">Bildirim yok</string>
     <string name="pref_format_mode_title">Biçim</string>
     <string name="format_fullscreen">Tam Ekran</string>
     <string name="format_optimized">Optimize edildi</string>

@@ -1131,16 +1131,6 @@
             android:theme="@style/Theme.HelpOverlay" />
 
         <service android:name="com.archos.mediacenter.filecoreextension.upnp2.NovaUpnpService" />
-        <service
-            android:name=".player.PlaybackNotificationConditionProvider"
-            android:enabled="@bool/playback_notification_rules_supported"
-            android:exported="true"
-            android:permission="android.permission.BIND_CONDITION_PROVIDER_SERVICE"
-            tools:targetApi="29">
-            <intent-filter>
-                <action android:name="android.service.notification.ConditionProviderService" />
-            </intent-filter>
-        </service>
         <activity
             android:name=".browser.dlna.DlnaCastActivity"
             android:exported="false"

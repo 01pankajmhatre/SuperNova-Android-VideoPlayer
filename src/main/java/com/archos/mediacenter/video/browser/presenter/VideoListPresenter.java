@@ -26,7 +26,6 @@ import com.archos.mediacenter.utils.ThumbnailEngine;
 import com.archos.mediacenter.video.browser.adapters.AdapterDefaultValues;
 import com.archos.mediacenter.video.browser.adapters.AdapterDefaultValuesList;
 import com.archos.mediacenter.video.browser.adapters.object.Episode;
-import com.archos.mediacenter.video.browser.PlayerMode;
 import com.archos.mediacenter.video.browser.adapters.object.Video;
 import com.archos.mediacenter.video.player.PlayerActivity;
 import com.archos.mediacenter.video.player.TextShadowSpan;
@@ -59,7 +58,7 @@ public class VideoListPresenter extends VideoPresenter{
         ViewHolder holder = (ViewHolder) view.getTag();
         final Video video = (Video) object;
 
-        String name = PlayerMode.noMeta(mContext) && video.getFileNameWithExtension() != null
+        String name = com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(mContext) && video.getFileNameWithExtension() != null
                 ? video.getFileNameWithExtension() : video.getName();   // Simple compact: the file name as it is
         if(video instanceof Episode){
             Episode episode = (Episode) video;

@@ -9,12 +9,6 @@
     <string name="mobile_player_more">More playback options</string>
     <string name="mobile_player_seek">Video position</string>
     <string name="mobile_player_times">%1$s / %2$s</string>
-    <bool name="playback_notification_rules_supported">false</bool>
-    <string name="playback_show_notification_banners">Show notifications over video</string>
-    <string name="playback_silence_notifications">Silence notifications</string>
-    <string name="playback_notifications_summary">Hiding banners also silences them. Calls and alarms follow your Android settings.</string>
-    <string name="playback_notifications_access_required">Allow SuperNova Do Not Disturb access in Android Settings to change notifications during playback.</string>
-    <string name="playback_notifications_rule">SuperNova playback</string>
     <string name="phone_standard_title_position">Title position</string>
     <string name="phone_standard_title_above_seekbar">Above the seek bar</string>
     <string name="phone_standard_title_button_row">Left of the playback buttons</string>

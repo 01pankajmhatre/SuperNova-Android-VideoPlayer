@@ -29,9 +29,7 @@
     <string name="backend_low_battery">Skip when battery is low</string>
     <string name="backend_low_battery_sum">No automatic work below 20% unless charging</string>
     <string name="backend_row_limit">Items per Home row</string>
-    <string name="player_ui_title">Player Mode</string>
-    <string name="player_ui_standard">Compact</string>
-    <string name="player_ui_simple">Simple compact</string>
+    <string name="backend_meta_download_again">Downloading metadata again</string>
     <string name="backend_poster_quality">Poster quality</string>
     <string name="backend_backdrop_quality">Backdrop quality</string>
     <string name="backend_backdrop_wifi">Download backdrops on Wi-Fi only</string>
@@ -63,11 +61,5 @@
     </string-array>
     <string-array name="backend_row_limit_values">
         <item>20</item><item>40</item><item>60</item><item>100</item>
-    </string-array>
-    <string-array name="player_ui_labels">
-        <item>Compact</item><item>Simple compact</item>
-    </string-array>
-    <string-array name="player_ui_values">
-        <item>standard</item><item>simple</item>
     </string-array>
 </resources>

@@ -459,10 +459,6 @@
     <string name="video_info_custom_search_file_hint">"\"Filmcím\" vagy \"Sorozatcím S01E01\""</string>
     <string name="video_info_custom_search_show_hint">A sorozat címe</string>
     <string name="scrap_show_no_result">Nem található megegyező sorozat online.</string>
-    <string name="notification_mode">Értesítések</string>
-    <string name="notifications_all">Összes értesítés</string>
-    <string name="notifications_alerts">Csak rendszerértesítések</string>
-    <string name="notifications_none">Nincs értesítés</string>
     <string name="pref_format_mode_title">Formátum</string>
     <string name="format_fullscreen">Teljes képernyő</string>
     <string name="format_optimized">Optimizálva</string>

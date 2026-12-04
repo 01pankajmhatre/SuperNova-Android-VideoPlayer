@@ -975,25 +975,10 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
         }
     }
 
-    void refreshHomeMetadata() {
-        if (com.archos.mediacenter.video.utils.BackendSettings.isMetaDisabled(this) || !AutoScrapeService.isEnable(this)) return;
-        Intent refresh = new Intent(AutoScrapeService.RESCAN_EVERYTHING, null, this, AutoScrapeService.class);
-        refresh.putExtra(AutoScrapeService.RESCAN_EVERYTHING, true);
-        refresh.putExtra(AutoScrapeService.RESCAN_ONLY_DESC_NOT_FOUND, false);
-        startService(refresh);
-        Toast.makeText(this, R.string.rescrap_in_progress, Toast.LENGTH_SHORT).show();
-    }
-
     /** Settings > Home layout: cards in the Select Source row. */
     void showHomeSourcesPicker() {
         Fragment category = getSupportFragmentManager().findFragmentById(R.id.category);
         if (category instanceof BrowserCategory) ((BrowserCategory) category).showHomeSourcesPicker();
-    }
-
-    /** Settings > Re-scan. */
-    void showHomeRescan() {
-        Fragment category = getSupportFragmentManager().findFragmentById(R.id.category);
-        if (category instanceof BrowserCategory) ((BrowserCategory) category).startRescan();
     }
 
     /** Settings: bottom pill switched on or off. */
@@ -1006,12 +991,6 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
     void showHomeRowsPicker() {
         Fragment category = getSupportFragmentManager().findFragmentById(R.id.category);
         if (category instanceof BrowserCategory) ((BrowserCategory) category).showHomeRowsPicker();
-    }
-
-    /** Settings: the Home movies and TV shows grid switched on or off. */
-    void updateHomeGrid() {
-        Fragment category = getSupportFragmentManager().findFragmentById(R.id.category);
-        if (category instanceof BrowserCategory) ((BrowserCategory) category).refreshHomeGrid();
     }
 
     /** Settings > Movie details page: the standard phone page, or phone page 3. */
@@ -1076,9 +1055,16 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
         View toolbar = findViewById(R.id.main_toolbar);
         if (actionBar == null || toolbar == null) return;
 
-        // The action bar is shown on every page, Home included (app label + Re-scan + Settings).
-        actionBar.show();
-        toolbar.setVisibility(View.VISIBLE);
+        // No action bar on the Home page (its buttons live in the pill); every other page keeps it.
+        View home = findViewById(R.id.category_container);
+        final boolean onHome = isPhoneHome() && home != null && home.getVisibility() == View.VISIBLE;
+        if (onHome) {
+            actionBar.hide();
+            toolbar.setVisibility(View.GONE);
+        } else {
+            actionBar.show();
+            toolbar.setVisibility(View.VISIBLE);
+        }
     }
 
     /** Movies / TV shows grid pages ask for a refresh of the action bar; the style itself follows the page shown in the content area. */

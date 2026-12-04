@@ -492,10 +492,6 @@
     <string name="video_info_custom_search_file_hint">"\"Nome do filme\" ou \"Nome da série T01E01\""</string>
     <string name="video_info_custom_search_show_hint">Nome da série</string>
     <string name="scrap_show_no_result">Nenhuma série correspondente encontrada on-line.</string>
-    <string name="notification_mode">Notificações</string>
-    <string name="notifications_all">Todas as notificações</string>
-    <string name="notifications_alerts">Apenas alertas de notificação</string>
-    <string name="notifications_none">Nenhuma notificação</string>
     <string name="pref_format_mode_title">Formato</string>
     <string name="format_fullscreen">Tela cheia</string>
     <string name="format_optimized">Otimizado</string>

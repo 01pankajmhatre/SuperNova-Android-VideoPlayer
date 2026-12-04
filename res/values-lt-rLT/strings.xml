@@ -373,10 +373,6 @@
     <string name="video_info_custom_search_file_hint">"\"Filmo pavadinimas\" arba \"Serialo pavadinimas S01E01\""</string>
     <string name="video_info_custom_search_show_hint">Serialo pavadinimas</string>
     <string name="scrap_show_no_result">Tinkamas serialas nerastas.</string>
-    <string name="notification_mode">Pranešimai</string>
-    <string name="notifications_all">Visi pranešimai</string>
-    <string name="notifications_alerts">Tik pranešimai</string>
-    <string name="notifications_none">Be pranešimų</string>
     <string name="pref_format_mode_title">Formatas</string>
     <string name="format_fullscreen">Visas ekranas</string>
     <string name="format_optimized">Optimizuoti</string>

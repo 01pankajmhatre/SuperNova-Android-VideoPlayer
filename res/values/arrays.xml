@@ -36,11 +36,6 @@
         <item>1</item>
     </string-array>
 
-    <string-array name="pref_notification_mode_entries" translatable="false">
-        <item>@string/notifications_all</item>
-        <item>@string/notifications_alerts</item>
-        <item>@string/notifications_none</item>
-    </string-array>
     <string-array name="pref_format_mode_entries" translatable="false">
         <item>@string/format_original</item>
         <item>@string/format_fullscreen</item>

@@ -1,16 +1,25 @@
 package com.archos.mediacenter.video.utils;
 
 import com.archos.mediacenter.video.R;
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.net.ConnectivityManager;
 import android.net.NetworkCapabilities;
 import android.os.BatteryManager;
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.Toast;
 
 import androidx.preference.PreferenceManager;
 
+import com.archos.mediaprovider.video.VideoStore;
 import com.archos.mediascraper.AutoScrapeService;
+import com.archos.mediascraper.MediaScraper;
+
+import java.io.File;
+import java.util.concurrent.Executors;
 
 /** Settings > Backend: what runs in the background and when. All values live in the default preferences. */
 public final class BackendSettings {
@@ -70,12 +79,58 @@ public final class BackendSettings {
         if (disabled) {
             app.stopService(new Intent(app, AutoScrapeService.class));
             // existing metadata is erased; the videos show with their file names and thumbnails taken from the videos
-            com.archos.mediacenter.video.browser.PlayerMode.clearAllMeta(app, R.string.backend_disable_meta_done);
-        } else if (!com.archos.mediacenter.video.browser.PlayerMode.isSimple(app)) {
-            com.archos.mediacenter.video.browser.PlayerMode.leaveSimple(app);   // fetching on again, earlier failures retried
+            clearAllMeta(app, R.string.backend_disable_meta_done);
         } else {
-            p(app).edit().putBoolean(AutoScrapeService.KEY_ENABLE_AUTO_SCRAP, false).apply();   // Simple compact stays without meta
+            refetchMeta(app);   // fetching on again, earlier failures retried
         }
+    }
+
+    /** Erases the metadata of every video (the files stay) and the downloaded posters / backdrops / caches. */
+    private static void clearAllMeta(final Context app, final int doneMessage) {
+        Executors.newSingleThreadExecutor().execute(() -> {
+            try {
+                // every video is "not scraped" again: the library removes the scraper data of the videos itself
+                ContentValues values = new ContentValues(2);
+                values.put(VideoStore.Video.Media.ARCHOS_MEDIA_SCRAPER_ID, 0);
+                values.put(VideoStore.Video.Media.ARCHOS_MEDIA_SCRAPER_TYPE, 0);
+                app.getContentResolver().update(VideoStore.Video.Media.EXTERNAL_CONTENT_URI, values, null, null);
+                // downloaded posters, backdrops and caches
+                deleteContent(MediaScraper.getPosterDirectory(app));
+                deleteContent(MediaScraper.getBackdropDirectory(app));
+                deleteContent(MediaScraper.getImageCacheDirectory(app));
+                deleteContent(MediaScraper.getBackdropCacheDirectory(app));
+                deleteContent(MediaScraper.getXmlCacheDirectory(app));
+            } catch (Throwable ignored) { }
+            toast(app, doneMessage);
+        });
+    }
+
+    /** Metadata turned on again: videos the scraper gave up on earlier get another try. */
+    private static void refetchMeta(final Context app) {
+        Executors.newSingleThreadExecutor().execute(() -> {
+            try {
+                ContentValues values = new ContentValues(2);
+                values.put(VideoStore.Video.Media.ARCHOS_MEDIA_SCRAPER_ID, 0);
+                values.put(VideoStore.Video.Media.ARCHOS_MEDIA_SCRAPER_TYPE, 0);
+                app.getContentResolver().update(VideoStore.Video.Media.EXTERNAL_CONTENT_URI, values,
+                        VideoStore.Video.Media.ARCHOS_MEDIA_SCRAPER_ID + "<0", null);
+                AutoScrapeService.startService(app);
+            } catch (Throwable ignored) { }
+            toast(app, R.string.backend_meta_download_again);
+        });
+    }
+
+    private static void deleteContent(File directory) {
+        File[] files = directory == null ? null : directory.listFiles();
+        if (files == null) return;
+        for (File file : files) {
+            if (file.isDirectory()) deleteContent(file);
+            file.delete();
+        }
+    }
+
+    private static void toast(Context context, int message) {
+        new Handler(Looper.getMainLooper()).post(() -> Toast.makeText(context, message, Toast.LENGTH_LONG).show());
     }
 
     public static boolean loadPosters(Context c) { return p(c).getBoolean(KEY_SHOW_POSTERS, true); }

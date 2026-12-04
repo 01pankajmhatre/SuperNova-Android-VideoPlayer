@@ -23,9 +23,6 @@
     <string name="phone_sources_bottom_off">Off</string>
     <string name="phone_settings_appearance">Appearance</string>
     <string name="phone_settings_playback">Playback</string>
-    <string name="phone_settings_library">Library</string>
-    <string name="phone_metadata_enabled">Fetch video metadata</string>
-    <string name="phone_metadata_enabled_summary">Allow automatic metadata fetching and library-wide refresh.</string>
     <string name="home_network_summary">Local, SMB, FTP, SFTP, UPnP</string>
     <string name="home_sub_smb">Windows shares (SMB)</string>
     <string name="home_sub_upnp">DLNA / UPnP media servers</string>

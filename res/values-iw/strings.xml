@@ -431,10 +431,6 @@
     <string name="video_info_custom_search_file_hint">"\"Moviename\" או \"Showname S01E01\""</string>
     <string name="video_info_custom_search_show_hint">שם הסדרה</string>
     <string name="scrap_show_no_result">לא נמצאה תוכנית מתאימה ברשת</string>
-    <string name="notification_mode">התראות</string>
-    <string name="notifications_all">כל ההתראות</string>
-    <string name="notifications_alerts">צלילי התראות בלבד</string>
-    <string name="notifications_none">ללא התראות</string>
     <string name="pref_format_mode_title">פורמט</string>
     <string name="format_fullscreen">מסך מלא</string>
     <string name="format_optimized">אופטימלי</string>

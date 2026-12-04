@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="player_mode_simple_title">Switch to Simple compact?</string>
-    <string name="player_mode_simple_message">All metadata (titles, posters, backdrops, plots, cast) will be erased and metadata fetching will be turned off. Files are shown with their file names, and the home page only has the sources and the Movies and TV shows rows.\n\nWhen you switch back to Compact, the metadata is downloaded again.</string>
-    <string name="player_mode_simple_confirm">Switch</string>
-    <string name="player_mode_simple_done">Metadata erased</string>
-    <string name="player_mode_compact_done">Downloading metadata again</string>
-</resources>

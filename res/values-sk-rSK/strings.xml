@@ -500,10 +500,6 @@
     <string name="video_info_custom_search_file_hint">"\"Názov filmu\" alebo \"Názov seriálu S01E01\""</string>
     <string name="video_info_custom_search_show_hint">Názov seriálu</string>
     <string name="scrap_show_no_result">Nenájdená žiadna zhoda so seriálom.</string>
-    <string name="notification_mode">Upozornenia</string>
-    <string name="notifications_all">Všetky upozornenia</string>
-    <string name="notifications_alerts">Len dôležité upozornenia</string>
-    <string name="notifications_none">Žiadne upozornenia</string>
     <string name="pref_format_mode_title">Formát</string>
     <string name="format_fullscreen">Na celú obrazovku</string>
     <string name="format_optimized">Optimalizovaný</string>

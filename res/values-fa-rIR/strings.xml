@@ -433,10 +433,6 @@
     <string name="video_info_custom_search_file_hint">"\"نام فیلم\" یا \"نام سریال S01E01\""</string>
     <string name="video_info_custom_search_show_hint">نام سریال تلویزیونی</string>
     <string name="scrap_show_no_result">هیچ سریال متناسبی به صورت آنلاین پیدا نشد.</string>
-    <string name="notification_mode">آگهداد</string>
-    <string name="notifications_all">همه اعلان‌ها</string>
-    <string name="notifications_alerts">فقط هشدارهای نوتیفیکیشن</string>
-    <string name="notifications_none">بدون اعلان</string>
     <string name="pref_format_mode_title">قالب</string>
     <string name="format_fullscreen">تمام صفحه</string>
     <string name="format_optimized">بهینه شده</string>
